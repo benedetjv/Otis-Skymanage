@@ -38,27 +38,46 @@ const Fornecedores = () => {
       <table
         style={{
           width: "100%",
-          borderCollapse: "collapse",
+          borderCollapse: "separate",
+          borderSpacing: 0,
           marginTop: 20,
           background: "white",
-          borderRadius: 8,
+          borderRadius: 12,
           overflow: "hidden",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
         }}
       >
-        <thead style={{ background: "#041c44", color: "white" }}>
+        <thead
+          style={{
+            background: "linear-gradient(90deg, #041c44, #0a2a66)",
+            color: "white",
+          }}
+        >
           <tr>
-            <th style={{ padding: 12, textAlign: "left" }}>#</th>
-            <th style={{ padding: 12, textAlign: "left" }}>Nome</th>
-            <th style={{ padding: 12, textAlign: "left" }}>Contato</th>
-            <th style={{ padding: 12, textAlign: "left" }}>E-mail</th>
-            <th style={{ padding: 12, textAlign: "left" }}>Categoria</th>
-            <th style={{ padding: 12, textAlign: "left" }}>CNPJ</th>
+            <th style={{ padding: 14, textAlign: "left" }}>#</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Nome</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Contato</th>
+            <th style={{ padding: 14, textAlign: "left" }}>E-mail</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Categoria</th>
+            <th style={{ padding: 14, textAlign: "left" }}>CNPJ</th>
           </tr>
         </thead>
         <tbody>
-          {fornecedores.map((f) => (
-            <tr key={f.id} style={{ borderBottom: "1px solid #e5e7eb" }}>
+          {fornecedores.map((f, index) => (
+            <tr
+              key={f.id}
+              style={{
+                background: index % 2 === 0 ? "#f9fafb" : "white",
+                transition: "0.2s",
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = "#e5f1ff")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.background =
+                  index % 2 === 0 ? "#f9fafb" : "white")
+              }
+            >
               <td style={{ padding: 12 }}>{f.id}</td>
               <td style={{ padding: 12 }}>{f.nome}</td>
               <td style={{ padding: 12 }}>{f.contato}</td>

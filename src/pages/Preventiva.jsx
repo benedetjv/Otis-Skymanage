@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Table, Form, Button } from 'react-bootstrap';
+import { FaShieldAlt } from 'react-icons/fa';
 
 const Preventiva = () => {
-  // Dados da minha cabeça
   const ordensIniciais = [
     { id: 1, cliente: "Shopping Morumbi", elevador: "ELEV-501", status: "Agendada", data: "2025-09-05" },
     { id: 2, cliente: "Hospital Albert Einstein", elevador: "ELEV-602", status: "Em andamento", data: "2025-09-06" },
@@ -13,7 +12,6 @@ const Preventiva = () => {
   const [filtroStatus, setFiltroStatus] = useState("Todos");
   const [busca, setBusca] = useState("");
 
-  // Filtro aplicado
   const ordensFiltradas = ordensIniciais.filter(ordem => {
     const matchStatus = filtroStatus === "Todos" || ordem.status === filtroStatus;
     const matchBusca = ordem.cliente.toLowerCase().includes(busca.toLowerCase());
@@ -21,57 +19,93 @@ const Preventiva = () => {
   });
 
   return (
-    <div className="container mt-4">
-      <h2>🛡️ Ordens Preventivas</h2>
-      <p>Aqui você pode consultar todas as ordens preventivas de elevadores.</p>
+    <div style={{ padding: 20 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <FaShieldAlt style={{ color: "#041c44" }} /> Ordens Preventivas
+        </h2>
+      </div>
+      <p style={{ color: "#6b7280" }}>
+        Aqui você pode consultar todas as ordens preventivas de elevadores.
+      </p>
 
       {/* Filtros */}
       <div className="d-flex gap-3 mb-3">
-        <Form.Select 
-          value={filtroStatus} 
+        <select
+          value={filtroStatus}
           onChange={(e) => setFiltroStatus(e.target.value)}
-          style={{ width: "200px" }}
+          style={{ width: "200px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         >
           <option value="Todos">Todos os Status</option>
           <option value="Agendada">Agendada</option>
           <option value="Em andamento">Em andamento</option>
           <option value="Concluída">Concluída</option>
-        </Form.Select>
+        </select>
 
-        <Form.Control
+        <input
           type="text"
           placeholder="Buscar por cliente..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          style={{ maxWidth: "300px" }}
+          style={{ maxWidth: "300px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         />
 
-        <Button variant="success">Nova Ordem</Button>
+        <button
+          style={{ background: "#2ecc71", color: "white", padding: "8px 16px", borderRadius: 6, border: "none", cursor: "pointer" }}
+        >
+          + Nova Ordem
+        </button>
       </div>
 
       {/* Tabela */}
-      <Table striped bordered hover responsive>
-        <thead>
+      <table
+        style={{
+          width: "100%",
+          borderCollapse: "separate",
+          borderSpacing: 0,
+          marginTop: 20,
+          background: "white",
+          borderRadius: 12,
+          overflow: "hidden",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+        }}
+      >
+        <thead
+          style={{
+            background: "linear-gradient(90deg, #041c44, #0a2a66)",
+            color: "white",
+          }}
+        >
           <tr>
-            <th>#</th>
-            <th>Cliente</th>
-            <th>Elevador</th>
-            <th>Status</th>
-            <th>Data</th>
+            <th style={{ padding: 14, textAlign: "left" }}>#</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Cliente</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Elevador</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Status</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Data</th>
           </tr>
         </thead>
         <tbody>
-          {ordensFiltradas.map(ordem => (
-            <tr key={ordem.id}>
-              <td>{ordem.id}</td>
-              <td>{ordem.cliente}</td>
-              <td>{ordem.elevador}</td>
-              <td>{ordem.status}</td>
-              <td>{ordem.data}</td>
+          {ordensFiltradas.map((ordem, index) => (
+            <tr
+              key={ordem.id}
+              style={{
+                background: index % 2 === 0 ? "#f9fafb" : "white",
+                transition: "0.2s",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.background = index % 2 === 0 ? "#f9fafb" : "white")
+              }
+            >
+              <td style={{ padding: 12 }}>{ordem.id}</td>
+              <td style={{ padding: 12 }}>{ordem.cliente}</td>
+              <td style={{ padding: 12 }}>{ordem.elevador}</td>
+              <td style={{ padding: 12 }}>{ordem.status}</td>
+              <td style={{ padding: 12 }}>{ordem.data}</td>
             </tr>
           ))}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

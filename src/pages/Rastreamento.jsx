@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from "react";
 import Timeline from "../components/Timeline";
+import { FaMapMarkerAlt } from "react-icons/fa";
 import { PEDIDOS } from "../data/mockPedidos";
 
 export default function Rastreamento() {
-  // Suporte a ?id=XXXX na URL (útil pra apresentar links diretos)
   const params = new URLSearchParams(window.location.search);
   const initialId = params.get("id") || PEDIDOS[0].id;
 
@@ -17,7 +17,7 @@ export default function Rastreamento() {
   return (
     <div
       style={{
-        marginLeft: "220px", // Para meter essa bagaça a direita
+        marginLeft: "220px",
         display: "flex",
         justifyContent: "center",
         padding: "40px 16px",
@@ -27,7 +27,9 @@ export default function Rastreamento() {
       }}
     >
       <div style={{ width: "100%", maxWidth: 920 }}>
-        <h2 style={{ textAlign: "center" }}>📦 Acompanhar Pedido</h2>
+        <h2 style={{ textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+          <FaMapMarkerAlt style={{ color: "#041c44" }} /> Acompanhar Pedido
+        </h2>
         <p style={{ color: "#6b7280", textAlign: "center" }}>
           Visualize as etapas do pedido, previsão e responsável atual.
         </p>
@@ -42,11 +44,7 @@ export default function Rastreamento() {
               id="pedido"
               value={pedidoId}
               onChange={(e) => setPedidoId(e.target.value)}
-              style={{
-                padding: 8,
-                borderRadius: 8,
-                border: "1px solid #d1d5db",
-              }}
+              style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
             >
               {PEDIDOS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -63,6 +61,7 @@ export default function Rastreamento() {
               border: "1px solid #e5e7eb",
               borderRadius: 12,
               background: "white",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
             }}
           >
             <h3 style={{ margin: 0 }}>Pedido #{pedido.id}</h3>
