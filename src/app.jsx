@@ -4,12 +4,16 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 import Sidebar from './components/Sidebar.jsx';
+import Home from './pages/Home.jsx';
 import Corretiva from './pages/Corretiva.jsx';
 import Preventiva from './pages/Preventiva.jsx';
 import Instalacao from './pages/Instalacao.jsx';
 import Rastreamento from './pages/Rastreamento.jsx';
 import Usuarios from './pages/Usuarios.jsx';
-import Home from './pages/Home.jsx';
+import Estoque from './pages/Estoque.jsx';
+import Fornecedores from './pages/Fornecedores.jsx';
+import Filiais from './pages/Filiais.jsx';
+import Clientes from './pages/Clientes.jsx';
 import './css/App.css';
 
 const App = () => {
@@ -25,6 +29,10 @@ const App = () => {
             <Route path="/instalacao" element={<Instalacao />} />
             <Route path="/rastreamento" element={<Rastreamento />} />
             <Route path="/usuarios" element={<Usuarios />} />
+            <Route path="/estoque" element={<Estoque />} />
+            <Route path="/fornecedores" element={<Fornecedores />} />
+            <Route path="/filiais" element={<Filiais />} />
+            <Route path="/clientes" element={<Clientes/>} />
             
           </Routes>
         </div>
