@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom'; // <-- importar Link
+import { Link } from 'react-router-dom';
 import '../css/sidebar.css';
 import logo from '../assets/OtisLogo.png';
 
@@ -19,14 +19,12 @@ const Sidebar = () => {
           <span className="arrow">{isOrdensOpen ? '▼' : '►'}</span>
         </li>
 
-        {isOrdensOpen && (
-          <ul className="submenu">
-            <li><Link to="/corretiva">Corretiva</Link></li>
-            <li><Link to="/preventiva">Preventiva</Link></li>
-            <li><Link to="/instalacao">Instalação</Link></li>
-            <li><Link to="/rastreamento">Rastreamento</Link></li>
-          </ul>
-        )}
+        <ul className={`submenu ${isOrdensOpen ? 'active' : ''}`}>
+          <li><Link to="/corretiva">Corretiva</Link></li>
+          <li><Link to="/preventiva">Preventiva</Link></li>
+          <li><Link to="/instalacao">Instalação</Link></li>
+          <li><Link to="/rastreamento">Rastreamento</Link></li>
+        </ul>
 
         <li><Link to="/estoque">Estoque</Link></li>
         <li><Link to="/filiais">Filiais</Link></li>
@@ -34,6 +32,10 @@ const Sidebar = () => {
         <li><Link to="/fornecedores">Fornecedores</Link></li>
         <li><Link to="/clientes">Clientes</Link></li>
       </ul>
+      <div className="user-account">
+        <div className="profile-pic"></div>
+        <Link to="/account">Perfil</Link>
+      </div>
     </div>
   );
 };

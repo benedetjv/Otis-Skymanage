@@ -1,4 +1,3 @@
-// src/pages/Home.jsx
 import React, { useState, useMemo, useRef, useCallback } from "react";
 import { Modal, Button, Form, ProgressBar, Card, Badge } from "react-bootstrap";
 import Timeline from "../components/Timeline";
@@ -323,6 +322,29 @@ const mapaPaises = [
 
 const diasMes = Array.from({ length: 30 }, (_, i) => i + 1);
 
+// Função para encontrar o path SVG de um país pelo nome
+const getPaisSVG = (nomePais) => {
+  const pais = mapaPaises.find(p => p.nome === nomePais);
+  if (!pais) return null;
+  
+  // Criar um SVG maior com apenas o path do país selecionado
+  return (
+    <svg 
+      viewBox="240 350 200 300" 
+      width="100" 
+      height="100" 
+      className="pais-svg-mini"
+    >
+      <path
+        d={pais.d}
+        fill="#e9ecef"
+        stroke="#adb5bd"
+        strokeWidth="0.3"
+      />
+    </svg>
+  );
+};
+
 export default function Home() {
   // --- timeline de pedidos ---
   const params = new URLSearchParams(window.location.search);
@@ -506,14 +528,14 @@ export default function Home() {
         </div>
       </div>
 
-      {/* linha com calendário + funcionários */}
-      <div className="row mt-4">
+      {/* linha com calendário + funcionários - ALINHADOS COM A MESMA ALTURA */}
+      <div className="row mt-4 equal-height-cards">
         {/* calendário */}
         <div className="col-md-7">
-          <Card>
-            <Card.Body>
+          <Card className="h-100">
+            <Card.Body className="d-flex flex-column">
               <Card.Title>Calendário - Setembro 2025</Card.Title>
-              <div className="calendar">
+              <div className="calendar flex-grow-1">
                 {diasMes.map((dia) => (
                   <div
                     key={dia}
@@ -540,10 +562,10 @@ export default function Home() {
 
         {/* funcionários */}
         <div className="col-md-5">
-          <Card>
-            <Card.Body>
+          <Card className="h-100">
+            <Card.Body className="d-flex flex-column">
               <Card.Title>Funcionários perto de mim</Card.Title>
-              <div className="list-group">
+              <div className="list-group flex-grow-1">
                 {funcionariosMock.map((f) => (
                   <div
                     key={f.id}
@@ -633,7 +655,7 @@ export default function Home() {
           </Card>
         </div>
 
-        {/* info do país */}
+        {/* info do país COM SVG NO CANTO DIREITO */}
         <div className="col-md-5">
           <Card>
             <Card.Body>
@@ -643,43 +665,50 @@ export default function Home() {
                   : "Informações do País"}
               </Card.Title>
               {paisSelecionado ? (
-                <div>
-                  <h5>{paisSelecionado}</h5>
-                  <p>
-                    <strong>Total de Funcionários:</strong>{" "}
-                    {paisesInfo[paisSelecionado].funcionarios}
-                  </p>
-                  <p>
-                    <strong>Contratos:</strong>{" "}
-                    {paisesInfo[paisSelecionado].contratos}
-                  </p>
-                  <p>
-                    <strong>Picos em Estoques:</strong>{" "}
-                    {paisesInfo[paisSelecionado].estoques} locais ativos
-                  </p>
-                  <p>
-                    <strong>Market Share:</strong>{" "}
-                    {paisesInfo[paisSelecionado].marketShare}
-                  </p>
-                  <p>
-                    <strong>Total de Instalações:</strong>{" "}
-                    {paisesInfo[paisSelecionado].totalInstallations}
-                  </p>
-                  <p>
-                    <strong>Crescimento Anual:</strong>{" "}
-                    {paisesInfo[paisSelecionado].annualGrowth}
-                  </p>
-                  <p>
-                    <strong>Projetos Chave:</strong>{" "}
-                    {paisesInfo[paisSelecionado].keyProjects}
-                  </p>
-                  <p>
-                    <strong>Detalhes:</strong>{" "}
-                    {paisesInfo[paisSelecionado].detalhes}
-                  </p>
-                  <Button variant="custom" className="mt-3" href="/fornecedores">
-                    Ver Detalhes Completos
-                  </Button>
+                <div className="pais-info-container">
+                  <div className="pais-content">
+                    <h5>{paisSelecionado}</h5>
+                    <p>
+                      <strong>Total de Funcionários:</strong>{" "}
+                      {paisesInfo[paisSelecionado].funcionarios}
+                    </p>
+                    <p>
+                      <strong>Contratos:</strong>{" "}
+                      {paisesInfo[paisSelecionado].contratos}
+                    </p>
+                    <p>
+                      <strong>Picos em Estoques:</strong>{" "}
+                      {paisesInfo[paisSelecionado].estoques} locais ativos
+                    </p>
+                    <p>
+                      <strong>Market Share:</strong>{" "}
+                      {paisesInfo[paisSelecionado].marketShare}
+                    </p>
+                    <p>
+                      <strong>Total de Instalações:</strong>{" "}
+                      {paisesInfo[paisSelecionado].totalInstallations}
+                    </p>
+                    <p>
+                      <strong>Crescimento Anual:</strong>{" "}
+                      {paisesInfo[paisSelecionado].annualGrowth}
+                    </p>
+                    <p>
+                      <strong>Projetos Chave:</strong>{" "}
+                      {paisesInfo[paisSelecionado].keyProjects}
+                    </p>
+                    <p>
+                      <strong>Detalhes:</strong>{" "}
+                      {paisesInfo[paisSelecionado].detalhes}
+                    </p>
+                    <Button variant="custom" href="/fornecedores" className="mt-3 w-100">
+                      Ver Detalhes Completos
+                    </Button>
+                  </div>
+                  
+                  {/* SVG do país no canto direito */}
+                  <div className="pais-svg-container">
+                    {getPaisSVG(paisSelecionado)}
+                  </div>
                 </div>
               ) : (
                 <div className="text-center text-muted py-4">

@@ -54,10 +54,14 @@ body {
   list-style: none;
   padding-left: 20px;
   margin-top: 5px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
 }
 
-.submenu li {
-  padding: 5px 0;
+.submenu.active {
+  max-height: 250px;
+  padding-left: 10px;
 }
 
 /* Setinha */
@@ -75,6 +79,29 @@ body {
 
 .sidebar a:hover {
   color: #1abc9c;
+}
+
+/* User Account */
+.user-account {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.user-account .profile-pic {
+  width: 20px;
+  height: 20px;
+  background-color: #1abc9c; /* Bolinha indicando foto de perfil */
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-account a {
+  color: white;
+  text-decoration: none;
 }
 
 body { background: #f8fafc; }
