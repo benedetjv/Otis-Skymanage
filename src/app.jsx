@@ -1,33 +1,35 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 import Sidebar from './components/Sidebar.jsx';
-import Modal from './components/Modal.jsx';
-import './css/App.css'; // para o conteúdo principal
+import Corretiva from './pages/Corretiva.jsx';
+import Preventiva from './pages/Preventiva.jsx';
+import Instalacao from './pages/Instalacao.jsx';
+import Rastreamento from './pages/Rastreamento.jsx';
+import Usuarios from './pages/Usuarios.jsx';
+import Home from './pages/Home.jsx';
+import './css/App.css';
 
 const App = () => {
-  const [isModalOpen, setModalOpen] = useState(false); // useState agora funciona
-
   return (
-    <div className="app">
-      <Sidebar onOrdensClick={() => setModalOpen(true)} />
-      
-      <Modal isOpen={isModalOpen} onClose={() => setModalOpen(false)}>
-        <h2>Ordens de Serviço</h2>
-        <p>Selecione o tipo de ordem:</p>
-        <ul>
-          <li>Corretiva</li>
-          <li>Preventiva</li>
-          <li>Instalação</li>
-        </ul>
-      </Modal>
-
-      <div className="main-content">
-        <h1>Dashboard OTIS</h1>
+    <Router>
+      <div className="app">
+        <Sidebar /> 
+        <div className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/corretiva" element={<Corretiva />} />
+            <Route path="/preventiva" element={<Preventiva />} />
+            <Route path="/instalacao" element={<Instalacao />} />
+            <Route path="/rastreamento" element={<Rastreamento />} />
+            <Route path="/usuarios" element={<Usuarios />} />
+            
+          </Routes>
+        </div>
       </div>
-    </div>
+    </Router>
   );
 };
 

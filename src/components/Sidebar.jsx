@@ -1,28 +1,38 @@
-
-import React from 'react';
-
-// CSS
-import '../css/sidebar.css'; 
-
-// Assets
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom'; // <-- importar Link
+import '../css/sidebar.css';
 import logo from '../assets/OtisLogo.png';
 
+const Sidebar = () => {
+  const [isOrdensOpen, setOrdensOpen] = useState(false);
 
-
-const Sidebar = ({ onOrdensClick }) => { // <-- aqui
   return (
     <div className="sidebar">
       <div className='logo'>
         <img src={logo} alt='Logo Otis' />
       </div>
       <ul>
-        <li>Home</li>
-        <li onClick={onOrdensClick}>Ordens de Serviço</li>
-        <li>Estoque</li>
-        <li>Filiais</li>
-        <li>Usuários</li>
-        <li>Fornecedores</li>
-        <li>Clientes</li>
+        <li><Link to="/">Home</Link></li>
+
+        <li onClick={() => setOrdensOpen(!isOrdensOpen)} className="menu-item">
+          Ordens de Serviço
+          <span className="arrow">{isOrdensOpen ? '▼' : '►'}</span>
+        </li>
+
+        {isOrdensOpen && (
+          <ul className="submenu">
+            <li><Link to="/corretiva">Corretiva</Link></li>
+            <li><Link to="/preventiva">Preventiva</Link></li>
+            <li><Link to="/instalacao">Instalação</Link></li>
+            <li><Link to="/rastreamento">Rastreamento</Link></li>
+          </ul>
+        )}
+
+        <li><Link to="/estoque">Estoque</Link></li>
+        <li><Link to="/filiais">Filiais</Link></li>
+        <li><Link to="/usuarios">Usuários</Link></li>
+        <li><Link to="/fornecedores">Fornecedores</Link></li>
+        <li><Link to="/clientes">Clientes</Link></li>
       </ul>
     </div>
   );
