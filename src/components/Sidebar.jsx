@@ -32,10 +32,7 @@ const Sidebar = () => {
         <li><Link to="/fornecedores">Fornecedores</Link></li>
         <li><Link to="/clientes">Clientes</Link></li>
       </ul>
-      <div className="user-account">
-        <div className="profile-pic"></div>
-        <Link to="/account">Perfil</Link>
-      </div>
+
     </div>
   );
 };
