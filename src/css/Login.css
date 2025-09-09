@@ -1,0 +1,62 @@
+/* src/css/Login.css */
+:root {
+  --primary-color-custom: #041c44;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.login-card .card-title {
+  color: var(--primary-color-custom);
+  font-size: 1.5rem;
+}
+
+.login-card .form-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.login-card .form-control {
+  border-radius: 6px;
+  border-color: #d1d5db;
+}
+
+.login-card .btn-custom {
+  background-color: var(--primary-color-custom);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.login-card .btn-custom:hover {
+  background-color: #0a2e66;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .login-card .card-title {
+    font-size: 1.2rem;
+  }
+}

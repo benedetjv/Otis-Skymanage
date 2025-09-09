@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaCogs } from "react-icons/fa";
+import { FaCogs, FaPlus } from "react-icons/fa";
 
 const Estoque = () => {
   const itensIniciais = [
@@ -31,12 +31,24 @@ const Estoque = () => {
 
   const [itens, setItens] = useState(itensIniciais);
   const [busca, setBusca] = useState("");
+  const [isModalOpen, setModalOpen] = useState(false);
 
   const itensFiltrados = itens.filter(
     (item) =>
       item.descricao.toLowerCase().includes(busca.toLowerCase()) ||
       item.codigo.toLowerCase().includes(busca.toLowerCase())
   );
+
+  const handleAdicionarItem = (novoItem) => {
+    const novoId = Math.max(...itens.map(item => item.id)) + 1;
+    const itemCompleto = {
+      ...novoItem,
+      id: novoId
+    };
+    
+    setItens([...itens, itemCompleto]);
+    setModalOpen(false);
+  };
 
   return (
     <div style={{ padding: 20 }}>
@@ -61,8 +73,21 @@ const Estoque = () => {
           style={{ maxWidth: "300px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         />
 
-        <button style={{ background: "#041c44", color: "white", padding: "8px 16px", borderRadius: 6, border: "none", cursor: "pointer" }}>
-           + Novo Item
+        <button 
+          onClick={() => setModalOpen(true)}
+          style={{ 
+            background: "#041c44", 
+            color: "white", 
+            padding: "8px 16px", 
+            borderRadius: 6, 
+            border: "none", 
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: 6
+          }}
+        >
+          <FaPlus size={14} /> Novo Item
         </button>
       </div>
 
@@ -118,6 +143,104 @@ const Estoque = () => {
           ))}
         </tbody>
       </table>
+
+      {/* Modal de cadastro de novo item */}
+      {isModalOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 9999,
+          }}
+          onClick={(e) => e.target === e.currentTarget && setModalOpen(false)}
+        >
+          <div
+            style={{
+              background: "#fff",
+              padding: 30,
+              borderRadius: 12,
+              width: 400,
+              boxShadow: "0 8px 20px rgba(0,0,0,0.2)",
+              maxHeight: "90vh",
+              overflowY: "auto"
+            }}
+          >
+            <h2 style={{ marginBottom: 20, color: "#041c44" }}>Novo Item</h2>
+            
+            <div style={{ marginBottom: 10 }}>
+              <label style={{ display: "block", marginBottom: 5, color: "#374151", fontWeight: "500" }}>Código</label>
+              <input 
+                type="text" 
+                placeholder="Ex: PEC-001" 
+                style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} 
+              />
+            </div>
+            
+            <div style={{ marginBottom: 10 }}>
+              <label style={{ display: "block", marginBottom: 5, color: "#374151", fontWeight: "500" }}>Descrição</label>
+              <input 
+                type="text" 
+                placeholder="Descrição do item" 
+                style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} 
+              />
+            </div>
+            
+            <div style={{ marginBottom: 10 }}>
+              <label style={{ display: "block", marginBottom: 5, color: "#374151", fontWeight: "500" }}>Quantidade</label>
+              <input 
+                type="number" 
+                placeholder="0" 
+                min="0"
+                style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} 
+              />
+            </div>
+            
+            <div style={{ marginBottom: 20 }}>
+              <label style={{ display: "block", marginBottom: 5, color: "#374151", fontWeight: "500" }}>Local</label>
+              <input 
+                type="text" 
+                placeholder="Ex: SP - Matriz" 
+                style={{ width: "100%", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} 
+              />
+            </div>
+            
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+              <button 
+                onClick={() => setModalOpen(false)} 
+                style={{ 
+                  padding: "8px 16px", 
+                  borderRadius: 6, 
+                  border: "1px solid #d1d5db", 
+                  background: "#fff",
+                  color: "#374151",
+                  cursor: "pointer"
+                }}
+              >
+                Cancelar
+              </button>
+              <button 
+                style={{ 
+                  padding: "8px 16px", 
+                  borderRadius: 6, 
+                  border: "none", 
+                  background: "#041c44", 
+                  color: "#fff",
+                  cursor: "pointer"
+                }}
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

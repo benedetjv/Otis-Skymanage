@@ -14,6 +14,7 @@ import Estoque from './pages/Estoque.jsx';
 import Fornecedores from './pages/Fornecedores.jsx';
 import Filiais from './pages/Filiais.jsx';
 import Clientes from './pages/Clientes.jsx';
+import Login from './pages/Login.jsx';
 import './css/App.css';
 
 const App = () => {
@@ -32,6 +33,7 @@ const App = () => {
             <Route path="/estoque" element={<Estoque />} />
             <Route path="/fornecedores" element={<Fornecedores />} />
             <Route path="/filiais" element={<Filiais />} />
+            <Route path="/login" element={<Login />} />
             <Route path="/clientes" element={<Clientes/>} />
             
           </Routes>

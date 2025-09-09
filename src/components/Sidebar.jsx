@@ -32,6 +32,7 @@ const Sidebar = () => {
         <li><Link to="/fornecedores">Fornecedores</Link></li>
         <li><Link to="/clientes">Clientes</Link></li>
       </ul>
+        <li><Link to="/login">Login</Link></li>
 
     </div>
   );
