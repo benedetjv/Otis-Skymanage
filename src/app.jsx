@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import '@coreui/coreui/dist/css/coreui.min.css';
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
@@ -15,12 +16,19 @@ import Fornecedores from './pages/Fornecedores.jsx';
 import Filiais from './pages/Filiais.jsx';
 import Clientes from './pages/Clientes.jsx';
 import Login from './pages/Login.jsx';
+import Header from'./components/header/HeaderDropdown.jsx';
 import './css/App.css';
+
+export {
+  Breadcrumb,
+  HeaderDropdown,
+}
 
 const App = () => {
   return (
     <Router>
       <div className="app">
+        <Header />
         <Sidebar /> 
         <div className="main-content">
           <Routes>
