@@ -1,0 +1,160 @@
+/* src/css/Header.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* Largura total */
+  height: 60px;
+  background-color: #041c44; /* azul OTIS */
+  color: white;
+  padding: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+  transition: left 0.3s ease;
+}
+
+.header.expanded {
+  left: 220px; /* Desloca após a Sidebar expandida */
+}
+
+.header.collapsed {
+  left: 0; /* Alinha à esquerda quando a Sidebar está colapsada */
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centraliza todos os elementos */
+  height: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+  max-width: calc(100% - 40px); /* Ajusta o max-width para evitar overflow */
+  margin: 0 auto; /* Centraliza o contêiner */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.hamburger-icon {
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+  margin-right: 15px;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  max-width: 600px; /* Aumenta a largura */
+  flex-grow: 1; /* Ocupa o espaço central */
+  margin: 0 20px; /* Espaçamento simétrico */
+}
+
+.search-icon {
+  position: absolute;
+  margin-left: 15px;
+  color: #adb5bd;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 15px 10px 40px; /* Aumenta o padding */
+  border: none;
+  border-radius: 25px; /* Arredondamento */
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+}
+
+.dropdown {
+  position: relative;
+  margin-left: 15px;
+}
+
+.dropdown-icon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.dropdown-icon:hover {
+  color: #1abc9c;
+}
+
+.profile-icon {
+  font-size: 1.5rem;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  padding: 10px 0;
+  z-index: 1001;
+  color: #333;
+}
+
+.profile-menu {
+  min-width: 150px;
+}
+
+.dropdown-item {
+  padding: 8px 15px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+}
+
+.dropdown-item:hover {
+  background-color: #f1f3f5;
+}
+
+.time, .due {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    left: 0; /* Ocupa toda a largura */
+  }
+
+  .header.expanded,
+  .header.collapsed {
+    left: 0;
+  }
+
+  .header-content {
+    max-width: 100%; /* Ocupa toda a largura */
+    justify-content: space-between; /* Alinha itens nas extremidades */
+  }
+
+  .header-search {
+    max-width: 200px;
+  }
+
+  .search-input {
+    font-size: 0.9rem;
+  }
+
+  .dropdown-icon {
+    font-size: 1.1rem;
+  }
+}

@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import '../css/sidebar.css';
+import '../css/Sidebar.css';
 import logo from '../assets/OtisLogo.png';
 
-const Sidebar = () => {
+const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   const [isOrdensOpen, setOrdensOpen] = useState(false);
 
   return (
-    <div className="sidebar">
+    <div className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       <div className='logo'>
         <img src={logo} alt='Logo Otis' />
       </div>
@@ -31,9 +31,8 @@ const Sidebar = () => {
         <li><Link to="/usuarios">Usuários</Link></li>
         <li><Link to="/fornecedores">Fornecedores</Link></li>
         <li><Link to="/clientes">Clientes</Link></li>
-      </ul>
         <li><Link to="/login">Login</Link></li>
-
+      </ul>
     </div>
   );
 };

@@ -16,6 +16,9 @@ body {
   color: white;
   padding: 20px;
   box-sizing: border-box;
+  z-index: 900; /* Fica atrás do Header */
+  transition: all 0.3s ease; /* Transição para todos os atributos */
+  overflow: hidden; /* Garante que nada vaze */
 }
 
 /* Logo */
@@ -105,3 +108,10 @@ body {
 }
 
 body { background: #f8fafc; }
+
+.sidebar.collapsed {
+  width: 0; /* Reduz a largura para 0 */
+  padding: 0; /* Remove o padding */
+  overflow: hidden; /* Garante que nada seja visível */
+  transition: all 0.3s ease; /* Transição suave */
+}

@@ -1,141 +1,76 @@
-import React, { useEffect, useRef } from 'react'
-import { NavLink } from 'react-router-dom'
-import { useSelector, useDispatch } from 'react-redux'
-import {
-  CContainer,
-  CDropdown,
-  CDropdownItem,
-  CDropdownMenu,
-  CDropdownToggle,
-  CHeader,
-  CHeaderNav,
-  CHeaderToggler,
-  CNavLink,
-  CNavItem,
-  useColorModes,
-} from '@coreui/react'
-import CIcon from '@coreui/icons-react'
-import {
-  cilBell,
-  cilContrast,
-  cilEnvelopeOpen,
-  cilList,
-  cilMenu,
-  cilMoon,
-  cilSun,
-} from '@coreui/icons'
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FaBars, FaBell, FaTasks, FaUserCircle, FaSearch } from 'react-icons/fa';
+import '../css/Header.css';
 
-import { AppBreadcrumb } from './index'
-import { AppHeaderDropdown } from './header/index'
+const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
+  const [isNotificationsOpen, setNotificationsOpen] = useState(false);
+  const [isTasksOpen, setTasksOpen] = useState(false);
+  const [isProfileOpen, setProfileOpen] = useState(false);
 
-const Header = () => {
-  const headerRef = useRef()
-  const { colorMode, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
+  const notifications = [
+    { id: 1, text: 'Nova notificação às 04:51 PM -03, 24/09/2025', time: 'Há 5 min' },
+    { id: 2, text: 'Reunião agendada para amanhã', time: 'Há 1 hora' },
+  ];
 
-  const dispatch = useDispatch()
-  const sidebarShow = useSelector((state) => state.sidebarShow)
-
-  useEffect(() => {
-    document.addEventListener('scroll', () => {
-      headerRef.current &&
-        headerRef.current.classList.toggle('shadow-sm', document.documentElement.scrollTop > 0)
-    })
-  }, [])
+  const tasks = [
+    { id: 1, text: 'Finalizar relatório de estoque', due: 'Hoje' },
+    { id: 2, text: 'Reunião com equipe', due: '25/09/2025' },
+  ];
 
   return (
-    <CHeader position="sticky" className="mb-4 p-0" ref={headerRef}>
-      <CContainer className="border-bottom px-4" fluid>
-        <CHeaderToggler
-          onClick={() => dispatch({ type: 'set', sidebarShow: !sidebarShow })}
-          style={{ marginInlineStart: '-14px' }}
-        >
-          <CIcon icon={cilMenu} size="lg" />
-        </CHeaderToggler>
-        <CHeaderNav className="d-none d-md-flex">
-          <CNavItem>
-            <CNavLink to="/dashboard" as={NavLink}>
-              Dashboard
-            </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">Users</CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">Settings</CNavLink>
-          </CNavItem>
-        </CHeaderNav>
-        <CHeaderNav className="ms-auto">
-          <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilBell} size="lg" />
-            </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilList} size="lg" />
-            </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="#">
-              <CIcon icon={cilEnvelopeOpen} size="lg" />
-            </CNavLink>
-          </CNavItem>
-        </CHeaderNav>
-        <CHeaderNav>
-          <li className="nav-item py-1">
-            <div className="vr h-100 mx-2 text-body text-opacity-75"></div>
-          </li>
-          <CDropdown variant="nav-item" placement="bottom-end">
-            <CDropdownToggle caret={false}>
-              {colorMode === 'dark' ? (
-                <CIcon icon={cilMoon} size="lg" />
-              ) : colorMode === 'auto' ? (
-                <CIcon icon={cilContrast} size="lg" />
-              ) : (
-                <CIcon icon={cilSun} size="lg" />
-              )}
-            </CDropdownToggle>
-            <CDropdownMenu>
-              <CDropdownItem
-                active={colorMode === 'light'}
-                className="d-flex align-items-center"
-                as="button"
-                type="button"
-                onClick={() => setColorMode('light')}
-              >
-                <CIcon className="me-2" icon={cilSun} size="lg" /> Light
-              </CDropdownItem>
-              <CDropdownItem
-                active={colorMode === 'dark'}
-                className="d-flex align-items-center"
-                as="button"
-                type="button"
-                onClick={() => setColorMode('dark')}
-              >
-                <CIcon className="me-2" icon={cilMoon} size="lg" /> Dark
-              </CDropdownItem>
-              <CDropdownItem
-                active={colorMode === 'auto'}
-                className="d-flex align-items-center"
-                as="button"
-                type="button"
-                onClick={() => setColorMode('auto')}
-              >
-                <CIcon className="me-2" icon={cilContrast} size="lg" /> Auto
-              </CDropdownItem>
-            </CDropdownMenu>
-          </CDropdown>
-          <li className="nav-item py-1">
-            <div className="vr h-100 mx-2 text-body text-opacity-75"></div>
-          </li>
-          <AppHeaderDropdown />
-        </CHeaderNav>
-      </CContainer>
-      <CContainer className="px-4" fluid>
-        <AppBreadcrumb />
-      </CContainer>
-    </CHeader>
-  )
-}
+    <div className={`header ${isSidebarCollapsed ? 'collapsed' : 'expanded'}`}>
+      <div className="header-content">
+        <div className="header-left">
+          <FaBars className="hamburger-icon" onClick={toggleSidebar} />
+        </div>
+        <div className="header-search">
+          <FaSearch className="search-icon" />
+          <input
+            type="text"
+            placeholder="Pesquisar..."
+            className="search-input"
+          />
+        </div>
+        <div className="header-right">
+          <div className="dropdown">
+            <FaBell className="dropdown-icon" onClick={() => setNotificationsOpen(!isNotificationsOpen)} />
+            {isNotificationsOpen && (
+              <div className="dropdown-menu">
+                {notifications.map((notif) => (
+                  <div key={notif.id} className="dropdown-item">
+                    {notif.text} <span className="time">{notif.time}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="dropdown">
+            <FaTasks className="dropdown-icon" onClick={() => setTasksOpen(!isTasksOpen)} />
+            {isTasksOpen && (
+              <div className="dropdown-menu">
+                {tasks.map((task) => (
+                  <div key={task.id} className="dropdown-item">
+                    {task.text} <span className="due">{task.due}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="dropdown">
+            <FaUserCircle className="dropdown-icon profile-icon" onClick={() => setProfileOpen(!isProfileOpen)} />
+            {isProfileOpen && (
+              <div className="dropdown-menu profile-menu">
+                <div className="dropdown-item">Perfil</div>
+                <div className="dropdown-item">Configurações</div>
+                <div className="dropdown-item">Sair</div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-export default Header
+export default Header;

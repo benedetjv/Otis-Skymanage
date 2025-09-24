@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import '@coreui/coreui/dist/css/coreui.min.css';
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 import Sidebar from './components/Sidebar.jsx';
+import Header from './components/Header.jsx';
 import Home from './pages/Home.jsx';
 import Corretiva from './pages/Corretiva.jsx';
 import Preventiva from './pages/Preventiva.jsx';
@@ -16,21 +16,25 @@ import Fornecedores from './pages/Fornecedores.jsx';
 import Filiais from './pages/Filiais.jsx';
 import Clientes from './pages/Clientes.jsx';
 import Login from './pages/Login.jsx';
-import Header from'./components/header/HeaderDropdown.jsx';
 import './css/App.css';
 
-export {
-  Breadcrumb,
-  HeaderDropdown,
-}
-
 const App = () => {
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarCollapsed(!isSidebarCollapsed);
+  };
+
   return (
     <Router>
       <div className="app">
-        <Header />
-        <Sidebar /> 
-        <div className="main-content">
+        <Sidebar isCollapsed={isSidebarCollapsed} setIsCollapsed={setIsSidebarCollapsed} />
+        <Header 
+          isSidebarCollapsed={isSidebarCollapsed} 
+          toggleSidebar={toggleSidebar} 
+          className={isSidebarCollapsed ? 'collapsed' : 'expanded'} 
+        />
+        <div className="main-content" style={{ marginTop: '60px', marginLeft: isSidebarCollapsed ? '0' : '220px' }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/corretiva" element={<Corretiva />} />
@@ -42,8 +46,7 @@ const App = () => {
             <Route path="/fornecedores" element={<Fornecedores />} />
             <Route path="/filiais" element={<Filiais />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/clientes" element={<Clientes/>} />
-            
+            <Route path="/clientes" element={<Clientes />} />
           </Routes>
         </div>
       </div>
