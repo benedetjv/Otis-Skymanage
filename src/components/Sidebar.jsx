@@ -26,6 +26,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           <li><Link to="/rastreamento">Rastreamento</Link></li>
           <li><Link to="/chat-temporario">Chat Temporário</Link></li>
           <li><Link to="/chat-gerente-cliente">Contato ao Gerente</Link></li>
+          <li><Link to="/maquinas-ferramentas">Máquinas/Ferramentas</Link></li>
         </ul>
 
         <li><Link to="/estoque">Estoque</Link></li>
