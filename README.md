@@ -1,6 +1,6 @@
 # React + Vite
 
-##Repositório criado para o desenvolvimento do projeto Challenge OTIS para a banca final
+## Repositório criado para o desenvolvimento do projeto Challenge OTIS para a banca final
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
