@@ -32,6 +32,7 @@
   padding: 0 20px;
   box-sizing: border-box;
   width: 100%; /* Garante que ocupe a largura total disponível */
+  /*Dessa forma, o header não conflita com a sidebar*/
 }
 
 .header-left {
