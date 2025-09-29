@@ -10,9 +10,9 @@ const [isOrdensOpen, setOrdensOpen] = useState(false);
   return (
     <div className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       <div className='logo'>
-        <a href={linkDestino} target="_blank" rel="noopener noreferrer">
-        <img src={logo} alt='Logo Otis' />
-        </a>
+        <Link to="/">
+          <img src={logo} alt='Logo Otis' />
+        </Link>
       </div>
       <ul>
         <li><Link to="/">Home</Link></li>
