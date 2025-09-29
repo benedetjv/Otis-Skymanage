@@ -5,6 +5,9 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 import Sidebar from './components/Sidebar.jsx';
 import Header from './components/Header.jsx';
+import ChatGerenteCliente from './pages/ChatGerenteCliente.jsx';
+import ChatTemporario from './pages/ChatTemporario.jsx';
+import MaquinasFerramentas from './pages/MaquinasFerramentas.jsx';
 import Home from './pages/Home.jsx';
 import Corretiva from './pages/Corretiva.jsx';
 import Preventiva from './pages/Preventiva.jsx';
@@ -45,6 +48,15 @@ const App = () => {
             <Route path="/estoque" element={<Estoque />} />
             <Route path="/fornecedores" element={<Fornecedores />} />
             <Route path="/filiais" element={<Filiais />} />
+            <Route path="/chat-temporario" element={<ChatTemporario />} />
+            <Route
+              path="/chat-gerente-cliente"
+              element={<ChatGerenteCliente />}
+            />
+            <Route
+              path="/maquinas-ferramentas"
+              element={<MaquinasFerramentas />}
+            />
             <Route path="/login" element={<Login />} />
             <Route path="/clientes" element={<Clientes />} />
           </Routes>
