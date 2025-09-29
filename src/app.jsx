@@ -9,6 +9,7 @@ import ChatGerenteCliente from './pages/ChatGerenteCliente.jsx';
 import ChatTemporario from './pages/ChatTemporario.jsx';
 import MaquinasFerramentas from './pages/MaquinasFerramentas.jsx';
 import Home from './pages/Home.jsx';
+import RecuperarSenha from './pages/RecuperarSenha.jsx';
 import Corretiva from './pages/Corretiva.jsx';
 import Preventiva from './pages/Preventiva.jsx';
 import Instalacao from './pages/Instalacao.jsx';
@@ -43,6 +44,7 @@ const App = () => {
             <Route path="/corretiva" element={<Corretiva />} />
             <Route path="/preventiva" element={<Preventiva />} />
             <Route path="/instalacao" element={<Instalacao />} />
+            <Route path="/recuperar-senha" element={<RecuperarSenha />} />
             <Route path="/rastreamento" element={<Rastreamento />} />
             <Route path="/usuarios" element={<Usuarios />} />
             <Route path="/estoque" element={<Estoque />} />

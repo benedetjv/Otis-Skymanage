@@ -258,3 +258,14 @@
 .mapa-pais.hovered-custom {
     fill: #062b5a !important; 
 }
+
+
+.modal-grande .modal-content {
+  border-radius: 16px;
+  align-items: center;
+  justify-content: center;
+  width: 1000px;
+  padding: 1rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  height: 550px;          /* altura mínima */
+}

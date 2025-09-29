@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom';
 import '../css/Sidebar.css';
 import logo from '../assets/OtisLogo.png';
 
+const linkDestino = "/";
 const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
-  const [isOrdensOpen, setOrdensOpen] = useState(false);
+const [isOrdensOpen, setOrdensOpen] = useState(false);
 
   return (
     <div className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       <div className='logo'>
+        <a href={linkDestino} target="_blank" rel="noopener noreferrer">
         <img src={logo} alt='Logo Otis' />
+        </a>
       </div>
       <ul>
         <li><Link to="/">Home</Link></li>

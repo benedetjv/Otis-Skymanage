@@ -724,31 +724,51 @@ export default function Home() {
       </div>
 
       {/* modal para adicionar evento */}
-      <Modal show={showModal} onHide={() => setShowModal(false)}>
-        <Modal.Header closeButton>
-          <Modal.Title>Adicionar Evento - Dia {diaSelecionado}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          <Form.Group>
-            <Form.Label>Descrição do Evento</Form.Label>
-            <Form.Control
-              as="textarea"
-              rows={3}
-              placeholder="Digite o evento..."
-              value={novoEvento}
-              onChange={(e) => setNovoEvento(e.target.value)}
-            />
-          </Form.Group>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setShowModal(false)}>
-            Cancelar
-          </Button>
-          <Button variant="primary" onClick={handleAddEvento}>
-            Salvar Evento
-          </Button>
-        </Modal.Footer>
-      </Modal>
+<Modal 
+  show={showModal} 
+  onHide={() => setShowModal(false)} 
+  centered 
+  dialogClassName="modal-grande"
+>
+  <Modal.Header closeButton className="border-0">
+    <Modal.Title className="fw-bold text-primary fs-2">
+      📅 Adicionar Evento - Dia {diaSelecionado}
+    </Modal.Title>
+  </Modal.Header>
+
+  <Modal.Body className="px-5 py-4">
+    <Form.Group>
+      <Form.Label className="fw-semibold fs-5 mb-3">Descrição do Evento</Form.Label>
+      <Form.Control
+        as="textarea"
+        rows={6}
+        placeholder="Digite os detalhes do evento..."
+        value={novoEvento}
+        onChange={(e) => setNovoEvento(e.target.value)}
+        className="rounded-3 shadow-sm"
+        style={{ resize: "none", fontSize: "1.1rem", minHeight: "200px" }}
+      />
+    </Form.Group>
+  </Modal.Body>
+
+  <Modal.Footer className="border-0 d-flex justify-content-end px-5 pb-4 gap-3">
+    <Button 
+      variant="secondary" 
+      onClick={() => setShowModal(false)} 
+      className="px-4 py-2 rounded-3 fs-6"
+    >
+      Cancelar
+    </Button>
+    <Button 
+      variant="primary" 
+      onClick={handleAddEvento} 
+      className="px-4 py-2 rounded-3 fs-6"
+    >
+      Salvar Evento
+    </Button>
+  </Modal.Footer>
+</Modal>
+
     </div>
   );
 }
