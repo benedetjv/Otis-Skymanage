@@ -1,6 +1,8 @@
 import React from "react";
 import { FaUsers } from "react-icons/fa";
 
+
+//Oia que daora, a gente virou funcionário da OTIS!
 const USUARIOS = [
   { id: 1, nome: "Alan Carlos", cargo: "Técnico de Manutenção", email: "alan.carlos@otis.com" },
   { id: 2, nome: "Akira Teruya", cargo: "Engenheiro de Projetos", email: "akira.teruya@otis.com" },
