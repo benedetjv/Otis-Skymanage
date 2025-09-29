@@ -24,13 +24,15 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
         <div className="header-left">
           <FaBars className="hamburger-icon" onClick={toggleSidebar} />
         </div>
-        <div className="header-search">
-          <FaSearch className="search-icon" />
-          <input
-            type="text"
-            placeholder="Pesquisar..."
-            className="search-input"
-          />
+        <div className="header-center">
+          <div className="header-search">
+            <FaSearch className="search-icon" />
+            <input
+              type="text"
+              placeholder="Pesquisar..."
+              className="search-input"
+            />
+          </div>
         </div>
         <div className="header-right">
           <div className="dropdown">

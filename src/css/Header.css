@@ -1,8 +1,8 @@
-/* src/css/Header.css */
+
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 .header {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%; /* Largura total */
@@ -17,6 +17,7 @@
 
 .header.expanded {
   left: 220px; /* Desloca após a Sidebar expandida */
+  width: calc(100% - 220px);
 }
 
 .header.collapsed {
@@ -26,17 +27,17 @@
 .header-content {
   display: flex;
   align-items: center;
-  justify-content: center; /* Centraliza todos os elementos */
+  justify-content: space-between;
   height: 100%;
   padding: 0 20px;
   box-sizing: border-box;
-  max-width: calc(100% - 40px); /* Ajusta o max-width para evitar overflow */
-  margin: 0 auto; /* Centraliza o contêiner */
+  width: 100%; /* Garante que ocupe a largura total disponível */
 }
 
 .header-left {
   display: flex;
   align-items: center;
+  flex: 0 0 auto; /* Não cresce nem encolhe */
   margin-right: 20px;
 }
 
@@ -47,12 +48,19 @@
   margin-right: 15px;
 }
 
+.header-center {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto; /* Cresce para ocupar o espaço central */
+  justify-content: center; /* Centraliza a barra de pesquisa */
+}
+
 .header-search {
   display: flex;
   align-items: center;
-  max-width: 600px; /* Aumenta a largura */
-  flex-grow: 1; /* Ocupa o espaço central */
-  margin: 0 20px; /* Espaçamento simétrico */
+  max-width: 600px; /* Limita a largura da barra */
+  width: 100%; /* Ocupa toda a largura disponível no centro */
+  margin: 0; /* Remove margens para centralização precisa */
 }
 
 .search-icon {
@@ -75,6 +83,7 @@
 .header-right {
   display: flex;
   align-items: center;
+  flex: 0 0 auto; /* Não cresce nem encolhe */
   margin-left: 20px;
 }
 
@@ -136,14 +145,15 @@
     left: 0; /* Ocupa toda a largura */
   }
 
-  .header.expanded,
-  .header.collapsed {
-    left: 0;
-  }
 
   .header-content {
     max-width: 100%; /* Ocupa toda a largura */
-    justify-content: space-between; /* Alinha itens nas extremidades */
+    flex-wrap: wrap; /* Permite que os itens se ajustem em telas menores */
+  }
+
+  .header-center {
+    flex: 1 1 100%; /* Ocupa toda a largura em telas pequenas */
+    margin: 5px 0; /* Espaçamento vertical */
   }
 
   .header-search {
