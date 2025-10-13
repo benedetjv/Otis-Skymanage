@@ -454,39 +454,82 @@ export default function Home() {
       <div className="row mt-4">
         {/* gráfico circular de progresso */}
         <div className="col-md-4 d-flex justify-content-center align-items-stretch">
-          <Card className="h-100 w-100">
-            <Card.Body className="d-flex flex-column justify-content-center align-items-center text-center">
-              <Card.Title className="mb-3">Andamento do Projeto</Card.Title>
-              <div className="position-relative d-flex justify-content-center align-items-center my-3" style={{ width: 250, height: 250 }}>
-                <PieChart
-                  series={[
-                    {
-                      data: [
-                        { id: 0, value: progressoAtual, label: "Concluído" },
-                        { id: 1, value: 100 - progressoAtual, label: "Restante" },
-                      ],
-                      innerRadius: 80,
-                      colors: ['#0d6efd', '#dee2e6'], // Azul para concluído, cinza claro para restante
-                    },
-                  ]}
-                  width={250}
-                  height={250}
-                  slotProps={{ 
-                    legend: { hidden: true },
-                    pieChart: {
-                      margin: { left: 0, right: 0, top: 0, bottom: 0 }
-                    }
-                  }}
-                />
-                <div className="position-absolute text-center">
-                  <div className="mb-1">
-                    <h3 className="mb-0 fw-bold text-primary">{progressoAtual}%</h3>
-                  </div>
-                  <small className="text-muted">Concluído</small>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
+          <Card className="h-100 w-100 shadow-sm" style={{ borderRadius: '12px' }}>
+  {/* O d-flex flex-column align-items-center e text-center já centralizam o conteúdo horizontalmente. */}
+  <Card.Body className="d-flex flex-column align-items-center text-center p-5"> 
+    <Card.Title className="mb-4" style={{ color: '#041c44', fontSize: '1.25rem', fontWeight: 600 }}>
+      Andamento do Projeto
+    </Card.Title>
+
+    {/* GRÁFICO CIRCULAR APRIMORADO */}
+    <div style={{ position: 'relative', width: '100%', maxWidth: '280px', height: '280px' }}>
+      <PieChart
+        series={[
+          {
+            data: [
+              { id: 0, value: progressoAtual, label: 'Concluído' },
+              { id: 1, value: 100 - progressoAtual, label: 'Restante' },
+            ],
+            innerRadius: 80, // Aumentado para um anel mais robusto
+            outerRadius: 120, // Gráfico um pouco maior
+            colors: ['#041c44', '#dee2e6'],
+            cornerRadius: 6,
+            paddingAngle: 0, // Sem espaço entre as fatias para um look mais sólido
+          },
+        ]}
+        width={280} // Ajuste para o tamanho do div pai
+        height={280} // Ajuste para o tamanho do div pai
+        sx={{ '& .MuiChartsLegend-root': { display: 'none' } }}
+        slotProps={{
+          pieChart: { margin: { left: 0, right: 0, top: 0, bottom: 0 } },
+        }}
+      />
+      
+      {/* Texto centralizado no meio do anel (Melhorias de Estilo) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          textAlign: 'center',
+          // Removendo background e box-shadow para um visual mais clean, deixando apenas o texto
+        }}
+      >
+        <h2
+          style={{
+            margin: 0,
+            fontSize: '2.5rem', // Fonte maior para destaque
+            fontWeight: 'bold',
+            color: '#041c44', // Cor do progresso
+            lineHeight: '1',
+          }}
+        >
+          {progressoAtual}%
+        </h2>
+        <span style={{ color: '#6b7280', fontSize: '0.9rem', fontWeight: 500 }}>
+          Concluído
+        </span>
+      </div>
+    </div>
+    
+    {/* LEGENDA SIMPLIFICADA (Substitui as barras de progresso) */}
+    <div className="d-flex justify-content-center mt-4 gap-4 w-100">
+      <div className="d-flex align-items-center">
+        <span style={{ height: '10px', width: '10px', backgroundColor: '#041c44', borderRadius: '50%', display: 'inline-block', marginRight: '8px' }}></span>
+        <span className="text-muted" style={{ fontWeight: '500' }}>Concluído</span>
+      </div>
+      <div className="d-flex align-items-center">
+        <span style={{ height: '10px', width: '10px', backgroundColor: '#dee2e6', borderRadius: '50%', display: 'inline-block', marginRight: '8px' }}></span>
+        <span className="text-muted" style={{ fontWeight: '500' }}>Restante</span>
+      </div>
+    </div>
+
+    {/* O bloco <div className="w-100 mt-3"> com as ProgressBars foi removido
+        para evitar duplicação de informação e deixar o gráfico mais amigável. */}
+        
+  </Card.Body>
+</Card>
         </div>
 
         {/* timeline */}
