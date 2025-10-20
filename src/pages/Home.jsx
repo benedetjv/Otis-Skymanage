@@ -4,6 +4,12 @@ import Timeline from "../components/Timeline";
 import { PEDIDOS } from "../data/mockPedidos";
 import { PieChart } from "@mui/x-charts";
 import "../css/Home.css";
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../AuthContext';
+
+
+
+
 
 const funcionariosMock = [
   { id: 1, nome: "Teresa de Cassia", cargo: "Supervisor", distancia: "0.5 km", online: true },
@@ -346,6 +352,16 @@ const getPaisSVG = (nomePais) => {
 };
 
 export default function Home() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation(); // Adicionado para manter o estado da rota original
+
+  // Redireciona para a tela de Login se o usuário não estiver autenticado
+  if (!user) {
+    // Mantém a rota original como state para, talvez, tentar redirecionar após o login
+    navigate('/login', { replace: true, state: { from: location.pathname } });
+    return null; // Não renderiza o componente Home enquanto redireciona
+  }
   // --- timeline de pedidos ---
   const params = new URLSearchParams(window.location.search);
   const initialId = params.get("id") || PEDIDOS[0].id;
