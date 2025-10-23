@@ -1,12 +1,113 @@
-import React, { useState } from 'react';
-import { FaWrench } from 'react-icons/fa';
+import React, { useState } from "react";
+import { FaWrench } from "react-icons/fa";
+import OrderHistory from "../components/OrderHistory";
 
 const Corretiva = () => {
   const ordensIniciais = [
-    { id: 1, cliente: "Shopping Paulista", elevador: "ELEV-101", status: "Aberta", data: "2025-09-01" },
-    { id: 2, cliente: "Hospital Santa Casa", elevador: "ELEV-202", status: "Em andamento", data: "2025-09-02" },
-    { id: 3, cliente: "Condomínio Azul", elevador: "ELEV-303", status: "Concluída", data: "2025-08-28" },
-    { id: 4, cliente: "Escritório Central", elevador: "ELEV-404", status: "Aberta", data: "2025-09-03" },
+    {
+      id: 1,
+      cliente: "Shopping Paulista",
+      elevador: "ELEV-101",
+      status: "Aberta",
+      data: "2025-09-01",
+      history: [
+        {
+          id: "h1",
+          timestamp: "2025-09-01T09:00:00Z",
+          author: "Técnico João",
+          action: "Abertura",
+          details: "A ordem foi aberta por chamado emergencial.",
+        },
+        {
+          id: "h2",
+          timestamp: "2025-09-01T12:30:00Z",
+          author: "Supervisor Ana",
+          action: "Análise",
+          details:
+            "Verificado possível desgaste no freio. Solicitada peça de reposição.",
+          meta: "Prioridade Alta",
+        },
+      ],
+    },
+    {
+      id: 2,
+      cliente: "Hospital Santa Casa",
+      elevador: "ELEV-202",
+      status: "Em andamento",
+      data: "2025-09-02",
+      history: [
+        {
+          id: "h3",
+          timestamp: "2025-09-02T08:00:00Z",
+          author: "Técnico Maria",
+          action: "Visita",
+          details:
+            "Diagnóstico inicial realizado. Necessário ajuste de cabine.",
+        },
+      ],
+    },
+    {
+      id: 3,
+      cliente: "Condomínio Azul",
+      elevador: "ELEV-303",
+      status: "Concluída",
+      data: "2025-08-28",
+      history: [],
+    },
+    {
+      id: 4,
+      cliente: "Escritório Central",
+      elevador: "ELEV-404",
+      status: "Aberta",
+      data: "2025-09-03",
+      history: [],
+    },
+    {
+      id: 3,
+      cliente: "Condomínio Azul",
+      elevador: "ELEV-303",
+      status: "Concluída",
+      data: "2025-08-28",
+      history: [
+        {
+          id: "h9",
+          timestamp: "2025-08-25T11:00:00Z",
+          author: "Técnico Paulo",
+          action: "Abertura",
+          details: "Relato de ruído anormal.",
+        },
+        {
+          id: "h10",
+          timestamp: "2025-08-26T15:30:00Z",
+          author: "Técnico Paulo",
+          action: "Ajuste",
+          details: "Ajuste de folgas feito; ruído reduzido.",
+        },
+        {
+          id: "h11",
+          timestamp: "2025-08-28T09:00:00Z",
+          author: "Supervisor Lúcia",
+          action: "Fechamento",
+          details: "Cliente validou serviço.",
+        },
+      ],
+    },
+    {
+      id: 4,
+      cliente: "Escritório Central",
+      elevador: "ELEV-404",
+      status: "Aberta",
+      data: "2025-09-03",
+      history: [
+        {
+          id: "h12",
+          timestamp: "2025-09-03T09:20:00Z",
+          author: "Recepção",
+          action: "Abertura",
+          details: "Chamado técnico registrado pelo atendimento.",
+        },
+      ],
+    },
   ];
 
   const [filtroStatus, setFiltroStatus] = useState("Todos");
@@ -14,25 +115,42 @@ const Corretiva = () => {
   const [filtroMes, setFiltroMes] = useState("");
 
   const meses = [
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    "Janeiro",
+    "Fevereiro",
+    "Março",
+    "Abril",
+    "Maio",
+    "Junho",
+    "Julho",
+    "Agosto",
+    "Setembro",
+    "Outubro",
+    "Novembro",
+    "Dezembro",
   ];
 
-  const ordensFiltradas = ordensIniciais.filter(ordem => {
-    const matchStatus = filtroStatus === "Todos" || ordem.status === filtroStatus;
-    const matchBusca = ordem.cliente.toLowerCase().includes(busca.toLowerCase());
-    const matchMes = filtroMes === "" || new Date(ordem.data).getMonth() === parseInt(filtroMes);
+  const ordensFiltradas = ordensIniciais.filter((ordem) => {
+    const matchStatus =
+      filtroStatus === "Todos" || ordem.status === filtroStatus;
+    const matchBusca = ordem.cliente
+      .toLowerCase()
+      .includes(busca.toLowerCase());
+    const matchMes =
+      filtroMes === "" ||
+      new Date(ordem.data).getMonth() === parseInt(filtroMes);
     return matchStatus && matchBusca && matchMes;
   });
+
+  const [openHistoryFor, setOpenHistoryFor] = useState(null);
 
   return (
     <div style={{ padding: 20 }}>
       <div style={{ display: "flex", alignItems: "center" }}>
-        <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <FaWrench style={{ color: "#041c44" }} /> Ordens Corretivas
+        <h2 className="page-header">
+          <FaWrench /> Ordens Corretivas
         </h2>
       </div>
-      <p style={{ color: "#6b7280" }}>
+      <p className="page-subtitle">
         Aqui você pode consultar todas as ordens corretivas de elevadores.
       </p>
 
@@ -41,7 +159,8 @@ const Corretiva = () => {
         <select
           value={filtroStatus}
           onChange={(e) => setFiltroStatus(e.target.value)}
-          style={{ width: "200px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+          className="form-select"
+          style={{ width: "200px" }}
         >
           <option value="Todos">Todos os Status</option>
           <option value="Aberta">Aberta</option>
@@ -54,40 +173,30 @@ const Corretiva = () => {
           placeholder="Buscar por cliente..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          style={{ maxWidth: "300px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+          style={{ maxWidth: "300px" }}
         />
 
         <select
           value={filtroMes}
           onChange={(e) => setFiltroMes(e.target.value)}
-          style={{ width: "180px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+          className="form-select"
+          style={{ width: "180px" }}
         >
           <option value="">Todos os Meses</option>
           {meses.map((mes, index) => (
-            <option key={mes} value={index}>{mes}</option>
+            <option key={mes} value={index}>
+              {mes}
+            </option>
           ))}
         </select>
 
-        <button
-          style={{ background: "#041c44", color: "white", padding: "8px 16px", borderRadius: 6, border: "none", cursor: "pointer" }}
-        >
-         + Nova Ordem
+        <button className="btn-sm primary" style={{ width: 120 }}>
+          + Nova Ordem
         </button>
       </div>
 
       {/* Tabela */}
-      <table
-        style={{
-          width: "100%",
-          borderCollapse: "separate",
-          borderSpacing: 0,
-          marginTop: 20,
-          background: "white",
-          borderRadius: 12,
-          overflow: "hidden",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-        }}
-      >
+      <table className="table-clean" style={{ width: "100%", marginTop: 20 }}>
         <thead
           style={{
             background: "linear-gradient(90deg, #041c44, #0a2a66)",
@@ -110,9 +219,12 @@ const Corretiva = () => {
                 background: index % 2 === 0 ? "#f9fafb" : "white",
                 transition: "0.2s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = "#e5f1ff")
+              }
               onMouseLeave={(e) =>
-                (e.currentTarget.style.background = index % 2 === 0 ? "#f9fafb" : "white")
+                (e.currentTarget.style.background =
+                  index % 2 === 0 ? "#f9fafb" : "white")
               }
             >
               <td style={{ padding: 12 }}>{ordem.id}</td>
@@ -120,10 +232,42 @@ const Corretiva = () => {
               <td style={{ padding: 12 }}>{ordem.elevador}</td>
               <td style={{ padding: 12 }}>{ordem.status}</td>
               <td style={{ padding: 12 }}>{ordem.data}</td>
+              <td style={{ padding: 12 }}>
+                <button
+                  onClick={() =>
+                    setOpenHistoryFor(
+                      openHistoryFor === ordem.id ? null : ordem.id
+                    )
+                  }
+                  className="btn-sm primary"
+                  style={{ width: 110 }}
+                >
+                  Ver Histórico
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+      {openHistoryFor && (
+        <div className="history-panel">
+          <div className="history-header">
+            <strong>Histórico da Ordem #{openHistoryFor}</strong>
+            <button
+              className="btn-sm ghost"
+              onClick={() => setOpenHistoryFor(null)}
+            >
+              Fechar
+            </button>
+          </div>
+          <OrderHistory
+            history={
+              (ordensIniciais.find((o) => o.id === openHistoryFor) || {})
+                .history
+            }
+          />
+        </div>
+      )}
     </div>
   );
 };
