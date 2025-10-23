@@ -5,6 +5,8 @@ import gen2 from "../assets/gen2.jpg";
 import lightplus from "../assets/lightplus.jpg";
 import skyrise from "../assets/skyrise.jpg";
 
+//Seria importante programarmos uma aba com as informações de casa elevador pro usuário ver as especificações
+
 export default function Catalogo() {
   const elevador = {
     nome: "Gen2 Comfort",
