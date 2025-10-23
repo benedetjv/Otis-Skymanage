@@ -37,8 +37,8 @@ export default function Catalogo() {
   };
 
   return (
-    <div className="container my-5">
-      <div className="row justify-content-center">
+    <div className="container my-5 ">
+      <div className="flex-column justify-content-center align-items-center d-flex pt-5 pb-5">
         {/* Card do Gen2 Comfort */}
         <div className="col-md-10 mb-4">
           <div className="card-horizontal">
