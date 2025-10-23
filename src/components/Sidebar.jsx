@@ -1,45 +1,106 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import '../css/Sidebar.css';
-import logo from '../assets/OtisLogo.png';
+// src/components/Sidebar.jsx (VERSÃO COM FILTRO RBAC)
 
-const linkDestino = "/";
+import React, { useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../AuthContext'; 
+import { MENU_ITEMS } from '../sidebarConfig'; 
+import '../css/Sidebar.css';
+
+
 const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
-const [isOrdensOpen, setOrdensOpen] = useState(false);
+  const { user, can, logout } = useAuth(); 
+  const navigate = useNavigate();
+
+  // Estado para controlar o submenu de Ordens de Serviço
+  const [isOSMenuOpen, setIsOSMenuOpen] = useState(false);
+  
+  if (!user) {
+    return null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    // Redireciona para a página de login após o logout
+    navigate('/login');
+  };
 
   return (
-    <div className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
-      <div className='logo'>
-        <Link to="/">
-          <img src={logo} alt='Logo Otis' />
-        </Link>
+    <div className={`sidebar ${isCollapsed ? 'collapsed' : 'expanded'}`}>
+      {/* Cabeçalho com informações do usuário */}
+      <div className="sidebar-header text-center">
+        <h5 className="mt-2">Olá, {user.name.split(' ')[0]}</h5>
+        <p className="text-muted small">{user.role}</p> 
       </div>
-      <ul>
-        <li><Link to="/">Home</Link></li>
-
-        <li onClick={() => setOrdensOpen(!isOrdensOpen)} className="menu-item">
-          Ordens de Serviço
-          <span className="arrow">{isOrdensOpen ? '▼' : '►'}</span>
+      
+      <ul className="nav flex-column flex-grow-1">
+        {/* Renderiza o link Home estaticamente */}
+        <li className="nav-item">
+          <NavLink to="/home" className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}>
+            {/* Espaço para o ícone a ser adicionado depois */}
+            {!isCollapsed && <span>Home</span>}
+          </NavLink>
         </li>
 
-        <ul className={`submenu ${isOrdensOpen ? 'active' : ''}`}>
-          <li><Link to="/corretiva">Corretiva</Link></li>
-          <li><Link to="/preventiva">Preventiva</Link></li>
-          <li><Link to="/instalacao">Instalação</Link></li>
-          <li><Link to="/rastreamento">Rastreamento</Link></li>
-          <li><Link to="/chat-temporario">Chat Temporário</Link></li>
-          <li><Link to="/chat-gerente-cliente">Contato ao Gerente</Link></li>
-          <li><Link to="/maquinas-ferramentas">Máquinas/Ferramentas</Link></li>
-        </ul>
+        {/* Bloco para Ordens de Serviço com submenu como irmão */}
+        <>
+          <li className="nav-item">
+            <a 
+              href="#" 
+              className="nav-link" 
+              onClick={(e) => {
+                e.preventDefault();
+                setIsOSMenuOpen(!isOSMenuOpen);
+              }}
+              aria-expanded={isOSMenuOpen}
+            >
+              <span style={{ marginRight: '10px', width: '10px' }}>{isOSMenuOpen ? '▼' : '▶'}</span>
+              {!isCollapsed && <span>Ordens de Serviço</span>}
+            </a>
+          </li>
+          {/* O submenu é renderizado FORA do <li> para garantir o fluxo vertical */}
+          <ul className={`submenu ${isOSMenuOpen && !isCollapsed ? 'active' : ''}`}>
+            {can('VISUALIZAR_CORRETIVA') && (
+              <li><NavLink to="/corretiva" className="nav-link sub-link">Corretiva</NavLink></li>
+            )}
+            {can('VISUALIZAR_PREVENTIVA') && (
+              <li><NavLink to="/preventiva" className="nav-link sub-link">Preventiva</NavLink></li>
+            )}
+            <li><NavLink to="/instalacao" className="nav-link sub-link">Instalação</NavLink></li>
+          </ul>
+        </>
 
-        <li><Link to="/estoque">Estoque</Link></li>
-        <li><Link to="/filiais">Filiais</Link></li>
-        <li><Link to="/usuarios">Usuários</Link></li>
-        <li><Link to="/fornecedores">Fornecedores</Link></li>
-        <li><Link to="/clientes">Clientes</Link></li>
-        <li><Link to="/login">Login</Link></li>
-        <li><Link to="/catalogo">Catálogo</Link></li>
+        {/* Mapeia os itens restantes, excluindo os que já foram tratados */}
+        {MENU_ITEMS
+          // Filtra apenas os itens que foram movidos para o submenu "Ordens de Serviço"
+          .filter(item => !['/', '/corretiva', '/preventiva', '/instalacao'].includes(item.path)) 
+          .map((item) => {
+            const isPermRequired = item.requiredPermission;
+            if (!isPermRequired || can(isPermRequired)) {
+              return (
+                <li className="nav-item" key={item.path}>
+                  <NavLink 
+                    to={item.path} 
+                    className={({ isActive }) => 
+                      "nav-link" + (isActive ? " active" : "")
+                    }
+                  >
+                    {/* Espaço para o ícone a ser adicionado depois */}
+                    {!isCollapsed && <span>{item.label}</span>}
+                  </NavLink>
+                </li>
+              );
+            }
+            return null;
+          })}
+
+        {/* Botão de Sair / Trocar Usuário */}
+        <li className="nav-item mt-auto mb-2">
+          <button onClick={handleLogout} className="nav-link text-start w-100">
+            {!isCollapsed && <span>Sair</span>}
+          </button>
+        </li>
       </ul>
+      
     </div>
   );
 };

@@ -5,7 +5,7 @@ body {
 
 .main-content {
   margin-left: 220px; /* mesmo tamanho da sidebar, para não cagar */
-  padding: 20px;
+  padding: 0px;
 }
 
 /* Página - cabeçalho e cartões */

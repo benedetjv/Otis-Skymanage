@@ -1,11 +1,13 @@
 // src/components/Header.jsx
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import { FaBars, FaBell, FaTasks, FaUserCircle, FaSearch } from "react-icons/fa";
+import { useAuth } from '../AuthContext'; // Importa o hook de autenticação
 import "../css/Header.css";
 
 const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
   const navigate = useNavigate();             // ✅ Router hook
+  const { user, logout } = useAuth();         // ✅ Obtém usuário e função de logout
   const [term, setTerm] = useState("");       // ✅ estado do campo
 
   const [isNotificationsOpen, setNotificationsOpen] = useState(false);
@@ -31,6 +33,12 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
     setTasksOpen(false);
     setProfileOpen(false);
   };
+
+  // Função para lidar com o logout
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  }
 
   return (
     <div className={`header ${isSidebarCollapsed ? "collapsed" : "expanded"}`}>
@@ -81,16 +89,25 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
             )}
           </div>
 
-          <div className="dropdown">
-            <FaUserCircle className="dropdown-icon profile-icon" onClick={() => setProfileOpen(!isProfileOpen)} />
-            {isProfileOpen && (
-              <div className="dropdown-menu profile-menu">
-                <div className="dropdown-item">Perfil</div>
-                <div className="dropdown-item">Configurações</div>
-                <div className="dropdown-item">Sair</div>
-              </div>
-            )}
-          </div>
+          {/* Renderiza o ícone de perfil apenas se o usuário estiver logado */}
+          {user && (
+            <div className="dropdown">
+              <FaUserCircle className="dropdown-icon profile-icon" onClick={() => setProfileOpen(!isProfileOpen)} />
+              {isProfileOpen && (
+                <div className="dropdown-menu profile-menu">
+                  <div className="dropdown-header">
+                    <strong>{user.name}</strong>
+                    <div className="text-muted small">{user.role}</div>
+                  </div>
+                  <div className="dropdown-divider"></div>
+                  <div className="dropdown-item" onClick={() => navigate('/perfil')}>Perfil</div>
+                  <div className="dropdown-item" onClick={() => navigate('/configuracoes')}>Configurações</div>
+                  <div className="dropdown-divider"></div>
+                  <div className="dropdown-item" onClick={handleLogout}>Sair</div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
