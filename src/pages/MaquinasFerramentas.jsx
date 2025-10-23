@@ -1,48 +1,15 @@
 import React, { useState } from "react";
 import { FaTools } from "react-icons/fa";
 
-// Mock com mais detalhes para cada máquina/ferramenta
 const mockMaquinas = [
-  {
-    id: 1,
-    nome: "Elevador A",
-    tipo: "Máquina",
-    status: "Em operação",
-    fabricante: "Schindler",
-    modelo: "S1000",
-    anoFabricacao: 2018,
-    dataPreventiva: "2025-10-15",
-    observacoes: "Funcionamento normal, última manutenção realizada em 2025-09-01",
-  },
-  {
-    id: 2,
-    nome: "Ferramenta X",
-    tipo: "Ferramenta",
-    status: "Disponível",
-    fabricante: "Bosch",
-    modelo: "B200",
-    anoFabricacao: 2020,
-    dataPreventiva: "2025-12-01",
-    observacoes: "Sem problemas, calibrada recentemente",
-  },
-  {
-    id: 3,
-    nome: "Elevador B",
-    tipo: "Máquina",
-    status: "Manutenção",
-    fabricante: "Otis",
-    modelo: "O500",
-    anoFabricacao: 2016,
-    dataPreventiva: "2025-11-10",
-    observacoes: "Problema no motor, manutenção em andamento",
-  },
+  { id: 1, nome: "Elevador A", tipo: "Máquina", status: "Em operação" },
+  { id: 2, nome: "Ferramenta X", tipo: "Ferramenta", status: "Disponível" },
+  { id: 3, nome: "Elevador B", tipo: "Máquina", status: "Manutenção" },
 ];
 
 const MaquinasFerramentas = () => {
   const [busca, setBusca] = useState("");
   const [filtroStatus, setFiltroStatus] = useState("Todos");
-  const [modalAberto, setModalAberto] = useState(false);
-  const [maquinaSelecionada, setMaquinaSelecionada] = useState(null);
 
   const maquinasFiltradas = mockMaquinas.filter((m) => {
     const matchBusca =
@@ -51,16 +18,6 @@ const MaquinasFerramentas = () => {
     const matchStatus = filtroStatus === "Todos" || m.status === filtroStatus;
     return matchBusca && matchStatus;
   });
-
-  const abrirModal = (maquina) => {
-    setMaquinaSelecionada(maquina);
-    setModalAberto(true);
-  };
-
-  const fecharModal = () => {
-    setMaquinaSelecionada(null);
-    setModalAberto(false);
-  };
 
   return (
     <div style={{ padding: 20 }}>
@@ -177,7 +134,6 @@ const MaquinasFerramentas = () => {
                     marginRight: 6,
                     cursor: "pointer",
                   }}
-                  onClick={() => abrirModal(m)}
                 >
                   Detalhes
                 </button>
@@ -205,60 +161,6 @@ const MaquinasFerramentas = () => {
           )}
         </tbody>
       </table>
-
-      {/* Modal */}
-      {modalAberto && maquinaSelecionada && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1000,
-          }}
-          onClick={fecharModal}
-        >
-          <div
-            style={{
-              background: "white",
-              padding: 24,
-              borderRadius: 12,
-              minWidth: 400,
-              maxWidth: "80%",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3>{maquinaSelecionada.nome}</h3>
-            <p><strong>Tipo:</strong> {maquinaSelecionada.tipo}</p>
-            <p><strong>Status:</strong> {maquinaSelecionada.status}</p>
-            <p><strong>Fabricante:</strong> {maquinaSelecionada.fabricante}</p>
-            <p><strong>Modelo:</strong> {maquinaSelecionada.modelo}</p>
-            <p><strong>Ano de Fabricação:</strong> {maquinaSelecionada.anoFabricacao}</p>
-            <p><strong>Próxima Preventiva:</strong> {maquinaSelecionada.dataPreventiva}</p>
-            <p><strong>Observações:</strong> {maquinaSelecionada.observacoes}</p>
-            <div style={{ marginTop: 20, textAlign: "right" }}>
-              <button
-                onClick={fecharModal}
-                style={{
-                  background: "#e74c3c",
-                  color: "white",
-                  border: "none",
-                  borderRadius: 6,
-                  padding: "8px 16px",
-                  cursor: "pointer",
-                }}
-              >
-                Fechar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

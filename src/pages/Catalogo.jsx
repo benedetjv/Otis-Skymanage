@@ -32,13 +32,12 @@ export default function Catalogo() {
     capacidade: "1600 kg",
     velocidade: "12,5 m/s",
     percurso: "600 metros",
-    descricao:
-      "Uso em edifícios altos e sofisticados, desempenho superior.",
+    descricao: "Uso em edifícios altos e sofisticados, desempenho superior.",
   };
 
   return (
-    <div className="container my-5">
-      <div className="row justify-content-center">
+    <div className="container my-5 ">
+      <div className="flex-column justify-content-center align-items-center d-flex pt-5 pb-5">
         {/* Card do Gen2 Comfort */}
         <div className="col-md-10 mb-4">
           <div className="card-horizontal">
@@ -48,17 +47,24 @@ export default function Catalogo() {
               className="card-img-left"
             />
             <div className="card-body-horizontal">
-              <h5 className="card-title card-title-otis mb-2">{elevador.nome}</h5>
+              <h5 className="card-title card-title-otis mb-2">
+                {elevador.nome}
+              </h5>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Capacidade:</strong> {elevador.capacidade}
+                <strong className="card-text-strong">Capacidade:</strong>{" "}
+                {elevador.capacidade}
               </p>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Velocidade:</strong> {elevador.velocidade}
+                <strong className="card-text-strong">Velocidade:</strong>{" "}
+                {elevador.velocidade}
               </p>
               <p className="card-text card-text-otis mb-2">
-                <strong className="card-text-strong">Percurso:</strong> {elevador.percurso}
+                <strong className="card-text-strong">Percurso:</strong>{" "}
+                {elevador.percurso}
               </p>
-              <p className="card-text card-text-otis mb-3">{elevador.descricao}</p>
+              <p className="card-text card-text-otis mb-3">
+                {elevador.descricao}
+              </p>
               <button className="btn btn-otis">Ver Detalhes</button>
             </div>
           </div>
@@ -73,17 +79,24 @@ export default function Catalogo() {
               className="card-img-left"
             />
             <div className="card-body-horizontal">
-              <h5 className="card-title card-title-otis mb-2">{elevador_2.nome}</h5>
+              <h5 className="card-title card-title-otis mb-2">
+                {elevador_2.nome}
+              </h5>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Capacidade:</strong> {elevador_2.capacidade}
+                <strong className="card-text-strong">Capacidade:</strong>{" "}
+                {elevador_2.capacidade}
               </p>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Velocidade:</strong> {elevador_2.velocidade}
+                <strong className="card-text-strong">Velocidade:</strong>{" "}
+                {elevador_2.velocidade}
               </p>
               <p className="card-text card-text-otis mb-2">
-                <strong className="card-text-strong">Percurso:</strong> {elevador_2.percurso}
+                <strong className="card-text-strong">Percurso:</strong>{" "}
+                {elevador_2.percurso}
               </p>
-              <p className="card-text card-text-otis mb-3">{elevador_2.descricao}</p>
+              <p className="card-text card-text-otis mb-3">
+                {elevador_2.descricao}
+              </p>
               <button className="btn btn-otis">Ver Detalhes</button>
             </div>
           </div>
@@ -98,23 +111,28 @@ export default function Catalogo() {
               className="card-img-left"
             />
             <div className="card-body-horizontal">
-              <h5 className="card-title card-title-otis mb-2">{elevador_3.nome}</h5>
+              <h5 className="card-title card-title-otis mb-2">
+                {elevador_3.nome}
+              </h5>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Capacidade:</strong> {elevador_3.capacidade}
+                <strong className="card-text-strong">Capacidade:</strong>{" "}
+                {elevador_3.capacidade}
               </p>
               <p className="card-text card-text-otis mb-1">
-                <strong className="card-text-strong">Velocidade:</strong> {elevador_3.velocidade}
+                <strong className="card-text-strong">Velocidade:</strong>{" "}
+                {elevador_3.velocidade}
               </p>
               <p className="card-text card-text-otis mb-2">
-                <strong className="card-text-strong">Percurso:</strong> {elevador_3.percurso}
+                <strong className="card-text-strong">Percurso:</strong>{" "}
+                {elevador_3.percurso}
               </p>
-              <p className="card-text card-text-otis mb-3">{elevador_3.descricao}</p>
+              <p className="card-text card-text-otis mb-3">
+                {elevador_3.descricao}
+              </p>
               <button className="btn btn-otis">Ver Detalhes</button>
             </div>
           </div>
         </div>
-
-
       </div>
     </div>
   );

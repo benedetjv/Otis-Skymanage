@@ -1,19 +1,31 @@
 // src/components/Header.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaBars, FaBell, FaTasks, FaUserCircle, FaSearch } from "react-icons/fa";
+import {
+  FaBars,
+  FaBell,
+  FaTasks,
+  FaUserCircle,
+  FaSearch,
+} from "react-icons/fa";
+import { useAuth } from "../AuthContext"; // Importa o hook de autenticação
 import "../css/Header.css";
 
 const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
-  const navigate = useNavigate();             // ✅ Router hook
-  const [term, setTerm] = useState("");       // ✅ estado do campo
+  const navigate = useNavigate(); // ✅ Router hook
+  const { user, logout } = useAuth(); // ✅ Obtém usuário e função de logout
+  const [term, setTerm] = useState(""); // ✅ estado do campo
 
   const [isNotificationsOpen, setNotificationsOpen] = useState(false);
   const [isTasksOpen, setTasksOpen] = useState(false);
   const [isProfileOpen, setProfileOpen] = useState(false);
 
   const notifications = [
-    { id: 1, text: "Nova notificação às 04:51 PM -03, 24/09/2025", time: "Há 5 min" },
+    {
+      id: 1,
+      text: "Nova notificação às 04:51 PM -03, 24/09/2025",
+      time: "Há 5 min",
+    },
     { id: 2, text: "Reunião agendada para amanhã", time: "Há 1 hora" },
   ];
 
@@ -32,6 +44,12 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
     setProfileOpen(false);
   };
 
+  // Função para lidar com o logout
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <div className={`header ${isSidebarCollapsed ? "collapsed" : "expanded"}`}>
       <div className="header-content">
@@ -41,7 +59,11 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
 
         <div className="header-center">
           <div className="header-search">
-            <FaSearch className="search-icon" onClick={handleSearch} role="button" />
+            <FaSearch
+              className="search-icon"
+              onClick={handleSearch}
+              role="button"
+            />
             <input
               type="text"
               placeholder="Pesquisar..."
@@ -56,7 +78,10 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
 
         <div className="header-right">
           <div className="dropdown">
-            <FaBell className="dropdown-icon" onClick={() => setNotificationsOpen(!isNotificationsOpen)} />
+            <FaBell
+              className="dropdown-icon"
+              onClick={() => setNotificationsOpen(!isNotificationsOpen)}
+            />
             {isNotificationsOpen && (
               <div className="dropdown-menu">
                 {notifications.map((notif) => (
@@ -69,7 +94,10 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
           </div>
 
           <div className="dropdown">
-            <FaTasks className="dropdown-icon" onClick={() => setTasksOpen(!isTasksOpen)} />
+            <FaTasks
+              className="dropdown-icon"
+              onClick={() => setTasksOpen(!isTasksOpen)}
+            />
             {isTasksOpen && (
               <div className="dropdown-menu">
                 {tasks.map((task) => (
@@ -81,16 +109,40 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
             )}
           </div>
 
-          <div className="dropdown">
-            <FaUserCircle className="dropdown-icon profile-icon" onClick={() => setProfileOpen(!isProfileOpen)} />
-            {isProfileOpen && (
-              <div className="dropdown-menu profile-menu">
-                <div className="dropdown-item">Perfil</div>
-                <div className="dropdown-item">Configurações</div>
-                <div className="dropdown-item">Sair</div>
-              </div>
-            )}
-          </div>
+          {/* Renderiza o ícone de perfil apenas se o usuário estiver logado */}
+          {user && (
+            <div className="dropdown">
+              <FaUserCircle
+                className="dropdown-icon profile-icon"
+                onClick={() => setProfileOpen(!isProfileOpen)}
+              />
+              {isProfileOpen && (
+                <div className="dropdown-menu profile-menu">
+                  <div className="dropdown-header">
+                    <strong>{user.name}</strong>
+                    <div className="text-muted small">{user.role}</div>
+                  </div>
+                  <div className="dropdown-divider"></div>
+                  <div
+                    className="dropdown-item"
+                    onClick={() => navigate("/perfil")}
+                  >
+                    Perfil
+                  </div>
+                  <div
+                    className="dropdown-item"
+                    onClick={() => navigate("/configuracoes")}
+                  >
+                    Configurações
+                  </div>
+                  <div className="dropdown-divider"></div>
+                  <div className="dropdown-item" onClick={handleLogout}>
+                    Sair
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
