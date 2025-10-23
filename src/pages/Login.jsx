@@ -81,7 +81,7 @@ const Login = () => {
               <Form.Group className="mb-3" controlId="formUsername">
                 <Form.Control
                   type="text"
-                  placeholder="nome do usuario"
+                  placeholder="Nome do usuário"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
