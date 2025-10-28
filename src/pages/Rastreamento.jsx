@@ -4,20 +4,43 @@ import { FaMapMarkerAlt } from "react-icons/fa";
 import { PEDIDOS } from "../data/mockPedidos";
 
 export default function Rastreamento() {
-  const params = new URLSearchParams(window.location.search);
-  const initialId = params.get("id") || PEDIDOS[0].id;
+  const [filtroStatus, setFiltroStatus] = useState("");
+  const [filtroCliente, setFiltroCliente] = useState("");
+  const [filtroObra, setFiltroObra] = useState("");
+  const [filtroPedido, setFiltroPedido] = useState("");
+  const [filtroMesEntrega, setFiltroMesEntrega] = useState("");
 
-  const [pedidoId, setPedidoId] = useState(initialId);
+  // pedidos filtrados dinamicamente
+  const pedidosFiltrados = useMemo(() => {
+    return PEDIDOS.filter((p) => {
+      const matchStatus = filtroStatus ? p.status === filtroStatus : true;
+      const matchCliente = filtroCliente ? p.cliente === filtroCliente : true;
+      const matchObra = filtroObra ? p.obra === filtroObra : true;
+      const matchPedido = filtroPedido
+        ? p.id.toString().includes(filtroPedido)
+        : true;
+      const matchMesEntrega = filtroMesEntrega
+        ? new Date(p.previsaoEntrega).getMonth() === parseInt(filtroMesEntrega)
+        : true;
 
-  const pedido = useMemo(
-    () => PEDIDOS.find((p) => p.id === pedidoId) || PEDIDOS[0],
-    [pedidoId]
-  );
+      return matchStatus && matchCliente && matchObra && matchPedido && matchMesEntrega;
+    });
+  }, [filtroStatus, filtroCliente, filtroObra, filtroPedido, filtroMesEntrega]);
+
+  // opções únicas para cada filtro
+  const statusUnicos = [...new Set(PEDIDOS.map((p) => p.status))];
+  const clientesUnicos = [...new Set(PEDIDOS.map((p) => p.cliente))];
+  const obrasUnicas = [...new Set(PEDIDOS.map((p) => p.obra))];
+
+  // meses do ano
+  const meses = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ];
 
   return (
     <div
       style={{
-        marginLeft: "220px",
         display: "flex",
         justifyContent: "center",
         padding: "40px 16px",
@@ -43,70 +66,135 @@ export default function Rastreamento() {
         </p>
 
         <div style={{ display: "grid", gap: 16, marginTop: 24 }}>
-          {/* seletor de pedido */}
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <label htmlFor="pedido" style={{ fontWeight: 600 }}>
-              Selecione o pedido:
-            </label>
-            <select
-              id="pedido"
-              value={pedidoId}
-              onChange={(e) => setPedidoId(e.target.value)}
-              style={{
-                padding: 8,
-                borderRadius: 6,
-                border: "1px solid #d1d5db",
-              }}
-            >
-              {PEDIDOS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  #{p.id} — {p.cliente} — {p.obra}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* cartão com informações */}
+          {/* filtros */}
           <div
             style={{
-              padding: 16,
-              border: "1px solid #e5e7eb",
-              borderRadius: 12,
-              background: "white",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 12,
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
-            <h3 style={{ margin: 0 }}>Pedido #{pedido.id}</h3>
-            <div style={{ color: "#6b7280", marginTop: 4 }}>
-              Cliente:{" "}
-              <strong style={{ color: "#111827" }}>{pedido.cliente}</strong>{" "}
-              &nbsp;•&nbsp; Obra:{" "}
-              <strong style={{ color: "#111827" }}>{pedido.obra}</strong>
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Status:</label>
+              <select
+                value={filtroStatus}
+                onChange={(e) => setFiltroStatus(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {statusUnicos.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
             </div>
 
-            <div style={{ marginTop: 16 }}>
-              <Timeline statusAtual={pedido.status} />
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Cliente:</label>
+              <select
+                value={filtroCliente}
+                onChange={(e) => setFiltroCliente(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {clientesUnicos.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
             </div>
 
-            <div style={{ display: "grid", gap: 8, marginTop: 16 }}>
-              <div>
-                <strong>Modelo:</strong> {pedido.modelo}
-              </div>
-              <div>
-                <strong>Status atual:</strong> {pedido.status}
-              </div>
-              <div>
-                <strong>Previsão de entrega:</strong>{" "}
-                {new Date(pedido.previsaoEntrega).toLocaleDateString()}
-              </div>
-              <div>
-                <strong>Responsável atual:</strong> {pedido.responsavelAtual}
-              </div>
-              <div>
-                <strong>Observações:</strong> {pedido.observacoes}
-              </div>
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Obra:</label>
+              <select
+                value={filtroObra}
+                onChange={(e) => setFiltroObra(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todas</option>
+                {obrasUnicas.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Pedido #:</label>
+              <input
+                type="text"
+                value={filtroPedido}
+                onChange={(e) => setFiltroPedido(e.target.value)}
+                placeholder="Digite o número do pedido"
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              />
+            </div>
+
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Mês de entrega:</label>
+              <select
+                value={filtroMesEntrega}
+                onChange={(e) => setFiltroMesEntrega(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {meses.map((mes, index) => (
+                  <option key={mes} value={index}>
+                    {mes}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
+
+          {/* lista de pedidos filtrados */}
+          {pedidosFiltrados.length > 0 ? (
+            pedidosFiltrados.map((pedido) => (
+              <div
+                key={pedido.id}
+                style={{
+                  padding: 16,
+                  border: "1px solid #e5e7eb",
+                  borderRadius: 12,
+                  background: "white",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                  marginBottom: 16,
+                }}
+              >
+                <h3 style={{ margin: 0 }}>Pedido #{pedido.id}</h3>
+                <div style={{ color: "#6b7280", marginTop: 4 }}>
+                  Cliente: <strong style={{ color: "#111827" }}>{pedido.cliente}</strong>{" "}
+                  &nbsp;•&nbsp; Obra: <strong style={{ color: "#111827" }}>{pedido.obra}</strong>
+                </div>
+
+                <div style={{ marginTop: 16 }}>
+                  <Timeline statusAtual={pedido.status} />
+                </div>
+
+                <div style={{ display: "grid", gap: 8, marginTop: 16 }}>
+                  <div>
+                    <strong>Modelo:</strong> {pedido.modelo}
+                  </div>
+                  <div>
+                    <strong>Status atual:</strong> {pedido.status}
+                  </div>
+                  <div>
+                    <strong>Previsão de entrega:</strong>{" "}
+                    {new Date(pedido.previsaoEntrega).toLocaleDateString()}
+                  </div>
+                  <div>
+                    <strong>Responsável atual:</strong> {pedido.responsavelAtual}
+                  </div>
+                  <div>
+                    <strong>Observações:</strong> {pedido.observacoes}
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p style={{ textAlign: "center", color: "#6b7280" }}>
+              Nenhum pedido encontrado com os filtros selecionados.
+            </p>
+          )}
 
           {/* observação */}
           <div style={{ fontSize: 12, color: "#6b7280" }}>

@@ -11,12 +11,16 @@ body {
   position: fixed; /* Alterado de absolute para fixed */
   top: 0;
   left: 0;
-  width: 220px;
+  width: 14%;
   height: 100%;
   background-color: #041c44; /* azul OTIS */
   color: white;
   padding: 20px;
   box-sizing: border-box;
+  font-size: auto;
+  align-items: center;
+  justify-content: center;
+  display: column;
   z-index: 900; /* Fica atrás do Header */
   transition: all 0.3s ease; /* Transição para todos os atributos */
   overflow-y: auto;
@@ -24,12 +28,12 @@ body {
 }
 
 .sidebar::-webkit-scrollbar {
-  width: 6px;
+  width: 1vh;
 }
 
 .sidebar::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+  border-radius: 1vh;
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover {
@@ -40,17 +44,6 @@ body {
   background: transparent;
 }
 
-/* Logo */
-.sidebar .logo {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.sidebar .logo img {
-  width: 150px;
-  height: auto;
-}
-
 /* Menu */
 .sidebar ul {
   list-style: none;
@@ -59,7 +52,7 @@ body {
 }
 
 .sidebar li {
-  margin: 10px 0;
+  margin: 1vh 0;
   cursor: pointer;
   transition: 0.3s;
   display: flex;
@@ -70,7 +63,7 @@ body {
 .sidebar li:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
+  border-radius: 1vh;
 }
 
 /* Link ativo */
@@ -79,34 +72,33 @@ body {
   background: linear-gradient(90deg, rgba(26, 188, 156, 0.12), rgba(255, 255, 255, 0.02));
   color: #1abc9c;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 1vh;
 }
 
 /* Submenu */
 .submenu {
   list-style: none;
-  padding-left: 28px; /* Aumenta recuo para diferenciar */
-  margin-top: 5px;
+  padding-left: 2vh; /* Aumenta recuo para diferenciar */
+  margin-top: 2vh;
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease-out;
 }
 
 .submenu.active {
-  max-height: 500px;
-  padding-left: 10px;
+  max-height: 100vh;
+  padding-left: 2vh;
 }
 
 .submenu li {
-  padding: 6px 0;
+  padding: 1vh 0;
   display: block; /* Garante que itens do submenu não usem flex do pai */
-  margin-left: 4px;
+  margin-left: 1vh;
 }
 
 .submenu a {
   color: #e6f7f2; /* Tom mais claro para hierarquia */
-  font-size: 0.96em;
-  padding: 6px 8px;
+  padding: 1vh 1vh;
   display: block;
 }
 
@@ -117,7 +109,7 @@ body {
 
 /* Setinha */
 .arrow {
-  margin-left: 5px;
+  margin-left: 1vh;
 }
 
 /* Links do React Router */
@@ -130,46 +122,6 @@ body {
 
 .sidebar a:hover {
   color: #1abc9c;
-}
-
-/* User Account */
-.user-account {
-  position: absolute;
-  bottom: 20px;
-  width: 100%;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-}
-
-.user-account .profile-pic {
-  width: 20px;
-  height: 20px;
-  background-color: #1abc9c; /* Bolinha indicando foto de perfil */
-  border-radius: 50%;
-  margin-right: 10px;
-}
-
-.user-account a {
-  color: white;
-  text-decoration: none;
-}
-
-/* Botão Login */
-.login-btn {
-  background-color: #041c44; /* Azul OTIS */
-  border: none;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  width: 100%;
-  transition: background 0.3s;
-}
-
-.login-btn:hover {
-  background-color: #063173; /* Azul mais claro no hover */
 }
 
 /* Modal */

@@ -52,22 +52,6 @@ const Corretiva = () => {
       elevador: "ELEV-303",
       status: "Concluída",
       data: "2025-08-28",
-      history: [],
-    },
-    {
-      id: 4,
-      cliente: "Escritório Central",
-      elevador: "ELEV-404",
-      status: "Aberta",
-      data: "2025-09-03",
-      history: [],
-    },
-    {
-      id: 3,
-      cliente: "Condomínio Azul",
-      elevador: "ELEV-303",
-      status: "Concluída",
-      data: "2025-08-28",
       history: [
         {
           id: "h9",
@@ -113,6 +97,7 @@ const Corretiva = () => {
   const [filtroStatus, setFiltroStatus] = useState("Todos");
   const [busca, setBusca] = useState("");
   const [filtroMes, setFiltroMes] = useState("");
+  const [openHistoryFor, setOpenHistoryFor] = useState(null);
 
   const meses = [
     "Janeiro",
@@ -141,26 +126,26 @@ const Corretiva = () => {
     return matchStatus && matchBusca && matchMes;
   });
 
-  const [openHistoryFor, setOpenHistoryFor] = useState(null);
-
   return (
     <div style={{ padding: 20 }}>
       <div style={{ display: "flex", alignItems: "center" }}>
-        <h2 className="page-header">
-          <FaWrench /> Ordens Corretivas
+        <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <FaWrench style={{ color: "#041c44" }} /> Ordens Corretivas
         </h2>
       </div>
-      <p className="page-subtitle">
+      <p style={{ color: "#6b7280" }}>
         Aqui você pode consultar todas as ordens corretivas de elevadores.
       </p>
 
       {/* Filtros */}
-      <div className="d-flex gap-3 mb-3" style={{ flexWrap: "wrap", gap: 12 }}>
+      <div
+        className="d-flex gap-3 mb-3"
+        style={{ flexWrap: "wrap", gap: 12 }}
+      >
         <select
           value={filtroStatus}
           onChange={(e) => setFiltroStatus(e.target.value)}
-          className="form-select"
-          style={{ width: "200px" }}
+          style={{ width: "200px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         >
           <option value="Todos">Todos os Status</option>
           <option value="Aberta">Aberta</option>
@@ -173,14 +158,13 @@ const Corretiva = () => {
           placeholder="Buscar por cliente..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          style={{ maxWidth: "300px" }}
+          style={{ maxWidth: "300px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         />
 
         <select
           value={filtroMes}
           onChange={(e) => setFiltroMes(e.target.value)}
-          className="form-select"
-          style={{ width: "180px" }}
+          style={{ width: "180px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
         >
           <option value="">Todos os Meses</option>
           {meses.map((mes, index) => (
@@ -190,13 +174,33 @@ const Corretiva = () => {
           ))}
         </select>
 
-        <button className="btn-sm primary" style={{ width: 120 }}>
+        <button
+          style={{
+            background: "#041c44",
+            color: "white",
+            padding: "8px 16px",
+            borderRadius: 6,
+            border: "none",
+            cursor: "pointer",
+          }}
+        >
           + Nova Ordem
         </button>
       </div>
 
       {/* Tabela */}
-      <table className="table-clean" style={{ width: "100%", marginTop: 20 }}>
+      <table
+        style={{
+          width: "100%",
+          borderCollapse: "separate",
+          borderSpacing: 0,
+          marginTop: 20,
+          background: "white",
+          borderRadius: 12,
+          overflow: "hidden",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+        }}
+      >
         <thead
           style={{
             background: "linear-gradient(90deg, #041c44, #0a2a66)",
@@ -209,6 +213,7 @@ const Corretiva = () => {
             <th style={{ padding: 14, textAlign: "left" }}>Elevador</th>
             <th style={{ padding: 14, textAlign: "left" }}>Status</th>
             <th style={{ padding: 14, textAlign: "left" }}>Data</th>
+            <th style={{ padding: 14, textAlign: "left" }}>Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -219,9 +224,7 @@ const Corretiva = () => {
                 background: index % 2 === 0 ? "#f9fafb" : "white",
                 transition: "0.2s",
               }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.background = "#e5f1ff")
-              }
+              onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
               onMouseLeave={(e) =>
                 (e.currentTarget.style.background =
                   index % 2 === 0 ? "#f9fafb" : "white")
@@ -235,12 +238,16 @@ const Corretiva = () => {
               <td style={{ padding: 12 }}>
                 <button
                   onClick={() =>
-                    setOpenHistoryFor(
-                      openHistoryFor === ordem.id ? null : ordem.id
-                    )
+                    setOpenHistoryFor(openHistoryFor === ordem.id ? null : ordem.id)
                   }
-                  className="btn-sm primary"
-                  style={{ width: 110 }}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: 6,
+                    border: "none",
+                    background: "#0a2a66",
+                    color: "white",
+                    cursor: "pointer",
+                  }}
                 >
                   Ver Histórico
                 </button>
@@ -249,22 +256,35 @@ const Corretiva = () => {
           ))}
         </tbody>
       </table>
+
+      {/* Painel de Histórico */}
       {openHistoryFor && (
-        <div className="history-panel">
-          <div className="history-header">
+        <div
+          style={{
+            marginTop: 20,
+            padding: 16,
+            border: "1px solid #d1d5db",
+            borderRadius: 8,
+            background: "#f9fafb",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <strong>Histórico da Ordem #{openHistoryFor}</strong>
             <button
-              className="btn-sm ghost"
               onClick={() => setOpenHistoryFor(null)}
+              style={{
+                padding: "4px 8px",
+                borderRadius: 4,
+                border: "none",
+                background: "#e5e7eb",
+                cursor: "pointer",
+              }}
             >
               Fechar
             </button>
           </div>
           <OrderHistory
-            history={
-              (ordensIniciais.find((o) => o.id === openHistoryFor) || {})
-                .history
-            }
+            history={(ordensIniciais.find((o) => o.id === openHistoryFor) || {}).history}
           />
         </div>
       )}

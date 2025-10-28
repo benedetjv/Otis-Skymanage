@@ -6,7 +6,7 @@
   top: 0;
   left: 0;
   width: 100%; /* Largura total */
-  height: 60px;
+  height: 7vh;
   background-color: #041c44; /* azul OTIS */
   color: white;
   padding: 0;
@@ -16,8 +16,8 @@
 }
 
 .header.expanded {
-  left: 220px; /* Desloca após a Sidebar expandida */
-  width: calc(100% - 220px);
+  left: 14%; /* Desloca após a Sidebar expandida */
+  width: 86%;
 }
 
 .header.collapsed {
@@ -155,10 +155,6 @@
   .header-center {
     flex: 1 1 100%; /* Ocupa toda a largura em telas pequenas */
     margin: 5px 0; /* Espaçamento vertical */
-  }
-
-  .header-search {
-    max-width: 200px;
   }
 
   .search-input {

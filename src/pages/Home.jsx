@@ -19,6 +19,13 @@ const funcionariosMock = [
   { id: 5, nome: "José Smith", cargo: "Engenheiro de Campo", distancia: "1.5 km", online: true },
 ];
 
+const dadosEstoqueSP = [
+  { item: 'Cabos de Tração', count: 450, limite: 500, cor: '#0d6efd' },
+  { item: 'Placas de Controle', count: 120, limite: 200, cor: '#041c44' },
+  { item: 'Sensores de Porta', count: 850, limite: 1000, cor: '#ffb422' },
+  { item: 'Óleo Hidráulico (L)', count: 90, limite: 100, cor: '#6ea8fe' },
+];
+
 const paisesInfo = {
   // Dados dos países (mantidos da sua versão original)
   Brasil: {
@@ -566,6 +573,109 @@ export default function Home() {
           </Card>
         </div>
       </div>
+
+            {/* LINHA FINAL: MAPA E INFORMAÇÕES (COM ALTURAS IGUAIS) */}
+              <div className="row mt-4 mb-4 equal-height-cards"> 
+                {/* Coluna do Mapa */}
+                <div className="col-md-7 d-flex align-items-stretch"> {/* Adicionado d-flex align-items-stretch */}
+                  <Card className="h-100 w-100"> {/* Card do Mapa com h-100 */}
+                    <Card.Body>
+                      <Card.Title>Mapa Interativo - América Latina</Card.Title>
+                      
+                      <div className="mapa-container">
+                        <div className="zoom-controls">
+                          <Button variant="custom" size="sm" onClick={handleZoomIn}>
+                            Zoom In
+                          </Button>
+                          <Button variant="custom" size="sm" onClick={handleZoomOut}>
+                            Zoom Out
+                          </Button>
+                        </div>
+                        <svg
+                          ref={svgRef}
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="240 350 200 300"
+                          width="100%"
+                          height="500" // Altura fixa do SVG interno
+                          className="mapa-america-latina"
+                          style={{
+                            transform: transformStyle,
+                            transformOrigin: 'center',
+                            transition: 'transform 0.3s ease'
+                          }}
+                        >
+                          {mapaPaises.map((pais) => (
+                            <path
+                              key={pais.id}
+                              id={pais.id}
+                              d={pais.d}
+                              className={`mapa-pais ${
+                                paisHover === pais.nome || paisSelecionado === pais.nome ? "destaque" : ""
+                              }`}
+                              fill={
+                                paisSelecionado === pais.nome
+                                  ? "#0d6efd"
+                                  : paisHover === pais.nome
+                                  ? "#6ea8fe"
+                                  : "#e9ecef"
+                              }
+                              stroke="#adb5bd"
+                              strokeWidth="0.5"
+                              onMouseEnter={() => setPaisHover(pais.nome)}
+                              onMouseLeave={() => setPaisHover(null)}
+                              onClick={() => setPaisSelecionado(pais.nome)}
+                              style={{ cursor: "pointer" }}
+                            />
+                          ))}
+                        </svg>
+                      </div>
+                    </Card.Body>
+                  </Card>
+                </div>
+
+                {/* info do país COM SVG NO CANTO DIREITO */}
+                <div className="col-md-5 d-flex align-items-stretch"> {/* Adicionado d-flex align-items-stretch */}
+                  <Card className="h-100 w-100"> {/* Adicionado h-100 e w-100 para igualar a altura */}
+                    <Card.Body>
+                      <Card.Title>
+                        {paisSelecionado
+                          ? `Informações - ${paisSelecionado}`
+                          : "Informações do País"}
+                      </Card.Title>
+                      {paisSelecionado ? (
+                        <div className="pais-info-container small">
+                          <div className="pais-content">
+                            <h5>{paisSelecionado}</h5>
+                            <p><strong>Total de Funcionários:</strong> {paisesInfo[paisSelecionado].funcionarios}</p>
+                            <p><strong>Contratos:</strong> {paisesInfo[paisSelecionado].contratos}</p>
+                            <p><strong>Picos em Estoques:</strong> {paisesInfo[paisSelecionado].estoques} locais ativos</p>
+                            <p><strong>Market Share:</strong> {paisesInfo[paisSelecionado].marketShare}</p>
+                            <p><strong>Total de Instalações:</strong> {paisesInfo[paisSelecionado].totalInstallations}</p>
+                            <p><strong>Crescimento Anual:</strong> {paisesInfo[paisSelecionado].annualGrowth}</p>
+                            <p><strong>Projetos Chave:</strong> {paisesInfo[paisSelecionado].keyProjects}</p>
+                            <p><strong>Detalhes:</strong> {paisesInfo[paisSelecionado].detalhes}</p>
+                            <Button variant="custom" href="/fornecedores" className="mt-3 w-100 btn-sm">
+                              Ver Detalhes Completos
+                            </Button>
+                          </div>
+                          
+                          <div className="pais-svg-container">
+                            {getPaisSVG(paisSelecionado)}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center text-muted py-4 d-flex flex-column justify-content-center h-100">
+                          <i className="bi bi-globe-americas" style={{ fontSize: "3rem" }}></i>
+                          <p className="mt-3">
+                            Passe o mouse ou clique sobre um país para ver informações detalhadas.
+                          </p>
+                        </div>
+                      )}
+                    </Card.Body>
+                  </Card>
+                </div>
+              </div>
+
           
           {/* NOVA LINHA 3: KPIS E GRÁFICOS DE ANÁLISE (4 COLUNAS COMPACTAS) */}
           <div className="row mt-4 mb-4"> {/* Nova linha separada para os KPIs */}
@@ -720,108 +830,38 @@ export default function Home() {
               </Card.Body>
             </Card>
           </div>
+
+          {/* GRÁFICO 8: Peças em Estoque - SP Matriz */}
+            <div className="col-md-3 d-flex align-items-stretch">
+              <Card className="h-100 w-100">
+                <Card.Body className="p-3">
+                  <Card.Title style={{ fontSize: '1rem' }}>Estoque Filial SP - Matriz</Card.Title>
+                  <p className="text-muted small mb-3">Contagem de peças críticas (Limite: 100%)</p>
+                  <div className="small">
+                    {dadosEstoqueSP.map((d, index) => (
+                      <div key={index} className="mb-2">
+                        <span className="fw-bold text-dark" style={{ fontSize: '0.85rem' }}>{d.item}</span>
+                        <div className="d-flex justify-content-between align-items-center">
+                          <span className="text-muted small">{d.count} / {d.limite}</span>
+                          <span className="fw-bold" style={{ color: d.count / d.limite < 0.2 ? 'red' : 'green' }}>
+                            {Math.round((d.count / d.limite) * 100)}%
+                          </span>
+                        </div>
+                        <ProgressBar 
+                          now={(d.count / d.limite) * 100} 
+                          variant={d.count / d.limite > 0.9 ? 'success' : d.count / d.limite < 0.3 ? 'danger' : 'warning'}
+                          style={{ height: '8px' }} 
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-muted mt-2 text-center small"><small>Óleo hidráulico abaixo de 90% da capacidade.</small></p>
+                </Card.Body>
+              </Card>
+            </div>
       </div>
       
-      {/* LINHA FINAL: MAPA E INFORMAÇÕES (MANTIDO) */}
-      <div className="row mt-4 mb-4">
-        <div className="col-md-7">
-          <Card>
-            <Card.Body>
-              <Card.Title>Mapa Interativo - América Latina</Card.Title>
-              
-              <div className="mapa-container">
-                <div className="zoom-controls">
-                  <Button variant="custom" size="sm" onClick={handleZoomIn}>
-                    Zoom In
-                  </Button>
-                  <Button variant="custom" size="sm" onClick={handleZoomOut}>
-                    Zoom Out
-                  </Button>
-                </div>
-                <svg
-                  ref={svgRef}
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="240 350 200 300"
-                  width="100%"
-                  height="500" // Mantido 500px para detalhe do mapa
-                  className="mapa-america-latina"
-                  style={{
-                    transform: transformStyle,
-                    transformOrigin: 'center',
-                    transition: 'transform 0.3s ease'
-                  }}
-                >
-                  {mapaPaises.map((pais) => (
-                    <path
-                      key={pais.id}
-                      id={pais.id}
-                      d={pais.d}
-                      className={`mapa-pais ${
-                        paisHover === pais.nome || paisSelecionado === pais.nome ? "destaque" : ""
-                      }`}
-                      fill={
-                        paisSelecionado === pais.nome
-                          ? "#0d6efd"
-                          : paisHover === pais.nome
-                          ? "#6ea8fe"
-                          : "#e9ecef"
-                      }
-                      stroke="#adb5bd"
-                      strokeWidth="0.5"
-                      onMouseEnter={() => setPaisHover(pais.nome)}
-                      onMouseLeave={() => setPaisHover(null)}
-                      onClick={() => setPaisSelecionado(pais.nome)}
-                      style={{ cursor: "pointer" }}
-                    />
-                  ))}
-                </svg>
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
 
-        {/* info do país COM SVG NO CANTO DIREITO */}
-        <div className="col-md-5">
-          <Card>
-            <Card.Body>
-              <Card.Title>
-                {paisSelecionado
-                  ? `Informações - ${paisSelecionado}`
-                  : "Informações do País"}
-              </Card.Title>
-              {paisSelecionado ? (
-                <div className="pais-info-container small">
-                  <div className="pais-content">
-                    <h5>{paisSelecionado}</h5>
-                    <p><strong>Total de Funcionários:</strong> {paisesInfo[paisSelecionado].funcionarios}</p>
-                    <p><strong>Contratos:</strong> {paisesInfo[paisSelecionado].contratos}</p>
-                    <p><strong>Picos em Estoques:</strong> {paisesInfo[paisSelecionado].estoques} locais ativos</p>
-                    <p><strong>Market Share:</strong> {paisesInfo[paisSelecionado].marketShare}</p>
-                    <p><strong>Total de Instalações:</strong> {paisesInfo[paisSelecionado].totalInstallations}</p>
-                    <p><strong>Crescimento Anual:</strong> {paisesInfo[paisSelecionado].annualGrowth}</p>
-                    <p><strong>Projetos Chave:</strong> {paisesInfo[paisSelecionado].keyProjects}</p>
-                    <p><strong>Detalhes:</strong> {paisesInfo[paisSelecionado].detalhes}</p>
-                    <Button variant="custom" href="/fornecedores" className="mt-3 w-100 btn-sm">
-                      Ver Detalhes Completos
-                    </Button>
-                  </div>
-                  
-                  <div className="pais-svg-container">
-                    {getPaisSVG(paisSelecionado)}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center text-muted py-4">
-                  <i className="bi bi-globe-americas" style={{ fontSize: "3rem" }}></i>
-                  <p className="mt-3">
-                    Passe o mouse ou clique sobre um país para ver informações detalhadas.
-                  </p>
-                </div>
-              )}
-            </Card.Body>
-          </Card>
-        </div>
-      </div>
 
       {/* modal para adicionar evento */}
 <Modal 

@@ -59,7 +59,7 @@ const AppContent = () => {
       )}
       
       
-      <div className="main-content" style={{ marginTop: hideLayout ? '0' : '60px', marginLeft: hideLayout || isSidebarCollapsed ? '0' : '220px' }}>
+      <div className="main-content" style={{ marginTop: hideLayout ? '0' : '7vh', marginLeft: hideLayout || isSidebarCollapsed ? '' : '14%', height: '93vh', width: '86%' }}>
         <Routes>
           {/* ROTAS PÚBLICAS (sem layout principal) */}
           <Route path="/" element={<Login />} />

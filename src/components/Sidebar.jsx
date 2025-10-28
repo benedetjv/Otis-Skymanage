@@ -53,7 +53,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
               }}
               aria-expanded={isOSMenuOpen}
             >
-              <span style={{ marginRight: '10px', width: '10px' }}>{isOSMenuOpen ? '▼' : '▶'}</span>
+              <span style={{ marginRight: '1vh', width: '1vh' }}>{isOSMenuOpen ? '▼' : '▶'}</span>
               {!isCollapsed && <span>Ordens de Serviço</span>}
             </a>
           </li>
