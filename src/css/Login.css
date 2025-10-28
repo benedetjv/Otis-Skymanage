@@ -1,76 +1,85 @@
-/* src/css/Login.css */
 
-/* VARIÁVEIS DE COR (Para consistência) */
 :root {
   --otis-blue: #041c44;
   --otis-dark: #000000;
   --otis-white: #ffffff;
 }
 
-/* 1. LAYOUT PRINCIPAL E FUNDO ESCURO */
 .login-page-background {
+  position: relative;
   background-color: var(--otis-blue);
   display: flex;
-  justify-content: center; /* Centraliza os itens */
+  justify-content: center;
   align-items: center;
-  min-height: 100vh; /* Ocupa a tela inteira */
+  min-height: 100vh;
   box-sizing: border-box;
-  gap: 100px; /* Adiciona um espaço entre o logo e o formulário */
-
+  gap: 100px;
+  overflow: hidden; 
 }
 
-/* 2. ESTILO DO LOGO (OTIS SKYMANAGE) */
+.login-page-background::before {
+  content: "";/*Não deletar, pois garante que o fundo apareceça*/
+  position: absolute;
+  bottom: 0; /* Fica rente à parte de baixo da tela */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(../assets/fundo_login.png);
+  background-repeat: no-repeat;
+  background-position: bottom center; 
+  background-size: cover; 
+  opacity: 0.1; 
+  z-index: 0; /*Para que o conteudo fique a cima da imagem de fundo*/
+}
+
+.login-page-background > * {
+  position: relative; /* Garante que o conteúdo fique acima da imagem */
+  z-index: 1;
+}
 .login-logo-container {
   color: var(--otis-white);
   text-align: left;
-  /* Ajuste o tamanho da largura do logo em relação ao formulário */
   max-width: 450px; 
 }
 .logo-otis {
-  font-size: 8rem; /* Tamanho grande do OTIS */
+  font-size: 8rem; 
   font-weight: 900;
   margin-bottom: -20px;
 }
 .logo-skymanage {
-  font-size: 2.5rem; /* Tamanho menor do SKYMANAGE */
+  font-size: 2.5rem; 
   font-weight: 400;
   letter-spacing: 0.5rem;
 }
 
-/* 3. CONTAINER DO FORMULÁRIO */
+/*CONTAINER DO FORMULÁRIO */
 .login-form-container {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* 4. CARD BRANCO ARREDONDADO */
 .login-card-design {
-  /* Largura e arredondamento do card como na imagem */
-  width: 350px; 
-
+  width: 350px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   border: none;
 }
 
-/* 5. ESTILO DO BOTÃO PRINCIPAL */
+/* ESTILO DO BOTÃO PRINCIPAL */
 .login-button-otis {
   background-color: var(--otis-blue) !important;
   border-color: var(--otis-blue) !important;
   font-weight: bold;
 }
 .login-button-otis:hover {
-  background-color: #002d5d !important; /* Cor mais escura no hover */
+  background-color: #002d5d !important; 
   border-color: #002d5d !important;
 }
 
-/* 6. ESTILO DOS PLACEHOLDERS (Para o texto 'Ex: joao.vendas') */
 .form-control::placeholder {
   color: #999;
   font-size: 0.95rem;
 }
-
-/* 7. ESTILO DO LINK RECUPERAR SENHA */
 .recuperar-senha-link {
   color: var(--otis-blue);
   font-size: 0.9rem;
@@ -80,7 +89,7 @@
   text-decoration: underline;
 }
 
-/* 8. MEDIA QUERY (Para celular, o logo some e o card centraliza) */
+/* MEDIA QUERY (Para celular, o logo some e o card centraliza) */
 @media (max-width: 768px) {
   .login-page-background {
     justify-content: center;
