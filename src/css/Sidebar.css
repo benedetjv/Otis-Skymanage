@@ -78,8 +78,8 @@ body {
 /* Submenu */
 .submenu {
   list-style: none;
-  padding-left: 2vh; /* Aumenta recuo para diferenciar */
-  margin-top: 2vh;
+  padding-left: 1vh; /* Aumenta recuo para diferenciar */
+  margin-top: 1vh;
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease-out;
@@ -91,14 +91,13 @@ body {
 }
 
 .submenu li {
-  padding: 1vh 0;
+  padding: 0.5vh;
   display: block; /* Garante que itens do submenu não usem flex do pai */
   margin-left: 1vh;
 }
 
 .submenu a {
   color: #e6f7f2; /* Tom mais claro para hierarquia */
-  padding: 1vh 1vh;
   display: block;
 }
 
