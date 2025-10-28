@@ -9,14 +9,17 @@
 
 /* 1. LAYOUT PRINCIPAL E FUNDO ESCURO */
 .login-page-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   background-color: var(--otis-blue);
   display: flex;
   justify-content: center; /* Centraliza os itens */
   align-items: center;
-  min-height: 100vh; /* Ocupa a tela inteira */
-  box-sizing: border-box;
   gap: 100px; /* Adiciona um espaço entre o logo e o formulário */
-
+  z-index: 9999;
 }
 
 /* 2. ESTILO DO LOGO (OTIS SKYMANAGE) */
