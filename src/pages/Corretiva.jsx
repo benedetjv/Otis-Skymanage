@@ -1,8 +1,165 @@
-import React, { useState } from "react";
-import { FaWrench } from "react-icons/fa";
+import React, { useState, useRef, useEffect } from "react";
+import { FaWrench, FaStar, FaCommentAlt, FaChevronDown, FaChevronUp } from "react-icons/fa"; // Importando ícones adicionais
 import OrderHistory from "../components/OrderHistory";
 
+// Lista de nomes de funcionários para o select
+const nomesFuncionarios = [
+  "Técnico João",
+  "Supervisor Ana",
+  "Técnico Maria",
+  "Técnico Paulo",
+  "Supervisor Lúcia",
+];
+
+// Componente auxiliar para a seção retrátil com transição
+const CollapsibleContent = ({ isOpen, children }) => {
+    const contentRef = useRef(null);
+    const [height, setHeight] = useState(isOpen ? 'auto' : '0px');
+
+    useEffect(() => {
+        if (contentRef.current) {
+            setHeight(isOpen ? contentRef.current.scrollHeight + 'px' : '0px');
+        }
+    }, [isOpen]);
+
+    return (
+        <div
+            ref={contentRef}
+            style={{
+                height: height,
+                overflow: 'hidden',
+                transition: 'height 0.3s ease', // Transição "ease"
+            }}
+        >
+            <div style={{ padding: '0 0 16px 0' }}> {/* Adiciona um padding interno, ajustando o espaçamento */}
+                {children}
+            </div>
+        </div>
+    );
+};
+
+
+// Componente para a seção de Feedback
+const FeedbackSection = ({ onSendFeedback }) => {
+  const [rating, setRating] = useState(0); // Estado para as estrelas
+  const [message, setMessage] = useState(""); // Estado para a mensagem
+  const [employee, setEmployee] = useState(""); // Estado para o funcionário
+
+  // Limite de caracteres para a mensagem
+  const maxChars = 500;
+  const remainingChars = maxChars - message.length;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (rating === 0 || message.trim() === "" || employee === "") {
+      alert("Por favor, preencha todos os campos de feedback (estrela, mensagem e funcionário).");
+      return;
+    }
+    // Chamando a função de callback com os dados do feedback
+    onSendFeedback({ rating, message, employee });
+    
+    // Limpar o formulário após o envio (opcional, para uma UX real)
+    setRating(0);
+    setMessage("");
+    setEmployee("");
+  };
+
+  return (
+    // ATUALIZAÇÃO: Estilo do corpo do feedback para combinar com o do histórico
+    <div style={{ padding: 0 }}>
+      <form onSubmit={handleSubmit} style={{padding: 0}}>
+        {/* Classificação por Estrelas */}
+        <div style={{ marginBottom: 15 }}>
+          <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
+            Classificação:
+          </label>
+          <div>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <FaStar
+                key={star}
+                size={24}
+                color={star <= rating ? "#ffc107" : "#ccc"} 
+                onClick={() => setRating(star)}
+                style={{ cursor: "pointer", marginRight: 5, transition: "color 0.2s" }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Mensagem de Feedback */}
+        <div style={{ marginBottom: 15 }}>
+          <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
+            Mensagem (Max. 500 caracteres):
+          </label>
+          <textarea
+            value={message}
+            onChange={(e) => {
+              const text = e.target.value;
+              setMessage(text.slice(0, maxChars)); // Limita a 500 caracteres
+            }}
+            maxLength={maxChars} 
+            rows={4}
+            style={{
+              width: "100%",
+              padding: 10,
+              borderRadius: 6,
+              border: "1px solid #d1d5db",
+              resize: "none",
+            }}
+            placeholder="Deixe seu comentário sobre o serviço prestado..."
+          />
+          <small style={{ color: remainingChars < 50 ? 'red' : '#6c757d', display: "block", textAlign: "right" }}>
+            {remainingChars} caracteres restantes
+          </small>
+        </div>
+
+        {/* Nomeação do Funcionário */}
+        <div style={{ marginBottom: 20 }}>
+          <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
+            Funcionário de destaque:
+          </label>
+          <select
+            value={employee}
+            onChange={(e) => setEmployee(e.target.value)}
+            style={{ 
+              width: "100%", 
+              padding: 10, 
+              borderRadius: 6, 
+              border: "1px solid #d1d5db",
+              background: "white" 
+            }}
+          >
+            <option value="">Selecione um funcionário</option>
+            {nomesFuncionarios.map((nome) => (
+              <option key={nome} value={nome}>
+                {nome}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          style={{
+            background: "#041c44",
+            color: "white",
+            padding: "8px 16px",
+            borderRadius: 6,
+            border: "none",
+            cursor: "pointer",
+            fontWeight: "bold",
+          }}
+        >
+          Enviar Feedback
+        </button>
+      </form>
+    </div>
+  );
+};
+
+// Componente Principal
 const Corretiva = () => {
+  // ... (ordensIniciais, meses, filtros)
   const ordensIniciais = [
     {
       id: 1,
@@ -98,36 +255,33 @@ const Corretiva = () => {
   const [busca, setBusca] = useState("");
   const [filtroMes, setFiltroMes] = useState("");
   const [openHistoryFor, setOpenHistoryFor] = useState(null);
+  const [feedbackEnviado, setFeedbackEnviado] = useState(null); 
+  
+  // NOVO ESTADO: Controle da abertura do feedback
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false); 
+
+  const handleSendFeedback = (feedback) => {
+      console.log("Feedback Enviado:", feedback);
+      alert(`Obrigado pelo feedback! Retornaremos nossa equipe sobre o informado. `);
+      setFeedbackEnviado(feedback);
+      setIsFeedbackOpen(false); // Fecha a aba após o envio
+  };
 
   const meses = [
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro",
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", 
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
   ];
 
   const ordensFiltradas = ordensIniciais.filter((ordem) => {
-    const matchStatus =
-      filtroStatus === "Todos" || ordem.status === filtroStatus;
-    const matchBusca = ordem.cliente
-      .toLowerCase()
-      .includes(busca.toLowerCase());
-    const matchMes =
-      filtroMes === "" ||
-      new Date(ordem.data).getMonth() === parseInt(filtroMes);
+    const matchStatus = filtroStatus === "Todos" || ordem.status === filtroStatus;
+    const matchBusca = ordem.cliente.toLowerCase().includes(busca.toLowerCase());
+    const matchMes = filtroMes === "" || new Date(ordem.data).getMonth() === parseInt(filtroMes);
     return matchStatus && matchBusca && matchMes;
   });
 
   return (
     <div style={{ padding: 20 }}>
+      {/* ... (Filtros e Tabela permanecem inalterados) ... */}
       <div style={{ display: "flex", alignItems: "center" }}>
         <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <FaWrench style={{ color: "#041c44" }} /> Ordens Corretivas
@@ -288,6 +442,62 @@ const Corretiva = () => {
           />
         </div>
       )}
+
+      {/* Seção de Feedback - Botão de Toggle */}
+      <div
+        style={{
+            marginTop: 20,
+            padding: 16,
+            border: "1px solid #d1d5db",
+            borderRadius: 8,
+            background: "#f9fafb", // Fundo igual ao histórico
+            cursor: 'pointer',
+            transition: 'border-color 0.2s ease',
+        }}
+      >
+          <div 
+              onClick={() => setIsFeedbackOpen(!isFeedbackOpen)} 
+              style={{ 
+                  display: "flex", 
+                  justifyContent: "space-between", 
+                  alignItems: "center",
+                  fontWeight: 'bold',
+                  color: '#041c44'
+              }}
+          >
+              <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <FaCommentAlt /> Seção de Feedback
+              </span>
+              {isFeedbackOpen ? <FaChevronUp size={14} /> : <FaChevronDown size={14} />}
+          </div>
+          
+          {/* Conteúdo Retrátil */}
+          <CollapsibleContent isOpen={isFeedbackOpen}>
+              <FeedbackSection onSendFeedback={handleSendFeedback} />
+          </CollapsibleContent>
+
+      </div>
+      
+      {/* Exemplo de feedback enviado (para fins de demonstração) */}
+      {feedbackEnviado && (
+          <blockquote style={{ 
+              marginTop: 20, 
+              padding: 15, 
+              borderLeft: "4px solid #041c44", 
+              background: "#f0f8ff", 
+              borderRadius: 4, 
+              color: "#333" 
+          }}>
+              <p style={{ margin: 0 }}>**Último Feedback Recebido:**</p>
+              <p style={{ margin: "5px 0 0 0", fontStyle: "italic" }}>
+                  "{feedbackEnviado.message}"
+              </p>
+              <footer style={{ marginTop: 10, fontSize: "0.9em", color: "#666" }}>
+                  Classificação: {'⭐'.repeat(feedbackEnviado.rating)} | Funcionário Elogiado: **{feedbackEnviado.employee}**
+              </footer>
+          </blockquote>
+      )}
+
     </div>
   );
 };
