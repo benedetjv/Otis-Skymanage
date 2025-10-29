@@ -82,7 +82,7 @@ const Filiais = () => {
               <td style={{ padding: 12 }}>
                 <button
                   style={{
-                    background: "#3498db",
+                    background: "#0a2a66",
                     color: "white",
                     border: "none",
                     borderRadius: 6,
@@ -136,7 +136,7 @@ const Filiais = () => {
               <button
                 onClick={fecharModal}
                 style={{
-                  background: "#e74c3c",
+                  background: "#0a2a66",
                   color: "white",
                   border: "none",
                   borderRadius: 6,
