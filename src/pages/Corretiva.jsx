@@ -66,7 +66,7 @@ const FeedbackSection = ({ onSendFeedback }) => {
 
   return (
     // ATUALIZAÇÃO: Estilo do corpo do feedback para combinar com o do histórico
-    <div style={{ padding: 0 }}>
+    <div style={{ padding: 0, marginTop: 10, marginBottom: 15}}>
       <form onSubmit={handleSubmit} style={{padding: 0}}>
         {/* Classificação por Estrelas */}
         <div style={{ marginBottom: 15 }}>
