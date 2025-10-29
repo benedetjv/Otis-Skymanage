@@ -6,31 +6,37 @@
 }
 
 .login-page-background {
-  position: relative;
+  position: fixed; /* Mantém o fundo ocupando toda a tela */
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
   background-color: var(--otis-blue);
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  box-sizing: border-box;
   gap: 100px;
-  overflow: hidden; 
+  overflow: hidden;
+  z-index: 0;
+}
+
+.login-page-background > * {
+  position: relative;
+  z-index: 1;
 }
 
 .login-page-background::before {
-  content: "";/*Não deletar, pois garante que o fundo apareceça*/
+  content: "";
   position: absolute;
-  bottom: 0; /* Fica rente à parte de baixo da tela */
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-image: url(../assets/fundo_login.png);
   background-repeat: no-repeat;
-  background-position: bottom center; 
-  background-size: cover; 
-  opacity: 0.1; 
-  z-index: 0; /*Para que o conteudo fique a cima da imagem de fundo*/
+  background-position: center bottom;
+  background-size: cover; /* <— ESSENCIAL pra eliminar a borda */
+  opacity: 0.25;
+  z-index: 0;
 }
+
 
 .login-page-background > * {
   position: relative; /* Garante que o conteúdo fique acima da imagem */
