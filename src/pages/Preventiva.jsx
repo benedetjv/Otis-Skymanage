@@ -3,16 +3,96 @@ import { FaShieldAlt, FaStar, FaCommentAlt, FaChevronDown, FaChevronUp } from "r
 import OrderHistory from "../components/OrderHistory";
 
 // ====================================================================
-// COMPONENTES AUXILIARES COPIADOS DE CORRETIVA.JSX
+// FUNÇÕES DE PERSISTÊNCIA (LOCAL STORAGE)
 // ====================================================================
 
-// Lista de nomes de funcionários para o select (AJUSTADA PARA PREVENTIVA)
+const STORAGE_KEY_PREVENTIVA = 'feedback_preventiva'; // Chave específica para Preventiva
+
+const loadFeedbackHistory = (key) => {
+  try {
+    const history = localStorage.getItem(key);
+    return history ? JSON.parse(history) : [];
+  } catch (error) {
+    console.error("Erro ao carregar histórico de feedback:", error);
+    return [];
+  }
+};
+
+const saveFeedbackToHistory = (key, newFeedback) => {
+  const history = loadFeedbackHistory(key);
+  const timestampedFeedback = { ...newFeedback, date: new Date().toISOString() };
+  history.unshift(timestampedFeedback); // Adiciona ao início (mais recente primeiro)
+  try {
+    localStorage.setItem(key, JSON.stringify(history));
+    return history;
+  } catch (error) {
+    console.error("Erro ao salvar histórico de feedback:", error);
+    return history;
+  }
+};
+
+// Função para atualizar o score HRD após o feedback
+// Função para atualizar o score HRD após o feedback
+const updateHrdScore = (employeeName, rating, message, type) => { // Adicionar 'message' e 'type'
+    try {
+        const usersDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY') || '{}');
+        let userToUpdateId = null;
+
+        // 1. Encontra o ID do usuário pelo nome
+        for (const id in usersDetails) {
+            // Remove o (a) do cargo para encontrar o nome completo correto (Ex: Supervisor(a) Ana -> Ana Silveira)
+            const employeeLastName = employeeName.replace(/\(a\)/g, '').trim().split(' ').slice(-1)[0];
+            if (usersDetails[id].nome.includes(employeeLastName)) {
+                userToUpdateId = id;
+                break;
+            }
+        }
+
+        if (userToUpdateId) {
+            let currentScore = usersDetails[userToUpdateId].performance.hrdScore || 85;
+            
+            // Lógica de ajuste de score (mesma lógica usada no Usuarios.jsx):
+            let adjustment = 0;
+            if (rating === 5) adjustment = 2;
+            else if (rating === 4) adjustment = 1;
+            else if (rating === 2) adjustment = -1;
+            else if (rating === 1) adjustment = -3;
+
+            const newScore = Math.min(99, Math.max(70, currentScore + adjustment));
+
+            // 2. Atualiza o score
+            usersDetails[userToUpdateId].performance.hrdScore = newScore;
+            
+            // 3. Salva o último feedback na aba HRD (para exibição)
+            usersDetails[userToUpdateId].performance.lastFeedback = { 
+                rating, 
+                message: message, // Usar a mensagem completa
+                type: type, // Tipo de ordem (Corretiva, Preventiva, Instalação)
+                date: new Date().toISOString() 
+            };
+            
+            // 4. Salva as alterações
+            localStorage.setItem('USER_DETAILS_STORAGE_KEY', JSON.stringify(usersDetails));
+
+            // 5. Dispara um evento global para notificar Usuarios.jsx
+            window.dispatchEvent(new CustomEvent('hrdScoreUpdated', { detail: { userId: userToUpdateId } }));
+        }
+    } catch (error) {
+        console.error("Erro ao atualizar HRD Score:", error);
+    }
+};
+
+// ====================================================================
+// COMPONENTES AUXILIARES
+// ====================================================================
+
+// Lista de nomes de funcionários para o select (AJUSTE DE GÊNERO)
 const nomesFuncionariosPreventiva = [
-  "Coordenador Luiz",
-  "Técnico Felipe",
-  "Técnico Clara",
-  "Supervisor Pedro",
-  "Técnico André",
+  "Coordenador(a) Luiz", // Coordenador
+  "Técnico(a) Felipe",
+  "Técnico(a) Clara",
+  "Supervisor(a) Pedro",
+  "Técnico(a) André",
 ];
 
 // Componente auxiliar para a seção retrátil com transição
@@ -32,10 +112,10 @@ const CollapsibleContent = ({ isOpen, children }) => {
             style={{
                 height: height,
                 overflow: 'hidden',
-                transition: 'height 0.3s ease', // Transição "ease"
+                transition: 'height 0.3s ease',
             }}
         >
-            <div style={{ padding: '0 0 16px 0' }}> 
+            <div style={{ padding: '0 0 16px 0' }}>
                 {children}
             </div>
         </div>
@@ -64,9 +144,10 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   };
 
   return (
-    <div style={{ padding: 0 }}>
+    <div style={{ padding: 0, marginTop: 10, marginBottom: 15}}>
       <form onSubmit={handleSubmit} style={{padding: 0}}>
-        <div style={{ marginBottom: 15, marginTop: 10}}>
+        {/* Classificação por Estrelas */}
+        <div style={{ marginBottom: 15 }}>
           <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
             Classificação:
           </label>
@@ -83,6 +164,7 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
           </div>
         </div>
 
+        {/* Mensagem de Feedback */}
         <div style={{ marginBottom: 15 }}>
           <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
             Mensagem (Max. 500 caracteres):
@@ -91,16 +173,13 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
             value={message}
             onChange={(e) => {
               const text = e.target.value;
-              setMessage(text.slice(0, maxChars)); 
+              setMessage(text.slice(0, maxChars));
             }}
             maxLength={maxChars} 
             rows={4}
             style={{
-              width: "100%",
-              padding: 10,
-              borderRadius: 6,
-              border: "1px solid #d1d5db",
-              resize: "none",
+              width: "100%", padding: 10, borderRadius: 6, 
+              border: "1px solid #d1d5db", resize: "none",
             }}
             placeholder="Deixe seu comentário sobre o serviço prestado..."
           />
@@ -109,6 +188,7 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
           </small>
         </div>
 
+        {/* Nomeação do Funcionário */}
         <div style={{ marginBottom: 20 }}>
           <label style={{ display: "block", marginBottom: 5, fontWeight: "bold", color: "#333" }}>
             Funcionário de destaque:
@@ -117,11 +197,8 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
             value={employee}
             onChange={(e) => setEmployee(e.target.value)}
             style={{ 
-              width: "100%", 
-              padding: 10, 
-              borderRadius: 6, 
-              border: "1px solid #d1d5db",
-              background: "white" 
+              width: "100%", padding: 10, borderRadius: 6, 
+              border: "1px solid #d1d5db", background: "white" 
             }}
           >
             <option value="">Selecione um funcionário</option>
@@ -136,24 +213,73 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
         <button
           type="submit"
           style={{
-            background: "#041c44",
-            color: "white",
-            padding: "8px 16px",
-            borderRadius: 6,
-            border: "none",
-            cursor: "pointer",
-            fontWeight: "bold",
+            background: "#041c44", color: "white", padding: "8px 16px",
+            borderRadius: 6, border: "none", cursor: "pointer", fontWeight: "bold",
           }}
         >
           Enviar Feedback
         </button>
       </form>
+      
     </div>
   );
 };
 
+// Componente para exibir o histórico de feedbacks
+const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) => {
+    return (
+        <div
+            style={{
+                marginTop: 20, padding: 16, border: "1px solid #d1d5db",
+                borderRadius: 8, background: "#f9fafb", cursor: 'pointer',
+                transition: 'border-color 0.2s ease',
+            }}
+        >
+            <div
+                onClick={() => setIsHistoryOpen(!isHistoryOpen)}
+                style={{
+                    display: "flex", justifyContent: "space-between",
+                    alignItems: "center", fontWeight: 'bold', color: '#041c44'
+                }}
+            >
+                <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    Histórico de Feedbacks
+                </span>
+                {isHistoryOpen ? <FaChevronUp size={14} /> : <FaChevronDown size={14} />}
+            </div>
+
+            <CollapsibleContent isOpen={isHistoryOpen}>
+                <div style={{ marginTop: 20, paddingTop: 10 }}>
+                    {history.length === 0 ? (
+                        <p style={{ color: '#999', fontStyle: 'italic', paddingLeft: 10 }}>Nenhum feedback registrado ainda.</p>
+                    ) : (
+                        history.map((item, index) => (
+                            <div
+                                key={index}
+                                style={{
+                                    marginBottom: 15, padding: 10, background: '#e9eef6', borderRadius: 6,
+                                    borderLeft: `4px solid ${item.rating === 1 ? '#dc3545' : (item.rating >= 4 ? '#28a745' : '#ffc107')}`
+                                }}
+                            >
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9em', color: '#666' }}>
+                                    <span>{new Date(item.date).toLocaleDateString()} - {new Date(item.date).toLocaleTimeString()}</span>
+                                    <span>{'⭐'.repeat(item.rating)} | Funcionário Elogiado: {item.employee}</span>
+                                </div>
+                                <p style={{ margin: '5px 0 0 0', fontWeight: 500, color: item.rating === 1 ? '#dc3545' : '#333' }}>
+                                    "{item.message}"
+                                </p>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </CollapsibleContent>
+        </div>
+    );
+};
+
+
 // ====================================================================
-// COMPONENTE PREVENTIVA.JSX
+// COMPONENTE PRINCIPAL PREVENTIVA.JSX
 // ====================================================================
 const Preventiva = () => {
   const ordensIniciais = [
@@ -274,30 +400,27 @@ const Preventiva = () => {
   const [filtroMes, setFiltroMes] = useState("");
   const [openHistoryFor, setOpenHistoryFor] = useState(null); 
   
-  // NOVOS ESTADOS PARA FEEDBACK (CÓPIA DA CORRETIVA)
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false); 
   const [feedbackEnviado, setFeedbackEnviado] = useState(null); 
+  // NOVO ESTADO: Inicializa o histórico carregado do Local Storage
+  const [feedbackHistory, setFeedbackHistory] = useState(() => loadFeedbackHistory(STORAGE_KEY_PREVENTIVA));
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false); // NOVO ESTADO PARA HISTÓRICO
 
   const handleSendFeedback = (feedback) => {
-      console.log("Feedback Enviado (Preventiva):", feedback);
+      // 1. ATUALIZA O SCORE HRD (Lógica de Negócio)
+      updateHrdScore(feedback.employee, feedback.rating, feedback.message, 'Preventiva');      
+      // 2. Salva e obtém o novo histórico
+      const updatedHistory = saveFeedbackToHistory(STORAGE_KEY_CORRETIVA, feedback);
+      setFeedbackHistory(updatedHistory);
+      
       alert(`Obrigado pelo feedback! Retornaremos nossa equipe sobre o informado.`);
       setFeedbackEnviado(feedback);
       setIsFeedbackOpen(false); // Fecha a aba após o envio
   };
 
   const meses = [
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro",
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", 
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
   ];
 
   const ordensFiltradas = ordensIniciais.filter((ordem) => {
@@ -318,6 +441,7 @@ const Preventiva = () => {
         <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <FaShieldAlt style={{ color: "#041c44" }} /> Ordens Preventivas
         </h2>
+        
       </div>
       <p style={{ color: "#6b7280" }}>
         Aqui você pode consultar todas as ordens preventivas de elevadores.
@@ -377,20 +501,14 @@ const Preventiva = () => {
       {/* Tabela */}
       <table
         style={{
-          width: "100%",
-          borderCollapse: "separate",
-          borderSpacing: 0,
-          marginTop: 20,
-          background: "white",
-          borderRadius: 12,
-          overflow: "hidden",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+          width: "100%", borderCollapse: "separate", borderSpacing: 0, 
+          marginTop: 20, background: "white", borderRadius: 12, 
+          overflow: "hidden", boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
         }}
       >
         <thead
           style={{
-            background: "linear-gradient(90deg, #041c44, #0a2a66)",
-            color: "white",
+            background: "linear-gradient(90deg, #041c44, #0a2a66)", color: "white",
           }}
         >
           <tr>
@@ -407,14 +525,10 @@ const Preventiva = () => {
             <tr
               key={ordem.id}
               style={{
-                background: index % 2 === 0 ? "#f9fafb" : "white",
-                transition: "0.2s",
+                background: index % 2 === 0 ? "#f9fafb" : "white", transition: "0.2s",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.background =
-                  index % 2 === 0 ? "#f9fafb" : "white")
-              }
+              onMouseLeave={(e) => (e.currentTarget.style.background = index % 2 === 0 ? "#f9fafb" : "white")}
             >
               <td style={{ padding: 12 }}>{ordem.id}</td>
               <td style={{ padding: 12 }}>{ordem.cliente}</td>
@@ -423,16 +537,10 @@ const Preventiva = () => {
               <td style={{ padding: 12 }}>{ordem.data}</td>
               <td style={{ padding: 12 }}>
                 <button
-                  onClick={() =>
-                    setOpenHistoryFor(openHistoryFor === ordem.id ? null : ordem.id)
-                  }
+                  onClick={() => setOpenHistoryFor(openHistoryFor === ordem.id ? null : ordem.id)}
                   style={{
-                    padding: "6px 12px",
-                    borderRadius: 6,
-                    border: "none",
-                    background: "#0a2a66",
-                    color: "white",
-                    cursor: "pointer",
+                    padding: "6px 12px", borderRadius: 6, border: "none", 
+                    background: "#0a2a66", color: "white", cursor: "pointer",
                   }}
                 >
                   Ver Histórico
@@ -443,15 +551,12 @@ const Preventiva = () => {
         </tbody>
       </table>
 
-      {/* Painel de Histórico */}
+      {/* Painel de Histórico ATUAL */}
       {openHistoryFor && (
         <div
           style={{
-            marginTop: 20,
-            padding: 16,
-            border: "1px solid #d1d5db",
-            borderRadius: 8,
-            background: "#f9fafb",
+            marginTop: 20, padding: 16, border: "1px solid #d1d5db", 
+            borderRadius: 8, background: "#f9fafb",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -459,11 +564,8 @@ const Preventiva = () => {
             <button
               onClick={() => setOpenHistoryFor(null)}
               style={{
-                padding: "4px 8px",
-                borderRadius: 4,
-                border: "none",
-                background: "#e5e7eb",
-                cursor: "pointer",
+                padding: "4px 8px", borderRadius: 4, border: "none", 
+                background: "#e5e7eb", cursor: "pointer",
               }}
             >
               Fechar
@@ -474,27 +576,20 @@ const Preventiva = () => {
           />
         </div>
       )}
-      
-      {/* Seção de Feedback - Botão de Toggle */}
+
+      {/* Seção de Feedback - Botão de Toggle */}
       <div
         style={{
-            marginTop: 20,
-            padding: 16,
-            border: "1px solid #d1d5db",
-            borderRadius: 8,
-            background: "#f9fafb", // Fundo igual ao histórico
-            cursor: 'pointer',
+            marginTop: 20, padding: 16, border: "1px solid #d1d5db", 
+            borderRadius: 8, background: "#f9fafb", cursor: 'pointer',
             transition: 'border-color 0.2s ease',
         }}
       >
           <div 
               onClick={() => setIsFeedbackOpen(!isFeedbackOpen)} 
               style={{ 
-                  display: "flex", 
-                  justifyContent: "space-between", 
-                  alignItems: "center",
-                  fontWeight: 'bold',
-                  color: '#041c44'
+                  display: "flex", justifyContent: "space-between", 
+                  alignItems: "center", fontWeight: 'bold', color: '#041c44'
               }}
           >
               <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -506,32 +601,36 @@ const Preventiva = () => {
           {/* Conteúdo Retrátil */}
           <CollapsibleContent isOpen={isFeedbackOpen}>
               <FeedbackSection 
-                  onSendFeedback={handleSendFeedback} 
-                  employeeList={nomesFuncionariosPreventiva} // Passa a lista específica
-              />
+                  onSendFeedback={handleSendFeedback} 
+                  employeeList={nomesFuncionariosPreventiva} // Corrigido para Preventiva
+              />
           </CollapsibleContent>
 
       </div>
-      
+      
       {/* Exemplo de feedback enviado (para fins de demonstração) */}
       {feedbackEnviado && (
           <blockquote style={{ 
-              marginTop: 20, 
-              padding: 15, 
-              borderLeft: "4px solid #041c44", 
-              background: "#f0f8ff", 
-              borderRadius: 4, 
-              color: "#333" 
+              marginTop: 20, padding: 15, borderLeft: "4px solid #041c44", 
+              background: "#f0f8ff", borderRadius: 4, color: "#333" 
           }}>
-              <p style={{ margin: 0 }}>**Último Feedback Recebido:**</p>
+              <p style={{ margin: 0 }}>Último Feedback Recebido:</p>
               <p style={{ margin: "5px 0 0 0", fontStyle: "italic" }}>
                   "{feedbackEnviado.message}"
               </p>
               <footer style={{ marginTop: 10, fontSize: "0.9em", color: "#666" }}>
-                  Classificação: {'⭐'.repeat(feedbackEnviado.rating)} | Funcionário Elogiado: **{feedbackEnviado.employee}**
+                  Classificação: {'⭐'.repeat(feedbackEnviado.rating)} | Funcionário Elogiado: {feedbackEnviado.employee}
               </footer>
           </blockquote>
       )}
+      
+      {/* NOVO BLOCO: Histórico de Cookies */}
+      <FeedbackHistoryDisplay 
+        history={feedbackHistory} 
+        isHistoryOpen={isHistoryOpen} 
+        setIsHistoryOpen={setIsHistoryOpen} 
+      />
+
 
     </div>
   );
