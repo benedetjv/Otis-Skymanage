@@ -497,7 +497,7 @@ export default function Home() {
                   href={`/rastreamento?id=${pedido.id}`}
                   className="mt-3"
                 >
-                  Mais Informações sobre o Contrato
+                  Mais Informações sobre o Pedido
                 </Button>
               </div>
             </Card.Body>
