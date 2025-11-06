@@ -1,4 +1,3 @@
-// src/components/Header.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -8,47 +7,37 @@ import {
   FaUserCircle,
   FaSearch,
 } from "react-icons/fa";
-import { useAuth } from "../AuthContext"; 
+import { useAuth } from "../AuthContext";
 import "../css/Header.css";
+import "../pages/Perfil.jsx";
 
 const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
-  const navigate = useNavigate(); 
-  const { user, logout } = useAuth(); 
-  const [term, setTerm] = useState(""); 
-
-  const [isNotificationsOpen, setNotificationsOpen] = useState(false);
-  const [isTasksOpen, setTasksOpen] = useState(false);
-  const [isProfileOpen, setProfileOpen] = useState(false);
-
-  const notifications = [
-    {
-      id: 1,
-      text: "Nova notificação às 04:51 PM -03, 24/09/2025",
-      time: "Há 5 min",
-    },
-    { id: 2, text: "Reunião agendada para amanhã", time: "Há 1 hora" },
-  ];
-
-  const tasks = [
-    { id: 1, text: "Finalizar relatório de estoque", due: "Hoje" },
-    { id: 2, text: "Reunião com equipe", due: "25/09/2025" },
-  ];
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const [term, setTerm] = useState("");
 
   const handleSearch = () => {
     const q = term.trim();
     if (!q) return;
     navigate(`/buscar?q=${encodeURIComponent(q)}`);
-    // (opcional) fecha dropdowns
-    setNotificationsOpen(false);
-    setTasksOpen(false);
-    setProfileOpen(false);
   };
 
-  // Função para lidar com o logout
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
+
+  const handleNotificationsClick = () => {
+    navigate("/notificacoes"); 
+    console.log("Notificações clicado!"); 
   };
+
+  const handleTasksClick = () => {
+    navigate("/tarefas"); 
+    console.log("Tarefas clicado!");
+  };
+
+  const handleProfileClick = () => {
+    navigate("/perfil"); 
+    console.log("Perfil clicado!");
+  };
+
 
   return (
     <div className={`header ${isSidebarCollapsed ? "collapsed" : "expanded"}`}>
@@ -80,66 +69,23 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
           <div className="dropdown">
             <FaBell
               className="dropdown-icon"
-              onClick={() => setNotificationsOpen(!isNotificationsOpen)}
+              onClick={handleNotificationsClick}
             />
-            {isNotificationsOpen && (
-              <div className="dropdown-menu">
-                {notifications.map((notif) => (
-                  <div key={notif.id} className="dropdown-item">
-                    {notif.text} <span className="time">{notif.time}</span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           <div className="dropdown">
             <FaTasks
               className="dropdown-icon"
-              onClick={() => setTasksOpen(!isTasksOpen)}
+              onClick={handleTasksClick} 
             />
-            {isTasksOpen && (
-              <div className="dropdown-menu">
-                {tasks.map((task) => (
-                  <div key={task.id} className="dropdown-item">
-                    {task.text} <span className="due">{task.due}</span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           {user && (
             <div className="dropdown">
               <FaUserCircle
                 className="dropdown-icon profile-icon"
-                onClick={() => setProfileOpen(!isProfileOpen)}
+                onClick={handleProfileClick} 
               />
-              {isProfileOpen && (
-                <div className="dropdown-menu profile-menu">
-                  <div className="dropdown-header">
-                    <strong>{user.name}</strong>
-                    <div className="text-muted small">{user.role}</div>
-                  </div>
-                  <div className="dropdown-divider"></div>
-                  <div
-                    className="dropdown-item"
-                    onClick={() => navigate("/perfil")}
-                  >
-                    Perfil
-                  </div>
-                  <div
-                    className="dropdown-item"
-                    onClick={() => navigate("/configuracoes")}
-                  >
-                    Configurações
-                  </div>
-                  <div className="dropdown-divider"></div>
-                  <div className="dropdown-item" onClick={handleLogout}>
-                    Sair
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>

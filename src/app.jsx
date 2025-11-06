@@ -27,6 +27,7 @@ import Clientes from './pages/Clientes.jsx';
 import Login from './pages/Login.jsx';
 import Buscar from "./pages/Buscar.jsx";
 import Catalogo from './pages/Catalogo.jsx';
+import Perfil from './pages/Perfil.jsx';
 import './css/App.css';
 
 
@@ -75,6 +76,7 @@ const AppContent = () => {
           <Route path="/filiais" element={<ProtectedRoute element={<Filiais />} />} />
           <Route path="/clientes" element={<ProtectedRoute element={<Clientes />} />} />
           <Route path="/catalogo" element={<ProtectedRoute element={<Catalogo />} />} />
+          <Route path="/perfil" element={<ProtectedRoute element={<Perfil />} />} />
 
           {/* Outras rotas que podem ou não ser protegidas */}
           <Route path="/chat-temporario" element={<ChatTemporario/>} />

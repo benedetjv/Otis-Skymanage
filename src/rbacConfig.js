@@ -1,6 +1,14 @@
 // src/rbacConfig.js
 
-// 1. Definição das Permissões (O que cada papel pode fazer)
+
+export const FAKE_USERS = [
+    { id: 'user_resp_geral', credential: 'ADMIN_00', username: 'ana.geral', password: '123', role: 'RESP_GERAL' },
+    { id: 'user_resp_venda', credential: 'VENDAS_01', username: 'joao.vendas', password: '123', role: 'RESP_VENDA' },
+    { id: 'user_resp_fab', credential: 'FAB_02', username: 'maria.fab', password: '123', role: 'RESP_FABRICACAO' },
+    { id: 'user_resp_instal', credential: 'INSTAL_03', username: 'pedro.inst', password: '123', role: 'RESP_INSTALACAO' },
+    { id: 'user_client', credential: 'CLIENTE_10', username: 'alfa.client', password: '123', role: 'CLIENTE' },
+];
+
 export const PERMISSIONS_MAP = {
   RESP_VENDA: [
     'VISUALIZAR_CONTRATO',
@@ -50,16 +58,7 @@ export const PERMISSIONS_MAP = {
   ],
 };
 
-// 2. Usuários Fictícios (Simulação do Banco de Dados de Usuários)
-export const FAKE_USERS = [
-  { id: 1, name: 'João Vendas', role: 'RESP_VENDA', credential: 'VENDAS_01', username: 'joao.vendas', password: '123' },
-  { id: 2, name: 'Maria Fabricação', role: 'RESP_FABRICACAO', credential: 'FAB_02', username: 'maria.fab', password: '123' },
-  { id: 3, name: 'Pedro Instalação', role: 'RESP_INSTALACAO', credential: 'INSTAL_03', username: 'pedro.inst', password: '123' },
-  { id: 4, name: 'Ana Geral', role: 'RESP_GERAL', credential: 'ADMIN_00', username: 'ana.geral', password: '123' },
-  { id: 5, name: 'Empresa Alfa (Cliente)', role: 'CLIENTE', credential: 'CLIENTE_10', username: 'alfa.client', password: '123' },
-];
 
-// 3. Mapeamento de Rotas para Permissões (Usado para proteger o acesso à URL)
 export const ROUTE_PERMISSIONS = {
   '/estoque': 'VISUALIZAR_ESTOQUE',
   '/fornecedores': 'VISUALIZAR_FORNECEDORES',
