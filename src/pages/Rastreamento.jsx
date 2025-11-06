@@ -33,29 +33,28 @@ const modalContentStyle = {
 
 
 export default function Rastreamento() {
-    
-    // --- ESTILIZAÇÃO DA BARRA DE ROLAGEM DO MODAL (SIMILAR À SIDEBAR) ---
-    // Injetando estilos específicos para Webkit (Chrome, Safari, Edge)
-    const scrollbarStyles = `
-        /* Estiliza o track (fundo da barra) */
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background-color: #f1f1f1; 
-            border-radius: 10px;
-        }
+    
+    // --- ESTILIZAÇÃO DA BARRA DE ROLAGEM DO MODAL (REVERTIDO PARA O CÓDIGO ANTIGO) ---
+    const scrollbarStyles = `
+        /* Estiliza o track (fundo da barra) */
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #f1f1f1; 
+            border-radius: 10px;
+        }
 
-        /* Estiliza o handle (a barra de rolagem em si) */
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #b2b2b2ff; /* Cor primária da sidebar */
-            border-radius: 10px;
-        }
+        /* Estiliza o handle (a barra de rolagem em si) */
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #b2b2b2ff; /* COR DO CÓDIGO ANTIGO */
+            border-radius: 10px;
+        }
 
-        /* Define a largura da barra de rolagem */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 8px; /* Largura reduzida (mais fina) */
-            height: 8px;
-        }
-    `;
-    // ---------------------------------------------------------------------
+        /* Define a largura da barra de rolagem */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px; /* Largura reduzida (mais fina) */
+            height: 8px;
+        }
+    `;
+    // ---------------------------------------------------------------------
 
   const [filtroStatus, setFiltroStatus] = useState("");
   const [filtroCliente, setFiltroCliente] = useState("");
@@ -63,8 +62,6 @@ export default function Rastreamento() {
   const [filtroPedido, setFiltroPedido] = useState("");
   const [filtroMesEntrega, setFiltroMesEntrega] = useState("");
   const [openHistoryFor, setOpenHistoryFor] = useState(null); 
-    
-    // ... (funções e estados restantes) ...
 
   // pedidos filtrados dinamicamente
   const pedidosFiltrados = useMemo(() => {
@@ -114,9 +111,9 @@ export default function Rastreamento() {
         boxSizing: "border-box",
       }}
     >
-        {/* INJETA ESTILOS GLOBAIS PARA CUSTOMIZAR A SCROLLBAR */}
-        <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
-        
+        {/* INJETA ESTILOS GLOBAIS PARA CUSTOMIZAR A SCROLLBAR */}
+        <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
+        
       <div style={{ width: "100%", maxWidth: 920 }}>
         <h2
           style={{
@@ -134,11 +131,88 @@ export default function Rastreamento() {
         </p>
 
         <div style={{ display: "grid", gap: 16, marginTop: 24 }}>
-          {/* filtros (código omitido para brevidade) */}
-            {/* ... */}
+          {/* filtros */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 12,
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Status:</label>
+              <select
+                value={filtroStatus}
+                onChange={(e) => setFiltroStatus(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {statusUnicos.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </div>
 
-          {/* lista de pedidos filtrados (código omitido para brevidade) */}
-            {pedidosFiltrados.length > 0 ? (
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Cliente:</label>
+              <select
+                value={filtroCliente}
+                onChange={(e) => setFiltroCliente(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {clientesUnicos.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Obra:</label>
+              <select
+                value={filtroObra}
+                onChange={(e) => setFiltroObra(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todas</option>
+                {obrasUnicas.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Pedido #:</label>
+              <input
+                type="text"
+                value={filtroPedido}
+                onChange={(e) => setFiltroPedido(e.target.value)}
+                placeholder="Digite o número do pedido"
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              />
+            </div>
+
+            <div>
+              <label style={{ fontWeight: 600, marginRight: 6 }}>Mês de entrega:</label>
+              <select
+                value={filtroMesEntrega}
+                onChange={(e) => setFiltroMesEntrega(e.target.value)}
+                style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
+              >
+                <option value="">Todos</option>
+                {meses.map((mes, index) => (
+                  <option key={mes} value={index}>
+                    {mes}
+                  </option>
+                ))}
+              </select>
+            </div>
+            </div>
+
+          {/* lista de pedidos filtrados */}
+          {pedidosFiltrados.length > 0 ? (
             pedidosFiltrados.map((pedido) => (
               <div
                 key={pedido.id}
@@ -151,7 +225,6 @@ export default function Rastreamento() {
                   marginBottom: 16,
                 }}
               >
-                {/* ... conteúdo do pedido ... */}
                 <h3 style={{ margin: 0 }}>Pedido #{pedido.id}</h3>
                 <div style={{ color: "#6b7280", marginTop: 4 }}>
                   Cliente: <strong style={{ color: "#111827" }}>{pedido.cliente}</strong>{" "}
@@ -161,11 +234,30 @@ export default function Rastreamento() {
                 <div style={{ marginTop: 16 }}>
                   <Timeline statusAtual={pedido.status} />
                 </div>
-                {/* ... demais detalhes ... */}
 
+                <div style={{ display: "grid", gap: 8, marginTop: 16 }}>
+                  <div>
+                    <strong>Modelo:</strong> {pedido.modelo}
+                  </div>
+                  <div>
+                    <strong>Status atual:</strong> {pedido.status}
+                  </div>
+                  <div>
+                    <strong>Previsão de entrega:</strong>{" "}
+                    {new Date(pedido.previsaoEntrega).toLocaleDateString()}
+                  </div>
+                  <div>
+                    <strong>Responsável atual:</strong> {pedido.responsavelAtual}
+                  </div>
+                  <div>
+                    <strong>Observações:</strong> {pedido.observacoes}
+                  </div>
+                </div>
+
+                {/* BOTão DE VER HISTÓRICO - Agora abre o modal */}
                 <div style={{ marginTop: 16 }}>
                   <button
-                    onClick={() => setOpenHistoryFor(pedido.id)}
+                    onClick={() => setOpenHistoryFor(pedido.id)} // Abrir o modal
                     style={{
                       padding: "8px 16px", borderRadius: 6, border: "1px solid #041c44", 
                       background: "#041c44", 
@@ -185,7 +277,11 @@ export default function Rastreamento() {
             </p>
           )}
 
-          {/* observação (código omitido para brevidade) */}
+          {/* observação */}
+          <div style={{ fontSize: 12, color: "#6b7280" }}>
+            * Lead time mínimo considerado para instalação: 30 dias. Itens
+            importados: 60–90 dias (para efeito de planejamento na venda).
+          </div>
         </div>
       </div>
     
@@ -205,7 +301,7 @@ export default function Rastreamento() {
                     <button
                         onClick={() => setOpenHistoryFor(null)}
                         style={{
-                            padding: "6px 12px", borderRadius: 6, border: "1px solid #041e42", // CORREÇÃO DA COR DA BORDA DO BOTÃO
+                            padding: "6px 12px", borderRadius: 6, border: "1px solid #041e42", // CORRIGIDO PARA #041E42
                             background: "#041e42", color: "white", cursor: "pointer", 
                             fontSize: '0.9em', fontWeight: 'bold'
                         }}

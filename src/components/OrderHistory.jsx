@@ -146,7 +146,7 @@ const OrderHistory = ({ history = [], currentStatus = null }) => {
                             display: 'flex',
                             alignItems: 'center',
                             gap: 8,
-                            fontWeight: '600', 
+                            fontWeight: '650', 
                             fontSize: '1.1em',
                         }}>
                             {/* Bolinha Verde com Tamanho Menor */}
