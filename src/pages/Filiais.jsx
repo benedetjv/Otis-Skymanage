@@ -1,151 +1,179 @@
 import React, { useState } from "react";
-import { FaBuilding } from "react-icons/fa";
+import { FaBuilding, FaPlus, FaEdit, FaTrash, FaPhone, FaUser, FaMapMarkerAlt, FaInfoCircle } from "react-icons/fa";
+import "../css/FiliaisModerno.css";
+import "../css/Animations.css";
 
-const filiais = [
-  { id: 1, nome: "Filial São Paulo", endereco: "Av. Paulista, 1000", telefone: "(11) 3333-1111", responsavel: "Carlos Souza", cnpj: "12.345.678/0001-01" },
-  { id: 2, nome: "Filial Rio de Janeiro", endereco: "Rua das Laranjeiras, 500", telefone: "(21) 2222-2222", responsavel: "Mariana Oliveira", cnpj: "98.765.432/0001-02" },
-  { id: 3, nome: "Filial Belo Horizonte", endereco: "Av. Afonso Pena, 1200", telefone: "(31) 4444-3333", responsavel: "Fernanda Silva", cnpj: "11.222.333/0001-03" },
-  { id: 4, nome: "Filial Curitiba", endereco: "Rua XV de Novembro, 900", telefone: "(41) 5555-4444", responsavel: "Ricardo Almeida", cnpj: "22.333.444/0001-04" },
-  { id: 5, nome: "Filial Porto Alegre", endereco: "Av. Borges de Medeiros, 700", telefone: "(51) 6666-5555", responsavel: "Juliana Costa", cnpj: "33.444.555/0001-05" },
+const initialFiliais = [
+  { id: 1, nome: "Filial São Paulo", endereco: "Av. Paulista, 1000", telefone: "(11) 3333-1111", responsavel: "Carlos Souza", cnpj: "12.345.678/0001-01", lastUpdate: "10/11/2025", status: "Ativa" },
+  { id: 2, nome: "Filial Rio de Janeiro", endereco: "Rua das Laranjeiras, 500", telefone: "(21) 2222-2222", responsavel: "Mariana Oliveira", cnpj: "98.765.432/0001-02", lastUpdate: "09/11/2025", status: "Ativa" },
+  { id: 3, nome: "Filial Belo Horizonte", endereco: "Av. Afonso Pena, 1200", telefone: "(31) 4444-3333", responsavel: "Fernanda Silva", cnpj: "11.222.333/0001-03", lastUpdate: "08/11/2025", status: "Inativa" },
+  { id: 4, nome: "Filial Curitiba", endereco: "Rua XV de Novembro, 900", telefone: "(41) 5555-4444", responsavel: "Ricardo Almeida", cnpj: "22.333.444/0001-04", lastUpdate: "07/11/2025", status: "Ativa" },
+  { id: 5, nome: "Filial Porto Alegre", endereco: "Av. Borges de Medeiros, 700", telefone: "(51) 6666-5555", responsavel: "Juliana Costa", cnpj: "33.444.555/0001-05", lastUpdate: "06/11/2025", status: "Ativa" },
 ];
 
 const Filiais = () => {
-  const [modalAberto, setModalAberto] = useState(false);
-  const [filialSelecionada, setFilialSelecionada] = useState(null);
+  const [filiais, setFiliais] = useState(initialFiliais);
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [isDetailsModalOpen, setDetailsModalOpen] = useState(false);
+  const [selectedFilial, setSelectedFilial] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
-  const abrirModal = (filial) => {
-    setFilialSelecionada(filial);
-    setModalAberto(true);
+  const handleOpenModal = (filial) => {
+    setSelectedFilial(filial);
+    setModalOpen(true);
   };
 
-  const fecharModal = () => {
-    setFilialSelecionada(null);
-    setModalAberto(false);
+  const handleCloseModal = () => {
+    setSelectedFilial(null);
+    setModalOpen(false);
   };
+
+  const handleOpenDeleteModal = (filial) => {
+    setSelectedFilial(filial);
+    setDeleteModalOpen(true);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setSelectedFilial(null);
+    setDeleteModalOpen(false);
+  };
+
+  const handleOpenDetailsModal = (filial) => {
+    setSelectedFilial(filial);
+    setDetailsModalOpen(true);
+  };
+
+  const handleCloseDetailsModal = () => {
+    setSelectedFilial(null);
+    setDetailsModalOpen(false);
+  };
+
+  const handleDelete = () => {
+    setFiliais(filiais.filter((f) => f.id !== selectedFilial.id));
+    handleCloseDeleteModal();
+  };
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const newFilial = {
+      id: selectedFilial ? selectedFilial.id : Date.now(),
+      nome: formData.get("nome"),
+      endereco: formData.get("endereco"),
+      telefone: formData.get("telefone"),
+      responsavel: formData.get("responsavel"),
+      cnpj: formData.get("cnpj"),
+      lastUpdate: new Date().toLocaleDateString('pt-BR'),
+      status: formData.get("status"),
+    };
+
+    if (selectedFilial) {
+      setFiliais(filiais.map((f) => (f.id === selectedFilial.id ? newFilial : f)));
+    } else {
+      setFiliais([...filiais, newFilial]);
+    }
+    handleCloseModal();
+  };
+
+  const filteredFiliais = filiais.filter(
+    (filial) =>
+      filial.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      filial.responsavel.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <div style={{ padding: 20 }}>
-      {/* Título */}
-      <div style={{ display: "flex", alignItems: "center" }}>
-        <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <FaBuilding style={{ color: "#041c44" }} /> Filiais
+    <div className="filiais-container">
+      <div className="filiais-header">
+        <h2 className="filiais-title">
+          <FaBuilding /> Filiais
         </h2>
+        <input
+          type="text"
+          placeholder="Buscar por nome ou responsável..."
+          className="filiais-search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <button className="add-filial-btn" onClick={() => handleOpenModal(null)}>
+          <FaPlus /> Nova Filial
+        </button>
       </div>
 
-      <p style={{ color: "#6b7280" }}>
-        Lista de filiais cadastradas no sistema OTIS.
-      </p>
+      <div className="filiais-grid">
+        {filteredFiliais.map((filial) => (
+          <div key={filial.id} className="filial-card">
+            <div className="filial-card-header">
+              <h3 className="filial-card-title">{filial.nome}</h3>
+              <span className={`filial-card-status ${filial.status === 'Ativa' ? 'ativa' : 'inativa'}`}>{filial.status}</span>
+            </div>
+            <div className="filial-card-body">
+              <p><FaMapMarkerAlt /> {filial.endereco}</p>
+              <p><FaPhone /> {filial.telefone}</p>
+              <p><FaUser /> {filial.responsavel}</p>
+            </div>
+            <div className="filial-card-footer">
+              <p className="filial-card-last-update">Última atualização: {filial.lastUpdate}</p>
+              <div>
+                <button onClick={() => handleOpenDetailsModal(filial)}><FaInfoCircle /></button>
+                <button onClick={() => handleOpenModal(filial)}><FaEdit /></button>
+                <button onClick={() => handleOpenDeleteModal(filial)}><FaTrash /></button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
 
-      {/* Tabela */}
-      <table
-        style={{
-          width: "100%",
-          borderCollapse: "separate",
-          borderSpacing: 0,
-          marginTop: 20,
-          background: "white",
-          borderRadius: 12,
-          overflow: "hidden",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-        }}
-      >
-        <thead
-          style={{
-            background: "linear-gradient(90deg, #041c44, #0a2a66)",
-            color: "white",
-          }}
-        >
-          <tr>
-            <th style={{ padding: 14, textAlign: "left" }}>#</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Nome</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Telefone</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filiais.map((f, index) => (
-            <tr
-              key={f.id}
-              style={{
-                background: index % 2 === 0 ? "#f9fafb" : "white",
-                transition: "0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.background =
-                  index % 2 === 0 ? "#f9fafb" : "white")
-              }
-            >
-              <td style={{ padding: 12 }}>{f.id}</td>
-              <td style={{ padding: 12 }}>{f.nome}</td>
-              <td style={{ padding: 12 }}>{f.telefone}</td>
-              <td style={{ padding: 12 }}>
-                <button
-                  style={{
-                    background: "#0a2a66",
-                    color: "white",
-                    border: "none",
-                    borderRadius: 6,
-                    padding: "6px 12px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => abrirModal(f)}
-                >
-                  + Detalhes
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {isModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>{selectedFilial ? "Editar Filial" : "Nova Filial"}</h2>
+            <form onSubmit={handleSave}>
+              <input type="text" name="nome" placeholder="Nome" defaultValue={selectedFilial?.nome} required />
+              <input type="text" name="endereco" placeholder="Endereço" defaultValue={selectedFilial?.endereco} required />
+              <input type="text" name="telefone" placeholder="Telefone" defaultValue={selectedFilial?.telefone} required />
+              <input type="text" name="responsavel" placeholder="Responsável" defaultValue={selectedFilial?.responsavel} required />
+              <input type="text" name="cnpj" placeholder="CNPJ" defaultValue={selectedFilial?.cnpj} required />
+              <select name="status" defaultValue={selectedFilial?.status} required>
+                <option value="Ativa">Ativa</option>
+                <option value="Inativa">Inativa</option>
+              </select>
+              <div className="modal-actions">
+                <button type="button" onClick={handleCloseModal}>Cancelar</button>
+                <button type="submit">{selectedFilial ? "Salvar" : "Adicionar"}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
-      {/* Modal */}
-      {modalAberto && filialSelecionada && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1000,
-          }}
-          onClick={fecharModal}
-        >
-          <div
-            style={{
-              background: "white",
-              padding: 24,
-              borderRadius: 12,
-              minWidth: 400,
-              maxWidth: "80%",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3>{filialSelecionada.nome}</h3>
-            <p><strong>Endereço:</strong> {filialSelecionada.endereco}</p>
-            <p><strong>Telefone:</strong> {filialSelecionada.telefone}</p>
-            <p><strong>Responsável:</strong> {filialSelecionada.responsavel}</p>
-            <p><strong>CNPJ:</strong> {filialSelecionada.cnpj}</p>
+      {isDeleteModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseDeleteModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>Confirmar Exclusão</h2>
+            <p>Tem certeza que deseja excluir a filial "{selectedFilial?.nome}"?</p>
+            <div className="modal-actions">
+              <button type="button" onClick={handleCloseDeleteModal}>Cancelar</button>
+              <button type="button" className="delete-btn" onClick={handleDelete}>Excluir</button>
+            </div>
+          </div>
+        </div>
+      )}
 
-            <div style={{ marginTop: 20, textAlign: "right" }}>
-              <button
-                onClick={fecharModal}
-                style={{
-                  background: "#0a2a66",
-                  color: "white",
-                  border: "none",
-                  borderRadius: 6,
-                  padding: "8px 16px",
-                  cursor: "pointer",
-                }}
-              >
-                Fechar
-              </button>
+      {isDetailsModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseDetailsModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>{selectedFilial?.nome}</h2>
+            <div className="filial-details">
+              <p><FaMapMarkerAlt /> <strong>Endereço:</strong> {selectedFilial?.endereco}</p>
+              <p><FaPhone /> <strong>Telefone:</strong> {selectedFilial?.telefone}</p>
+              <p><FaUser /> <strong>Responsável:</strong> {selectedFilial?.responsavel}</p>
+              <p><FaBuilding /> <strong>CNPJ:</strong> {selectedFilial?.cnpj}</p>
+              <p><strong>Status:</strong> <span className={`filial-card-status ${selectedFilial?.status === 'Ativa' ? 'ativa' : 'inativa'}`}>{selectedFilial?.status}</span></p>
+              <p><strong>Última atualização:</strong> {selectedFilial?.lastUpdate}</p>
+            </div>
+            <div className="modal-actions">
+              <button type="button" onClick={handleCloseDetailsModal}>Fechar</button>
             </div>
           </div>
         </div>

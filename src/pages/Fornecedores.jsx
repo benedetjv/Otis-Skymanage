@@ -1,228 +1,236 @@
 import React, { useState } from "react";
-import { FaTruck, FaTimes } from "react-icons/fa";
+import { FaTruck, FaPlus, FaEdit, FaTrash, FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock, FaDollarSign, FaBuilding, FaInfoCircle } from "react-icons/fa";
+import "../css/FornecedoresModerno.css";
+import "../css/Animations.css";
 
-const FORNECEDORES = [
-  { 
-    id: 1, nome: "Metalúrgica Silva", contato: "(11) 99999-1111", email: "contato@metalurgicasilva.com", 
-    categoria: "Estruturas", cnpj: "12.345.678/0001-90", endereco: "Av. das Indústrias, 100", tempoResposta: "24h", valorMedio: "R$ 10.000" 
-  },
-  { 
-    id: 2, nome: "Elétrica Luz Forte", contato: "(11) 98888-2222", email: "vendas@luzforte.com", 
-    categoria: "Elétrica", cnpj: "98.765.432/0001-12", endereco: "Rua das Lâmpadas, 200", tempoResposta: "12h", valorMedio: "R$ 5.000" 
-  },
-  { 
-    id: 3, nome: "Vidraçaria Cristal", contato: "(11) 97777-3333", email: "atendimento@cristal.com", 
-    categoria: "Vidros", cnpj: "11.222.333/0001-44", endereco: "Av. Cristalina, 50", tempoResposta: "48h", valorMedio: "R$ 7.500" 
-  },
-  { 
-    id: 4, nome: "Hidráulica Aqua", contato: "(11) 96666-4444", email: "suporte@aqua.com", 
-    categoria: "Hidráulica", cnpj: "55.666.777/0001-88", endereco: "Rua das Águas, 300", tempoResposta: "24h", valorMedio: "R$ 6.000" 
-  },
-  { 
-    id: 5, nome: "Pinturas Premium", contato: "(11) 95555-5555", email: "orcamento@premium.com", 
-    categoria: "Pintura", cnpj: "99.888.777/0001-22", endereco: "Av. Cores, 150", tempoResposta: "36h", valorMedio: "R$ 4.500" 
-  },
+const initialFornecedores = [
+  {
+    id: 1, nome: "Metalúrgica Silva", contato: "(11) 99999-1111", email: "contato@metalurgicasilva.com",
+    categoria: "Estruturas", cnpj: "12.345.678/0001-90", endereco: "Av. das Indústrias, 100", tempoResposta: "24h", valorMedio: "R$ 10.000",
+    lastUpdate: "10/11/2025", status: "Ativo"
+  },
+  {
+    id: 2, nome: "Elétrica Luz Forte", contato: "(11) 98888-2222", email: "vendas@luzforte.com",
+    categoria: "Elétrica", cnpj: "98.765.432/0001-12", endereco: "Rua das Lâmpadas, 200", tempoResposta: "12h", valorMedio: "R$ 5.000",
+    lastUpdate: "09/11/2025", status: "Ativo"
+  },
+  {
+    id: 3, nome: "Vidraçaria Cristal", contato: "(11) 97777-3333", email: "atendimento@cristal.com",
+    categoria: "Vidros", cnpj: "11.222.333/0001-44", endereco: "Av. Cristalina, 50", tempoResposta: "48h", valorMedio: "R$ 7.500",
+    lastUpdate: "08/11/2025", status: "Inativo"
+  },
+  {
+    id: 4, nome: "Hidráulica Aqua", contato: "(11) 96666-4444", email: "suporte@aqua.com",
+    categoria: "Hidráulica", cnpj: "55.666.777/0001-88", endereco: "Rua das Águas, 300", tempoResposta: "24h", valorMedio: "R$ 6.000",
+    lastUpdate: "07/11/2025", status: "Ativo"
+  },
+  {
+    id: 5, nome: "Pinturas Premium", contato: "(11) 95555-5555", email: "orcamento@premium.com",
+    categoria: "Pintura", cnpj: "99.888.777/0001-22", endereco: "Av. Cores, 150", tempoResposta: "36h", valorMedio: "R$ 4.500",
+    lastUpdate: "06/11/2025", status: "Ativo"
+  },
 ];
 
-const fecharModalFornecedor = (setModalFornecedor) => {
-    setModalFornecedor(null);
+const Fornecedores = () => {
+  const [fornecedores, setFornecedores] = useState(initialFornecedores);
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [isDetailsModalOpen, setDetailsModalOpen] = useState(false);
+  const [selectedFornecedor, setSelectedFornecedor] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterCategory, setFilterCategory] = useState("Todos");
+
+  const handleOpenModal = (fornecedor) => {
+    setSelectedFornecedor(fornecedor);
+    setModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedFornecedor(null);
+    setModalOpen(false);
+  };
+
+  const handleOpenDeleteModal = (fornecedor) => {
+    setSelectedFornecedor(fornecedor);
+    setDeleteModalOpen(true);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setSelectedFornecedor(null);
+    setDeleteModalOpen(false);
+  };
+
+  const handleOpenDetailsModal = (fornecedor) => {
+    setSelectedFornecedor(fornecedor);
+    setDetailsModalOpen(true);
+  };
+
+  const handleCloseDetailsModal = () => {
+    setSelectedFornecedor(null);
+    setDetailsModalOpen(false);
+  };
+
+  const handleDelete = () => {
+    setFornecedores(fornecedores.filter((f) => f.id !== selectedFornecedor.id));
+    handleCloseDeleteModal();
+  };
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const newFornecedor = {
+      id: selectedFornecedor ? selectedFornecedor.id : Date.now(),
+      nome: formData.get("nome"),
+      contato: formData.get("contato"),
+      email: formData.get("email"),
+      categoria: formData.get("categoria"),
+      cnpj: formData.get("cnpj"),
+      endereco: formData.get("endereco"),
+      tempoResposta: formData.get("tempoResposta"),
+      valorMedio: formData.get("valorMedio"),
+      lastUpdate: new Date().toLocaleDateString('pt-BR'),
+      status: formData.get("status"),
+    };
+
+    if (selectedFornecedor) {
+      setFornecedores(fornecedores.map((f) => (f.id === selectedFornecedor.id ? newFornecedor : f)));
+    } else {
+      setFornecedores([...fornecedores, newFornecedor]);
+    }
+    handleCloseModal();
+  };
+
+  const filteredFornecedores = fornecedores
+    .filter(
+      (fornecedor) =>
+        fornecedor.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        fornecedor.categoria.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    .filter(
+      (fornecedor) =>
+        filterCategory === "Todos" || fornecedor.categoria === filterCategory
+    );
+
+  const categories = ["Todos", ...new Set(initialFornecedores.map((f) => f.categoria))];
+
+  return (
+    <div className="fornecedores-container">
+      <div className="fornecedores-header">
+        <h2 className="fornecedores-title">
+          <FaTruck /> Fornecedores
+        </h2>
+        <div className="fornecedores-filters">
+          <input
+            type="text"
+            placeholder="Buscar por nome ou categoria..."
+            className="fornecedores-search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <select
+            className="fornecedores-category-filter"
+            value={filterCategory}
+            onChange={(e) => setFilterCategory(e.target.value)}
+          >
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button className="add-fornecedor-btn" onClick={() => handleOpenModal(null)}>
+          <FaPlus /> Novo Fornecedor
+        </button>
+      </div>
+
+      <div className="fornecedores-grid">
+        {filteredFornecedores.map((fornecedor) => (
+          <div key={fornecedor.id} className="fornecedor-card">
+            <div className="fornecedor-card-header">
+              <h3 className="fornecedor-card-title">{fornecedor.nome}</h3>
+              <span className={`fornecedor-card-status ${fornecedor.status === 'Ativo' ? 'ativo' : 'inativo'}`}>{fornecedor.status}</span>
+            </div>
+            <div className="fornecedor-card-body">
+              <p><FaEnvelope /> {fornecedor.email}</p>
+              <p><FaClock /> {fornecedor.tempoResposta}</p>
+              <p><FaDollarSign /> {fornecedor.valorMedio}</p>
+            </div>
+            <div className="fornecedor-card-footer">
+              <p className="fornecedor-card-last-update">Última atualização: {fornecedor.lastUpdate}</p>
+              <div>
+                <button onClick={() => handleOpenDetailsModal(fornecedor)}><FaInfoCircle /></button>
+                <button onClick={() => handleOpenModal(fornecedor)}><FaEdit /></button>
+                <button onClick={() => handleOpenDeleteModal(fornecedor)}><FaTrash /></button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {isModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>{selectedFornecedor ? "Editar Fornecedor" : "Novo Fornecedor"}</h2>
+            <form onSubmit={handleSave}>
+              <input type="text" name="nome" placeholder="Nome" defaultValue={selectedFornecedor?.nome} required />
+              <input type="text" name="contato" placeholder="Contato" defaultValue={selectedFornecedor?.contato} required />
+              <input type="email" name="email" placeholder="Email" defaultValue={selectedFornecedor?.email} required />
+              <input type="text" name="categoria" placeholder="Categoria" defaultValue={selectedFornecedor?.categoria} required />
+              <input type="text" name="cnpj" placeholder="CNPJ" defaultValue={selectedFornecedor?.cnpj} required />
+              <input type="text" name="endereco" placeholder="Endereço" defaultValue={selectedFornecedor?.endereco} required />
+              <input type="text" name="tempoResposta" placeholder="Tempo de Resposta" defaultValue={selectedFornecedor?.tempoResposta} required />
+              <input type="text" name="valorMedio" placeholder="Valor Médio" defaultValue={selectedFornecedor?.valorMedio} required />
+              <select name="status" defaultValue={selectedFornecedor?.status} required>
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+              <div className="modal-actions">
+                <button type="button" onClick={handleCloseModal}>Cancelar</button>
+                <button type="submit">{selectedFornecedor ? "Salvar" : "Adicionar"}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {isDeleteModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseDeleteModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>Confirmar Exclusão</h2>
+            <p>Tem certeza que deseja excluir o fornecedor "{selectedFornecedor?.nome}"?</p>
+            <div className="modal-actions">
+              <button type="button" onClick={handleCloseDeleteModal}>Cancelar</button>
+              <button type="button" className="delete-btn" onClick={handleDelete}>Excluir</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isDetailsModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseDetailsModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h2>{selectedFornecedor?.nome}</h2>
+            <div className="fornecedor-details">
+              <p><FaPhone /> <strong>Contato:</strong> {selectedFornecedor?.contato}</p>
+              <p><FaEnvelope /> <strong>Email:</strong> {selectedFornecedor?.email}</p>
+              <p><FaBuilding /> <strong>CNPJ:</strong> {selectedFornecedor?.cnpj}</p>
+              <p><FaMapMarkerAlt /> <strong>Endereço:</strong> {selectedFornecedor?.endereco}</p>
+              <p><FaClock /> <strong>Tempo de Resposta:</strong> {selectedFornecedor?.tempoResposta}</p>
+              <p><FaDollarSign /> <strong>Valor Médio:</strong> {selectedFornecedor?.valorMedio}</p>
+              <p><strong>Categoria:</strong> {selectedFornecedor?.categoria}</p>
+              <p><strong>Status:</strong> <span className={`fornecedor-card-status ${selectedFornecedor?.status === 'Ativo' ? 'ativo' : 'inativo'}`}>{selectedFornecedor?.status}</span></p>
+              <p><strong>Última atualização:</strong> {selectedFornecedor?.lastUpdate}</p>
+            </div>
+            <div className="modal-actions">
+              <button type="button" onClick={handleCloseDetailsModal}>Fechar</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 };
 
+export default Fornecedores;
 
-export default function Fornecedores() {
-  const [buscaNome, setBuscaNome] = useState("");
-  const [filtroCategoria, setFiltroCategoria] = useState("Todos");
-  const [modalFornecedor, setModalFornecedor] = useState(null);
-
-  const fornecedoresFiltrados = FORNECEDORES.filter(f => {
-    const matchNome = f.nome.toLowerCase().includes(buscaNome.toLowerCase());
-    const matchCategoria = filtroCategoria === "Todos" || f.categoria === filtroCategoria;
-    return matchNome && matchCategoria;
-  });
-
-  return (
-    <div style={{ padding: 20 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <FaTruck style={{ color: "#041c44" }} /> Fornecedores
-        </h2>
-        <button
-          style={{
-            background: "#041c44",
-            color: "white",
-            border: "none",
-            padding: "8px 16px",
-            borderRadius: 6,
-            cursor: "pointer",
-            fontWeight: 500,
-          }}
-        >
-          + Adicionar Fornecedor
-        </button>
-      </div>
-
-      <p style={{ color: "#6b7280" }}>
-        Lista dos fornecedores cadastrados para suprimentos e serviços.
-      </p>
-
-      <div className="d-flex gap-3 mb-3">
-        <input
-          type="text"
-          placeholder="Buscar por nome..."
-          value={buscaNome}
-          onChange={(e) => setBuscaNome(e.target.value)}
-          style={{ maxWidth: "300px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
-        />
-        <select
-          value={filtroCategoria}
-          onChange={(e) => setFiltroCategoria(e.target.value)}
-          style={{ width: "200px", padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }}
-        >
-          <option value="Todos">Todas as Categorias</option>
-          {[...new Set(FORNECEDORES.map(f => f.categoria))].map(c => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
-      </div>
-
-      <table style={{
-        width: "100%",
-        borderCollapse: "separate",
-        borderSpacing: 0,
-        marginTop: 20,
-        background: "white",
-        borderRadius: 12,
-        overflow: "hidden",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-      }}>
-        <thead style={{ background: "linear-gradient(90deg, #041c44, #0a2a66)", color: "white" }}>
-          <tr>
-            <th style={{ padding: 14, textAlign: "left" }}>#</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Nome</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Contato</th>
-            <th style={{ padding: 14, textAlign: "left" }}>E-mail</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Categoria</th>
-            <th style={{ padding: 14, textAlign: "left" }}>CNPJ</th>
-            <th style={{ padding: 14, textAlign: "left" }}>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          {fornecedoresFiltrados.map((f, index) => (
-            <tr
-              key={f.id}
-              style={{
-                background: index % 2 === 0 ? "#f9fafb" : "white",
-                transition: "0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "#e5f1ff")}
-              onMouseLeave={(e) => (e.currentTarget.style.background = index % 2 === 0 ? "#f9fafb" : "white")}
-            >
-              <td style={{ padding: 12 }}>{f.id}</td>
-              <td style={{ padding: 12 }}>{f.nome}</td>
-              <td style={{ padding: 12 }}>{f.contato}</td>
-              <td style={{ padding: 12 }}>{f.email}</td>
-              <td style={{ padding: 12 }}>{f.categoria}</td>
-              <td style={{ padding: 12 }}>{f.cnpj}</td>
-              <td style={{ padding: 12 }}>
-                <button
-                  onClick={() => setModalFornecedor(f)}
-                  style={{
-                    background: "#0a2a66",
-                    color: "white",
-                    border: "none",
-                    borderRadius: 6,
-                    padding: "6px 12px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Detalhes
-                </button>
-              </td>
-            </tr>
-          ))}
-          {fornecedoresFiltrados.length === 0 && (
-            <tr>
-              <td colSpan={7} style={{ padding: 12, textAlign: "center" }}>
-                Nenhum fornecedor encontrado.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-
-      {modalFornecedor && (
-        <div 
-          onClick={() => fecharModalFornecedor(setModalFornecedor)}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 9999, 
-          }}
-        >
-          <div 
-            style={{
-              background: "white",
-              padding: 24, 
-              borderRadius: 12,
-              minWidth: 400,
-              maxWidth: "80%",
-              position: "relative",
-              boxShadow: '0 5px 15px rgba(0,0,0,0.3)', 
-            }}
-            onClick={(e) => e.stopPropagation()} 
-          >
-            {/* Título e Botão de Fechar no Topo */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 15 }}>
-                <h3 style={{ margin: 0 }}>{modalFornecedor.nome}</h3>
-                <button
-                    onClick={() => fecharModalFornecedor(setModalFornecedor)}
-                    style={{
-                        background: "none",
-                        color: "#333",
-                        border: "none",
-                        cursor: "pointer",
-                        fontSize: "20px",
-                    }}
-                >
-                    <FaTimes />
-                </button>
-            </div>
-
-            {/* Conteúdo Detalhado */}
-            <p><strong>Contato:</strong> {modalFornecedor.contato}</p>
-            <p><strong>E-mail:</strong> {modalFornecedor.email}</p>
-            <p><strong>Categoria:</strong> {modalFornecedor.categoria}</p>
-            <p><strong>CNPJ:</strong> {modalFornecedor.cnpj}</p>
-            <p><strong>Endereço:</strong> {modalFornecedor.endereco}</p>
-            <p><strong>Tempo de Resposta:</strong> {modalFornecedor.tempoResposta}</p>
-            <p><strong>Valor Médio:</strong> {modalFornecedor.valorMedio}</p>
-
-            {/* Botão Fechar no Rodapé (Padrão Filiais) */}
-            <div style={{ marginTop: 20, textAlign: "right" }}>
-                <button
-                    onClick={() => fecharModalFornecedor(setModalFornecedor)}
-                    style={{
-                        background: "#0a2a66",
-                        color: "white",
-                        border: "none",
-                        borderRadius: 6,
-                        padding: "8px 16px",
-                        cursor: "pointer",
-                    }}
-                >
-                    Fechar
-                </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}

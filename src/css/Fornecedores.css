@@ -1,0 +1,147 @@
+.fornecedores-container {
+  padding: 20px;
+}
+
+.fornecedores-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.fornecedores-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #041c44;
+}
+
+.fornecedores-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.fornecedores-search,
+.fornecedores-category-filter {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.fornecedores-search {
+  width: 300px;
+}
+
+.add-fornecedor-btn {
+  background: #041c44;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fornecedores-subtitle {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.fornecedores-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.fornecedores-table thead {
+  background: linear-gradient(90deg, #041c44, #0a2a66);
+  color: white;
+}
+
+.fornecedores-table th,
+.fornecedores-table td {
+  padding: 14px;
+  text-align: left;
+}
+
+.fornecedores-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.fornecedores-table tbody tr:hover {
+  background-color: #e5f1ff;
+}
+
+.fornecedor-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #041c44;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-actions button[type="submit"] {
+  background: #041c44;
+  color: #fff;
+}
+
+.modal-actions button.delete-btn {
+  background: #e53e3e;
+  color: #fff;
+}
