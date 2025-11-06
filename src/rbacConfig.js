@@ -2,7 +2,6 @@
 
 // 1. Definição das Permissões (O que cada papel pode fazer)
 export const PERMISSIONS_MAP = {
-  // Papéis de Responsáveis Internos
   RESP_VENDA: [
     'VISUALIZAR_CONTRATO',
     'CRIAR_CONTRATO',
@@ -27,9 +26,8 @@ export const PERMISSIONS_MAP = {
     'VISUALIZAR_RASTREAMENTO',
   ],
   
-  // Papel Geral (Acesso total)
   RESP_GERAL: [
-    'EDITAR_TUDO', // Permissão Coringa: dá acesso a tudo no AuthContext
+    'EDITAR_TUDO', 
     'VISUALIZAR_CONTRATO',
     'CRIAR_CONTRATO',
     'MARCAR_VENDA_CONCLUIDA',
@@ -46,7 +44,6 @@ export const PERMISSIONS_MAP = {
     'VISUALIZAR_PREVENTIVA',
   ],
 
-  // Papel de Cliente (Visão limitada)
   CLIENTE: [
     'VISUALIZAR_CONTRATO',
     'VISUALIZAR_RASTREAMENTO',
@@ -73,5 +70,4 @@ export const ROUTE_PERMISSIONS = {
   '/catalogo': 'VISUALIZAR_CATALOGO',
   '/corretiva': 'VISUALIZAR_CORRETIVA',
   '/preventiva': 'VISUALIZAR_PREVENTIVA',
-  // Note: /home, /login, /recuperar-senha não precisam estar aqui.
 };

@@ -1,12 +1,12 @@
 // src/pages/Login.jsx (Versão Final com Novo Design e Lógica RBAC)
 
 import React, { useState } from "react";
-import { Card, Form, Button, Alert } from "react-bootstrap"; // Mantém os imports do Bootstrap
-import { FaUsers } from "react-icons/fa"; // Usado para o ícone no topo do card
+import { Card, Form, Button, Alert } from "react-bootstrap"; 
+import { FaUsers } from "react-icons/fa"; 
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { FAKE_USERS } from "../rbacConfig";
-import "../css/Login.css"; // Importa o novo CSS
+import "../css/Login.css";
 
 const Login = () => {
   const [username, setUsername] = useState("");

@@ -8,13 +8,13 @@ import {
   FaUserCircle,
   FaSearch,
 } from "react-icons/fa";
-import { useAuth } from "../AuthContext"; // Importa o hook de autenticação
+import { useAuth } from "../AuthContext"; 
 import "../css/Header.css";
 
 const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
-  const navigate = useNavigate(); // ✅ Router hook
-  const { user, logout } = useAuth(); // ✅ Obtém usuário e função de logout
-  const [term, setTerm] = useState(""); // ✅ estado do campo
+  const navigate = useNavigate(); 
+  const { user, logout } = useAuth(); 
+  const [term, setTerm] = useState(""); 
 
   const [isNotificationsOpen, setNotificationsOpen] = useState(false);
   const [isTasksOpen, setTasksOpen] = useState(false);
@@ -109,7 +109,6 @@ const Header = ({ isSidebarCollapsed, toggleSidebar }) => {
             )}
           </div>
 
-          {/* Renderiza o ícone de perfil apenas se o usuário estiver logado */}
           {user && (
             <div className="dropdown">
               <FaUserCircle

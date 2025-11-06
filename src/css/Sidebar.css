@@ -8,7 +8,7 @@ body {
 
 /* Sidebar */
 .sidebar {
-  position: fixed; /* Alterado de absolute para fixed */
+  position: fixed;
   top: 0;
   left: 0;
   width: 14%;
@@ -21,8 +21,8 @@ body {
   align-items: center;
   justify-content: center;
   display: column;
-  z-index: 900; /* Fica atrás do Header */
-  transition: all 0.3s ease; /* Transição para todos os atributos */
+  z-index: 900; 
+  transition: all 0.3s ease; 
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -44,7 +44,6 @@ body {
   background: transparent;
 }
 
-/* Menu */
 .sidebar ul {
   list-style: none;
   padding: 0;
@@ -56,8 +55,8 @@ body {
   cursor: pointer;
   transition: 0.3s;
   display: flex;
-  justify-content: space-between; /* para a seta */
-  align-items: center; /* Centraliza verticalmente */
+  justify-content: space-between; 
+  align-items: center; 
 }
 
 .sidebar li:hover {
@@ -66,7 +65,6 @@ body {
   border-radius: 1vh;
 }
 
-/* Link ativo */
 .sidebar a.active,
 .sidebar .active {
   background: linear-gradient(90deg, rgba(26, 188, 156, 0.12), rgba(255, 255, 255, 0.02));
@@ -75,10 +73,9 @@ body {
   border-radius: 1vh;
 }
 
-/* Submenu */
 .submenu {
   list-style: none;
-  padding-left: 1vh; /* Aumenta recuo para diferenciar */
+  padding-left: 1vh; 
   margin-top: 1vh;
   max-height: 0;
   overflow: hidden;
@@ -92,12 +89,12 @@ body {
 
 .submenu li {
   padding: 0.5vh;
-  display: block; /* Garante que itens do submenu não usem flex do pai */
+  display: block; 
   margin-left: 1vh;
 }
 
 .submenu a {
-  color: #e6f7f2; /* Tom mais claro para hierarquia */
+  color: #e6f7f2;
   display: block;
 }
 
@@ -106,12 +103,10 @@ body {
   font-weight: 600;
 }
 
-/* Setinha */
 .arrow {
   margin-left: 1vh;
 }
 
-/* Links do React Router */
 .sidebar a {
   color: white;
   text-decoration: none;
@@ -123,19 +118,18 @@ body {
   color: #1abc9c;
 }
 
-/* Modal */
 .modal-overlay {
   position: fixed;
-  inset: 0; /* Substitui top/left/right/bottom */
+  inset: 0; 
   background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999; /* Sempre no topo */
+  z-index: 9999; 
 }
 
 .modal-content {
-  background: linear-gradient(135deg, #f9fafc, #e9eef6); /* Estilo card com gradiente */
+  background: linear-gradient(135deg, #f9fafc, #e9eef6);
   padding: 2rem;
   border-radius: 12px;
   width: 320px;
@@ -167,7 +161,6 @@ body {
   font-weight: bold;
 }
 
-/* Botão enviar */
 .modal-content button[type="submit"] {
   background-color: #041c44; /* Azul OTIS */
   color: white;
@@ -178,7 +171,6 @@ body {
   background-color: #063173;
 }
 
-/* Botão cancelar */
 .modal-content .close-btn {
   background-color: #ccc;
   margin-left: 10px;
@@ -189,8 +181,8 @@ body {
 }
 
 .sidebar.collapsed {
-  width: 0; /* Reduz a largura para 0 */
-  padding: 0; /* Remove o padding */
-  overflow: hidden; /* Garante que nada seja visível */
-  transition: all 0.3s ease; /* Transição suave */
+  width: 0; 
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
 }

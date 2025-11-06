@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 
-// Placeholder for sending recovery email (simulate API call)
 const sendRecoveryEmail = (email) => {
-  // Simulate success
   return new Promise((resolve) => setTimeout(() => resolve(true), 1000));
 };
 

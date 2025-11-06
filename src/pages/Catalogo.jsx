@@ -4,11 +4,9 @@ import "../css/Catalogo.css";
 import gen2 from "../assets/gen2.jpg";
 import lightplus from "../assets/lightplus.jpg";
 import skyrise from "../assets/skyrise.jpg";
-import { FaTimes, FaInfoCircle, FaWeightHanging, FaTachometerAlt, FaArrowsAltV, FaShieldAlt } from "react-icons/fa"; // Removido FaSearchPlus
+import { FaTimes, FaInfoCircle, FaWeightHanging, FaTachometerAlt, FaArrowsAltV, FaShieldAlt } from "react-icons/fa";
 
-// -------------------------------------------------------------------
 // 1. DADOS DE ESPECIFICAÇÕES ADICIONAIS
-// -------------------------------------------------------------------
 
 const especificacoesElevadores = {
     "Gen2 Comfort": {
@@ -43,19 +41,14 @@ const especificacoesElevadores = {
     },
 };
 
-// -------------------------------------------------------------------
-// NOVO COMPONENTE: MODAL DE IMAGEM (LIGHTBOX) REFINADO
-// -------------------------------------------------------------------
 const ImageModal = ({ src, alt, isOpen, onClose }) => {
-    // Adiciona uma pequena transição para a entrada e saída do modal
     const modalTransitionStyle = {
         opacity: isOpen ? 1 : 0,
-        pointerEvents: isOpen ? 'auto' : 'none', // Permite cliques apenas quando visível
-        transition: 'opacity 0.3s ease-in-out', // Transição suave de opacidade
+        pointerEvents: isOpen ? 'auto' : 'none', 
+        transition: 'opacity 0.3s ease-in-out'
     };
 
     return (
-        // Overlay (Fundo cinza leve)
         <div
             style={{
                 position: 'fixed',
@@ -63,12 +56,12 @@ const ImageModal = ({ src, alt, isOpen, onClose }) => {
                 left: 0,
                 width: '100%',
                 height: '100%',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)', // Fundo cinza escuro
+                backgroundColor: 'rgba(0, 0, 0, 0.7)', 
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
                 zIndex: 2000, 
-                ...modalTransitionStyle, // Aplica a transição
+                ...modalTransitionStyle, 
             }}
             onClick={onClose} 
         >
@@ -76,32 +69,31 @@ const ImageModal = ({ src, alt, isOpen, onClose }) => {
             <div
                 style={{
                     position: 'relative',
-                    maxWidth: '90%', // Aumenta um pouco para a imagem
+                    maxWidth: '90%',
                     maxHeight: '90%',
-                    backgroundColor: 'white', // Fundo branco suave
+                    backgroundColor: 'white', 
                     borderRadius: '8px',
-                    boxShadow: '0 8px 25px rgba(0,0,0,0.4)', // Sombra mais proeminente
+                    boxShadow: '0 8px 25px rgba(0,0,0,0.4)', 
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '10px', // Um pouco de padding interno
+                    padding: '10px', 
                 }}
-                onClick={(e) => e.stopPropagation()} // Impede que o clique feche o modal
+                onClick={(e) => e.stopPropagation()} 
             >
-                {/* Botão de fechar (posicionado dentro do modal, mas no canto superior direito) */}
                 <button
                     onClick={onClose}
                     style={{
                         position: 'absolute',
-                        top: '10px', // Mais próximo da borda
-                        right: '10px', // Mais próximo da borda
+                        top: '10px', 
+                        right: '10px', 
                         background: 'transparent',
                         border: 'none',
-                        color: '#333', // Cor escura para contrastar com o branco
-                        fontSize: '24px', // Um pouco menor
+                        color: '#333',
+                        fontSize: '24px', 
                         cursor: 'pointer',
-                        zIndex: 2010, // Garante que o botão esteja acima da imagem
+                        zIndex: 2010, 
                     }}
                 >
                     <FaTimes />
@@ -111,10 +103,10 @@ const ImageModal = ({ src, alt, isOpen, onClose }) => {
                     alt={alt}
                     style={{
                         maxWidth: '100%',
-                        maxHeight: 'calc(100vh - 80px)', // Ajusta a altura máxima considerando o botão e padding
+                        maxHeight: 'calc(100vh - 80px)', 
                         display: 'block',
                         borderRadius: '4px',
-                        objectFit: 'contain', // Garante que a imagem se ajuste sem cortar
+                        objectFit: 'contain', 
                     }}
                 />
             </div>
@@ -122,11 +114,6 @@ const ImageModal = ({ src, alt, isOpen, onClose }) => {
     );
 };
 
-
-// -------------------------------------------------------------------
-// 2. NOVO COMPONENTE: PAINEL LATERAL (SIDEBAR)
-// * Imagem agora se comporta como um link/botão
-// -------------------------------------------------------------------
 
 const DetalhesSidebar = ({ elevador, isOpen, onClose }) => {
     const [isImageModalOpen, setIsImageModalOpen] = useState(false); 
@@ -185,21 +172,20 @@ const DetalhesSidebar = ({ elevador, isOpen, onClose }) => {
                             </button>
                         </div>
                         
-                        {/* Imagem CLICÁVEL - Agora sem o ícone de zoom, comportando-se como um link */}
                         <img 
                             src={detalhes.imagem} 
                             alt={detalhes.nome} 
-                            onClick={() => setIsImageModalOpen(true)} // Abre o modal ao clicar na imagem
+                            onClick={() => setIsImageModalOpen(true)} 
                             style={{ 
                                 width: '100%', 
                                 height: 'auto', 
                                 borderRadius: '8px', 
                                 marginBottom: '20px',
-                                cursor: 'pointer', // Indica que é clicável
-                                transition: 'transform 0.2s ease-in-out', // Efeito de hover suave
+                                cursor: 'pointer', 
+                                transition: 'transform 0.2s ease-in-out', 
                             }}
-                            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.02)'} // Pequeno zoom no hover
-                            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'} // Volta ao normal
+                            onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
+                            onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'} 
                         />
 
                         <h3 style={{ marginBottom: '10px', color: '#0a2a66' }}>{detalhes.nome}</h3>
@@ -239,7 +225,6 @@ const DetalhesSidebar = ({ elevador, isOpen, onClose }) => {
                 )}
             </div>
 
-            {/* MODAL DE IMAGEM */}
             <ImageModal 
                 src={detalhes ? detalhes.imagem : ''}
                 alt={detalhes ? detalhes.nome : ''}
@@ -250,9 +235,6 @@ const DetalhesSidebar = ({ elevador, isOpen, onClose }) => {
     );
 };
 
-// -------------------------------------------------------------------
-// 3. COMPONENTE PRINCIPAL (CATALOGO)
-// -------------------------------------------------------------------
 
 export default function Catalogo() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);

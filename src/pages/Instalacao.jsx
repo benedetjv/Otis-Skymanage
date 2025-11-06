@@ -2,11 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { FaTools, FaStar, FaCommentAlt, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import OrderHistory from "../components/OrderHistory";
 
-// ====================================================================
-// FUNÇÕES DE PERSISTÊNCIA (LOCAL STORAGE)
-// ====================================================================
-
-const STORAGE_KEY_INSTALACAO = 'feedback_instalacao'; // CHAVE DE ARMAZENAMENTO CORRETA
+const STORAGE_KEY_INSTALACAO = 'feedback_instalacao'; 
 
 const loadFeedbackHistory = (key) => {
   try {
@@ -31,15 +27,12 @@ const saveFeedbackToHistory = (key, newFeedback) => {
   }
 };
 
-// Função para atualizar o score HRD após o feedback
-const updateHrdScore = (employeeName, rating, message, type) => { // Incluído message e type para lastFeedback
+const updateHrdScore = (employeeName, rating, message, type) => { 
     try {
         const usersDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY') || '{}');
         let userToUpdateId = null;
 
-        // 1. Encontra o ID do usuário pelo nome
         for (const id in usersDetails) {
-            // Remove o (a) do cargo para encontrar o nome completo correto
             const employeeLastName = employeeName.replace(/\(a\)/g, '').trim().split(' ').slice(-1)[0];
             if (usersDetails[id].nome.includes(employeeLastName)) {
                 userToUpdateId = id;
@@ -82,11 +75,8 @@ const updateHrdScore = (employeeName, rating, message, type) => { // Incluído m
 };
 
 
-// ====================================================================
 // COMPONENTES AUXILIARES
-// ====================================================================
 
-// Lista de nomes de funcionários para o select (AJUSTE DE GÊNERO)
 const nomesFuncionariosInstalacao = [
   "Engenheiro(a) Paulo",
   "Técnico(a) Sérgio",
@@ -96,7 +86,6 @@ const nomesFuncionariosInstalacao = [
   "Engenheiro(a) Henrique",
 ];
 
-// Componente auxiliar para a seção retrátil com transição
 const CollapsibleContent = ({ isOpen, children }) => {
     const contentRef = useRef(null);
     const [height, setHeight] = useState(isOpen ? 'auto' : '0px');
@@ -225,7 +214,6 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   );
 };
 
-// Componente para exibir o histórico de feedbacks
 const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) => {
     return (
         <div
@@ -258,7 +246,6 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
                                 key={index}
                                 style={{
                                     marginBottom: 15, padding: 10, background: '#e9eef6', borderRadius: 6,
-                                    // CORREÇÃO: Borda vermelha para 1 estrela
                                     borderLeft: `4px solid ${item.rating === 1 ? '#dc3545' : (item.rating >= 4 ? '#28a745' : '#ffc107')}`
                                 }}
                             >
@@ -282,7 +269,6 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
 
 // Componente principal
 const Instalacao = () => {
-  // 🚨 RESTAURAÇÃO DO HISTÓRICO DAS ORDENS DE SERVIÇO 🚨
   const ordensIniciais = [
     {
       id: 1,
@@ -389,22 +375,19 @@ const Instalacao = () => {
   
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false); 
   const [feedbackEnviado, setFeedbackEnviado] = useState(null); 
-  // NOVO ESTADO: Inicializa o histórico carregado do Local Storage
   const [feedbackHistory, setFeedbackHistory] = useState(() => loadFeedbackHistory(STORAGE_KEY_INSTALACAO));
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false); // NOVO ESTADO PARA HISTÓRICO
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
   const handleSendFeedback = (feedback) => {
-      // 1. ATUALIZA O SCORE HRD (Lógica de Negócio)
-      // 🚨 CORREÇÃO: Passando a mensagem e o tipo de ordem para updateHrdScore
+
       updateHrdScore(feedback.employee, feedback.rating, feedback.message, 'Instalação'); 
       
-      // 2. Salva e obtém o novo histórico
       const updatedHistory = saveFeedbackToHistory(STORAGE_KEY_INSTALACAO, feedback);
       setFeedbackHistory(updatedHistory);
       
       alert(`Obrigado pelo feedback! Retornaremos nossa equipe sobre o informado.`);
       setFeedbackEnviado(feedback);
-      setIsFeedbackOpen(false); // Fecha a aba após o envio
+      setIsFeedbackOpen(false);
   };
 
   const meses = [

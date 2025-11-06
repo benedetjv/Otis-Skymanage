@@ -5,7 +5,6 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
-// IMPORTS NECESSÁRIOS PARA RBAC
 import { AuthProvider } from './AuthContext.jsx'; 
 import ProtectedRoute from './ProtectedRoute.jsx'; 
 
@@ -31,7 +30,6 @@ import Catalogo from './pages/Catalogo.jsx';
 import './css/App.css';
 
 
-// Componente que contém a lógica de layout e rotas
 const AppContent = () => {
   const location = useLocation();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -46,7 +44,6 @@ const AppContent = () => {
 
   return (
     <div className="app">
-      {/* Renderiza o layout apenas se a rota não estiver na lista de exceções */}
       {!hideLayout && (
         <>
           <Sidebar isCollapsed={isSidebarCollapsed} setIsCollapsed={setIsSidebarCollapsed} />

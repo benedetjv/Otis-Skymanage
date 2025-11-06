@@ -14,9 +14,7 @@ const ETAPAS_MAP = [
 const formatDate = (iso) => {
   try {
     const d = new Date(iso);
-    // Formato: DD/MM/AAAA, HH:MM:SS
-    // Usamos toLocaleString() para compatibilidade com a versão antiga (caso necessário), 
-    // mas o ideal é usar o formato idêntico ao da imagem (DD/MM/AAAA, HH:MM:SS)
+
     return d.toLocaleDateString('pt-BR') + ', ' + d.toLocaleTimeString('pt-BR');
   } catch (e) {
     return iso;
@@ -29,23 +27,19 @@ const pickIcon = (action) => {
       return <FaCheckCircle className="timeline-icon success" />;
     if (a.includes("agend") || a.includes("program"))
       return <FaClock className="timeline-icon info" />;
-    if (a.includes("aprov") || a.includes("contrato")) // Adicionado FaTags
+    if (a.includes("aprov") || a.includes("contrato")) 
       return <FaTags className="timeline-icon success" />; 
     if (a.includes("instal") || a.includes("execu") || a.includes("trânsito") || a.includes("visita") || a.includes("técn"))
       return <FaTools className="timeline-icon warning" />;
     return <FaCommentAlt className="timeline-icon muted" />;
 };
 
-// O OrderHistory agora usa a desestruturação e um valor padrão para currentStatus
 const OrderHistory = ({ history = [], currentStatus = null }) => {
 
-    // --- LÓGICA DE FALLBACK (Prioriza a versão linear se não há status para agrupar) ---
     const activeIdx = ETAPAS_MAP.indexOf(currentStatus);
-    // isLinearMode é verdadeiro se currentStatus é null OU se o status não está mapeado
     const isLinearMode = !currentStatus || activeIdx === -1;
 
     if (isLinearMode) {
-        // RETORNA O COMPONENTE ORIGINAL LINEAR (Para Instalacao.jsx e outros)
         if (!history || history.length === 0) {
             return (
                 <div className="history-body muted-note">
@@ -98,10 +92,6 @@ const OrderHistory = ({ history = [], currentStatus = null }) => {
             </div>
         );
     }
-    // --- FIM DA LÓGICA DE FALLBACK ---
-
-
-    // --- LÓGICA DE AGRUPAMENTO POR ETAPA (Para Rastreamento.jsx) ---
 
     const completedSteps = ETAPAS_MAP.slice(0, activeIdx + 1);
 
@@ -136,7 +126,6 @@ const OrderHistory = ({ history = [], currentStatus = null }) => {
 
                 return (
                     <React.Fragment key={stepName}>
-                        {/* Título da Etapa com Estilos Ajustados */}
                         <h4 style={{ 
                             borderBottom: '1px solid #ddd', 
                             paddingBottom: 5, 
@@ -149,10 +138,9 @@ const OrderHistory = ({ history = [], currentStatus = null }) => {
                             fontWeight: '650', 
                             fontSize: '1.1em',
                         }}>
-                            {/* Bolinha Verde com Tamanho Menor */}
                             <span style={{ 
                                 display: 'inline-block', 
-                                background: '#0f9d58', // Cor Verde de Destaque da Timeline
+                                background: '#0f9d58', 
                                 color: 'white', 
                                 borderRadius: '50%', 
                                 width: '22px', 
@@ -167,7 +155,6 @@ const OrderHistory = ({ history = [], currentStatus = null }) => {
                             Etapa {stepNumber}: {stepName}
                         </h4>
                         
-                        {/* Logs dentro desta etapa */}
                         {logs.map((h, idx) => (
                             <div
                                 key={h.id}

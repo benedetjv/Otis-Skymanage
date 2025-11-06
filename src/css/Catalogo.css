@@ -13,12 +13,12 @@
 }
 
 .card-img-left {
-  width: 40%; /* imagem ocupa 40% do card */
+  width: 40%; 
   object-fit: cover;
 }
 
 .card-body-horizontal {
-  width: 60%; /* texto ocupa 60% do card */
+  width: 60%; 
   padding: 1rem;
 }
 

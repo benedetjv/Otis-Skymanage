@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { FaTruck, FaTimes } from "react-icons/fa"; // Importando FaTimes para o botão de fechar
+import { FaTruck, FaTimes } from "react-icons/fa";
 
-// Mock de fornecedores
 const FORNECEDORES = [
   { 
     id: 1, nome: "Metalúrgica Silva", contato: "(11) 99999-1111", email: "contato@metalurgicasilva.com", 
@@ -25,7 +24,6 @@ const FORNECEDORES = [
   },
 ];
 
-// Reutiliza a lógica de Fechar do componente Filiais.js
 const fecharModalFornecedor = (setModalFornecedor) => {
     setModalFornecedor(null);
 };
@@ -36,7 +34,6 @@ export default function Fornecedores() {
   const [filtroCategoria, setFiltroCategoria] = useState("Todos");
   const [modalFornecedor, setModalFornecedor] = useState(null);
 
-  // Filtra fornecedores pelo nome e categoria
   const fornecedoresFiltrados = FORNECEDORES.filter(f => {
     const matchNome = f.nome.toLowerCase().includes(buscaNome.toLowerCase());
     const matchCategoria = filtroCategoria === "Todos" || f.categoria === filtroCategoria;
@@ -68,7 +65,6 @@ export default function Fornecedores() {
         Lista dos fornecedores cadastrados para suprimentos e serviços.
       </p>
 
-      {/* Filtros */}
       <div className="d-flex gap-3 mb-3">
         <input
           type="text"
@@ -89,7 +85,6 @@ export default function Fornecedores() {
         </select>
       </div>
 
-      {/* Tabela */}
       <table style={{
         width: "100%",
         borderCollapse: "separate",
@@ -155,11 +150,9 @@ export default function Fornecedores() {
         </tbody>
       </table>
 
-      {/* Modal */}
       {modalFornecedor && (
         <div 
           onClick={() => fecharModalFornecedor(setModalFornecedor)}
-          // CORREÇÃO DO Z-INDEX e estilo do overlay para sobrepor o header
           style={{
             position: "fixed",
             top: 0,
@@ -170,21 +163,20 @@ export default function Fornecedores() {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            zIndex: 9999, // Valor alto para sobrepor qualquer elemento fixo
+            zIndex: 9999, 
           }}
         >
           <div 
-            // Estilo do modal (similar ao de Filiais)
             style={{
               background: "white",
-              padding: 24, // Padding igual ao de Filiais
+              padding: 24, 
               borderRadius: 12,
               minWidth: 400,
               maxWidth: "80%",
               position: "relative",
-              boxShadow: '0 5px 15px rgba(0,0,0,0.3)', // Adiciona sombra para destaque
+              boxShadow: '0 5px 15px rgba(0,0,0,0.3)', 
             }}
-            onClick={(e) => e.stopPropagation()} // Impede que o clique no modal feche o overlay
+            onClick={(e) => e.stopPropagation()} 
           >
             {/* Título e Botão de Fechar no Topo */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 15 }}>

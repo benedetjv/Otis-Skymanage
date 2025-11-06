@@ -31,14 +31,13 @@
   height: 100%;
   padding: 0 20px;
   box-sizing: border-box;
-  width: 100%; /* Garante que ocupe a largura total disponível */
-  /*Dessa forma, o header não conflita com a sidebar*/
+  width: 100%; 
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  flex: 0 0 auto; /* Não cresce nem encolhe */
+  flex: 0 0 auto; 
   margin-right: 20px;
 }
 
@@ -52,16 +51,16 @@
 .header-center {
   display: flex;
   align-items: center;
-  flex: 1 1 auto; /* Cresce para ocupar o espaço central */
-  justify-content: center; /* Centraliza a barra de pesquisa */
+  flex: 1 1 auto;
+  justify-content: center; 
 }
 
 .header-search {
   display: flex;
   align-items: center;
-  max-width: 600px; /* Limita a largura da barra */
-  width: 100%; /* Ocupa toda a largura disponível no centro */
-  margin: 0; /* Remove margens para centralização precisa */
+  max-width: 600px;
+  width: 100%; 
+  margin: 0; 
 }
 
 .search-icon {
@@ -72,9 +71,9 @@
 
 .search-input {
   width: 100%;
-  padding: 10px 15px 10px 40px; /* Aumenta o padding */
+  padding: 10px 15px 10px 40px;
   border: none;
-  border-radius: 25px; /* Arredondamento */
+  border-radius: 25px; 
   font-family: 'Roboto', sans-serif;
   font-size: 1rem;
   background-color: #fff;
@@ -84,7 +83,7 @@
 .header-right {
   display: flex;
   align-items: center;
-  flex: 0 0 auto; /* Não cresce nem encolhe */
+  flex: 0 0 auto; 
   margin-left: 20px;
 }
 
@@ -143,18 +142,18 @@
 
 @media (max-width: 768px) {
   .header {
-    left: 0; /* Ocupa toda a largura */
+    left: 0; 
   }
 
 
   .header-content {
     max-width: 100%; /* Ocupa toda a largura */
-    flex-wrap: wrap; /* Permite que os itens se ajustem em telas menores */
+    flex-wrap: wrap;
   }
 
   .header-center {
     flex: 1 1 100%; /* Ocupa toda a largura em telas pequenas */
-    margin: 5px 0; /* Espaçamento vertical */
+    margin: 5px 0; 
   }
 
   .search-input {

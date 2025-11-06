@@ -4,7 +4,6 @@ import { FaMapMarkerAlt, FaChevronUp, FaChevronDown } from "react-icons/fa";
 import { PEDIDOS } from "../data/mockPedidos"; 
 import OrderHistory from "../components/OrderHistory"; 
 
-// Estilo para o background escuro que cobre toda a tela (Overlay)
 const modalOverlayStyle = {
     position: 'fixed',
     top: 0,
@@ -18,7 +17,6 @@ const modalOverlayStyle = {
     zIndex: 1000, 
 };
 
-// Estilo para o conteúdo do Modal (a janela branca)
 const modalContentStyle = {
     backgroundColor: '#fff',
     padding: '20px',
@@ -34,26 +32,22 @@ const modalContentStyle = {
 
 export default function Rastreamento() {
     
-    // --- ESTILIZAÇÃO DA BARRA DE ROLAGEM DO MODAL (REVERTIDO PARA O CÓDIGO ANTIGO) ---
     const scrollbarStyles = `
-        /* Estiliza o track (fundo da barra) */
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background-color: #f1f1f1; 
-            border-radius: 10px;
-        }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background-color: transparent; 
+        border-radius: 10px;
+    }
 
-        /* Estiliza o handle (a barra de rolagem em si) */
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #b2b2b2ff; /* COR DO CÓDIGO ANTIGO */
-            border-radius: 10px;
-        }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #909090; /* Cor de cinza sutil*/
+        border-radius: 10px;
+    }
 
-        /* Define a largura da barra de rolagem */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 8px; /* Largura reduzida (mais fina) */
-            height: 8px;
-        }
-    `;
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+`;
     // ---------------------------------------------------------------------
 
   const [filtroStatus, setFiltroStatus] = useState("");
@@ -80,23 +74,19 @@ export default function Rastreamento() {
     });
   }, [filtroStatus, filtroCliente, filtroObra, filtroPedido, filtroMesEntrega]);
 
-  // opções únicas para cada filtro
   const statusUnicos = [...new Set(PEDIDOS.map((p) => p.status))];
   const clientesUnicos = [...new Set(PEDIDOS.map((p) => p.cliente))];
   const obrasUnicas = [...new Set(PEDIDOS.map((p) => p.obra))];
 
-  // meses do ano
   const meses = [
     "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
     "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
   ];
 
-  // Função para encontrar o pedido completo pelo ID
   const getPedidoById = (pedidoId) => {
     return PEDIDOS.find(p => p.id === pedidoId);
   };
 
-  // Encontra o pedido atual para o modal
   const currentPedido = openHistoryFor ? getPedidoById(openHistoryFor) : null;
 
 
@@ -257,7 +247,7 @@ export default function Rastreamento() {
                 {/* BOTão DE VER HISTÓRICO - Agora abre o modal */}
                 <div style={{ marginTop: 16 }}>
                   <button
-                    onClick={() => setOpenHistoryFor(pedido.id)} // Abrir o modal
+                    onClick={() => setOpenHistoryFor(pedido.id)}
                     style={{
                       padding: "8px 16px", borderRadius: 6, border: "1px solid #041c44", 
                       background: "#041c44", 
@@ -286,12 +276,11 @@ export default function Rastreamento() {
       </div>
     
     {/* ==================================================================== */}
-    {/* MODAL DE HISTÓRICO - Aparece se openHistoryFor não for nulo */}
+    {/* MODAL DE HISTÓRICO*/}
     {/* ==================================================================== */}
     {currentPedido && (
         <div style={modalOverlayStyle} onClick={() => setOpenHistoryFor(null)}>
             <div 
-                // Aplica a classe de customização da scrollbar
                 className="custom-scrollbar"
                 style={modalContentStyle} 
                 onClick={(e) => e.stopPropagation()}
@@ -301,7 +290,7 @@ export default function Rastreamento() {
                     <button
                         onClick={() => setOpenHistoryFor(null)}
                         style={{
-                            padding: "6px 12px", borderRadius: 6, border: "1px solid #041e42", // CORRIGIDO PARA #041E42
+                            padding: "6px 12px", borderRadius: 6, border: "1px solid #041e42",
                             background: "#041e42", color: "white", cursor: "pointer", 
                             fontSize: '0.9em', fontWeight: 'bold'
                         }}
@@ -310,7 +299,6 @@ export default function Rastreamento() {
                     </button>
                 </div>
 
-                {/* Renderiza o histórico com o status atual para agrupamento */}
                 <OrderHistory
                     history={currentPedido.history}
                     currentStatus={currentPedido.status}
@@ -318,7 +306,6 @@ export default function Rastreamento() {
             </div>
         </div>
     )}
-    {/* ==================================================================== */}
 
     </div>
   );

@@ -11,7 +11,6 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
   const { user, can, logout } = useAuth(); 
   const navigate = useNavigate();
 
-  // Estado para controlar o submenu de Ordens de Serviço
   const [isOSMenuOpen, setIsOSMenuOpen] = useState(false);
   
   if (!user) {
@@ -20,28 +19,23 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
 
   const handleLogout = () => {
     logout();
-    // Redireciona para a página de login após o logout
     navigate('/login');
   };
 
   return (
     <div className={`sidebar ${isCollapsed ? 'collapsed' : 'expanded'}`}>
-      {/* Cabeçalho com informações do usuário */}
       <div className="sidebar-header text-center">
         <h5 className="mt-2">Olá, {user.name.split(' ')[0]}</h5>
         <p className="text-muted small">{user.role}</p> 
       </div>
       
       <ul className="nav flex-column flex-grow-1">
-        {/* Renderiza o link Home estaticamente */}
         <li className="nav-item">
           <NavLink to="/home" className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}>
-            {/* Espaço para o ícone a ser adicionado depois */}
             {!isCollapsed && <span>Home</span>}
           </NavLink>
         </li>
 
-        {/* Bloco para Ordens de Serviço com submenu como irmão */}
         <>
           <li className="nav-item">
             <a 
@@ -57,7 +51,6 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
               {!isCollapsed && <span>Ordens de Serviço</span>}
             </a>
           </li>
-          {/* O submenu é renderizado FORA do <li> para garantir o fluxo vertical */}
           <ul className={`submenu ${isOSMenuOpen && !isCollapsed ? 'active' : ''}`}>
             {can('VISUALIZAR_CORRETIVA') && (
               <li><NavLink to="/corretiva" className="nav-link sub-link">Corretiva</NavLink></li>
@@ -69,9 +62,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed }) => {
           </ul>
         </>
 
-        {/* Mapeia os itens restantes, excluindo os que já foram tratados */}
         {MENU_ITEMS
-          // Filtra apenas os itens que foram movidos para o submenu "Ordens de Serviço"
           .filter(item => !['/', '/corretiva', '/preventiva', '/instalacao'].includes(item.path)) 
           .map((item) => {
             const isPermRequired = item.requiredPermission;

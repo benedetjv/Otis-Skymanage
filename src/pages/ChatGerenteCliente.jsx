@@ -8,7 +8,6 @@ const ChatGerenteCliente = () => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
     } catch {
-      // ignore
     }
     return [
       {
@@ -26,7 +25,6 @@ const ChatGerenteCliente = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
     } catch {
-      // ignore
     }
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;

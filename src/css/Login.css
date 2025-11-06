@@ -6,7 +6,7 @@
 }
 
 .login-page-background {
-  position: fixed; /* Mantém o fundo ocupando toda a tela */
+  position: fixed; 
   top: 0;
   left: 0;
   height: 100vh;
@@ -32,14 +32,14 @@
   background-image: url(../assets/fundo_login.png);
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: cover; /* <— ESSENCIAL pra eliminar a borda */
+  background-size: cover; 
   opacity: 0.10;
   z-index: 0;
 }
 
 
 .login-page-background > * {
-  position: relative; /* Garante que o conteúdo fique acima da imagem */
+  position: relative; 
   z-index: 1;
 }
 .login-logo-container {
@@ -58,7 +58,6 @@
   letter-spacing: 0.5rem;
 }
 
-/*CONTAINER DO FORMULÁRIO */
 .login-form-container {
   display: flex;
   justify-content: center;
@@ -71,7 +70,6 @@
   border: none;
 }
 
-/* ESTILO DO BOTÃO PRINCIPAL */
 .login-button-otis {
   background-color: var(--otis-blue) !important;
   border-color: var(--otis-blue) !important;
@@ -95,14 +93,13 @@
   text-decoration: underline;
 }
 
-/* MEDIA QUERY (Para celular, o logo some e o card centraliza) */
 @media (max-width: 768px) {
   .login-page-background {
     justify-content: center;
     padding: 20px;
   }
   .login-logo-container {
-    display: none; /* Esconde o logo lateral no mobile */
+    display: none; 
   }
   .login-card-design {
     width: 90%;

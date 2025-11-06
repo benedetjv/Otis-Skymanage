@@ -7,9 +7,7 @@ import { PieChart, BarChart, LineChart, ScatterChart } from "@mui/x-charts";
 import "../css/Home.css";
 
 
-/* =======================================================
-   MOCK DATA E FUNÇÕES DE PREPARAÇÃO DE DADOS
-   ======================================================= */
+ //  MOCK DATA E FUNÇÕES DE PREPARAÇÃO DE DADOS
    
 const funcionariosMock = [
   { id: 1, nome: "Teresa de Cassia", cargo: "Supervisor", distancia: "0.5 km", online: true },
@@ -27,7 +25,6 @@ const dadosEstoqueSP = [
 ];
 
 const paisesInfo = {
-  // Dados dos países (mantidos da sua versão original)
   Brasil: {
     funcionarios: 2500, contratos: 1200, estoques: 300, marketShare: "28%", totalInstallations: "25000", annualGrowth: "10%", keyProjects: "Arranha-céus em São Paulo e Rio de Janeiro, modernização de metrôs e edifícios comerciais", detalhes: "Maior mercado da América Latina com forte demanda por elevadores de alta velocidade e tecnologia avançada, impulsionado pela urbanização acelerada e projetos de infraestrutura em grandes centros urbanos.", performance: { satisfacaoCliente: 95, tempoResposta: 2.5, custoOperacional: 15, taxaFalha: 1.2 }, regiao: 'Sul' 
   },
@@ -92,9 +89,7 @@ const paisesInfo = {
   },
 };
 
-// --- Funções Auxiliares (Ajustadas) ---
 
-// 1. Dados de Funcionários por Cargo (Para ProgressBar) - SIMULANDO O TOTAL GLOBAL
 const getCargosData = () => {
     // Dados totais simulados para demonstrar escala, focando em serviço e instalação
     const totalSimulado = 50000;
@@ -269,7 +264,6 @@ const mapaPaises = [
 
 const diasMes = Array.from({ length: 30 }, (_, i) => i + 1);
 
-// Função para encontrar o path SVG de um país (mantida)
 const getPaisSVG = (nomePais) => {
   const pais = paisesInfo[nomePais];
   if (!pais) return null;
@@ -291,9 +285,7 @@ const getPaisSVG = (nomePais) => {
 };
 
 
-/* =======================================================
-   COMPONENTE PRINCIPAL HOME
-   ======================================================= */
+   //COMPONENTE PRINCIPAL HOME
 
 export default function Home() {
   const params = new URLSearchParams(window.location.search);
@@ -321,7 +313,6 @@ export default function Home() {
     }
   };
 
-  // --- mapa ---
   const [paisSelecionado, setPaisSelecionado] = useState(null);
   const [paisHover, setPaisHover] = useState(null);
   const [scale, setScale] = useState(1);
@@ -381,21 +372,17 @@ export default function Home() {
   const progressoAtual = pedido.progresso || { "1023 - Corretiva": 40, "1041 - Instalação": 10, "1077 - Preventiva": 25 }[pedido.id] || 65;
 
   return (
-    <div className="container-fluid p-4"> {/* Adicionado p-4 para espaçamento interno */}
+    <div className="container-fluid p-4"> 
       <h1 className="mb-4">Dashboard OTIS</h1>
 
-      {/* LINHA 1: PROGRESSO E TIMELINE (EXPANDIDA - 12 COLUNAS) */}
       <div className="row mt-4">
-        {/* gráfico circular de progresso */}
         <div className="col-md-4 d-flex justify-content-center align-items-stretch">
           <Card className="h-100 w-100 shadow-sm" style={{ borderRadius: '12px' }}>
-  {/* O d-flex flex-column align-items-center e text-center já centralizam o conteúdo horizontalmente. */}
   <Card.Body className="d-flex flex-column align-items-center text-center p-5 m-4"> 
     <Card.Title className="mb-4" style={{ color: '#041c44', fontSize: '1.25rem', fontWeight: 600 }}>
       Andamento do Projeto
     </Card.Title>
 
-    {/* GRÁFICO CIRCULAR APRIMORADO */}
     <div style={{ position: 'relative', width: '100%', maxWidth: '280px', height: '280px' }}>
       <PieChart
         series={[
@@ -404,22 +391,21 @@ export default function Home() {
               { id: 0, value: progressoAtual, label: 'Concluído' },
               { id: 1, value: 100 - progressoAtual, label: 'Restante' },
             ],
-            innerRadius: 80, // Aumentado para um anel mais robusto
-            outerRadius: 120, // Gráfico um pouco maior
+            innerRadius: 80, 
+            outerRadius: 120,
             colors: ['#041c44', '#dee2e6'],
             cornerRadius: 6,
-            paddingAngle: 0, // Sem espaço entre as fatias para um look mais sólido
+            paddingAngle: 0, 
           },
         ]}
-        width={280} // Ajuste para o tamanho do div pai
-        height={280} // Ajuste para o tamanho do div pai
+        width={280} 
+        height={280} 
         sx={{ '& .MuiChartsLegend-root': { display: 'none' } }}
         slotProps={{
           pieChart: { margin: { left: 0, right: 0, top: 0, bottom: 0 } },
         }}
       />
       
-      {/* Texto centralizado no meio do anel (Melhorias de Estilo) */}
       <div
         style={{
           position: 'absolute',
@@ -427,15 +413,14 @@ export default function Home() {
           left: '50%',
           transform: 'translate(-50%, -50%)',
           textAlign: 'center',
-          // Removendo background e box-shadow para um visual mais clean, deixando apenas o texto
         }}
       >
         <h2
           style={{
             margin: 0,
-            fontSize: '2.5rem', // Fonte maior para destaque
+            fontSize: '2.5rem',
             fontWeight: 'bold',
-            color: '#041c44', // Cor do progresso
+            color: '#041c44', 
             lineHeight: '1',
           }}
         >
@@ -459,8 +444,7 @@ export default function Home() {
       </div>
     </div>
 
-    {/* O bloco <div className="w-100 mt-3"> com as ProgressBars foi removido
-        para evitar duplicação de informação e deixar o gráfico mais amigável. */}
+
         
   </Card.Body>
 </Card>
@@ -505,7 +489,6 @@ export default function Home() {
         </div>
       </div>
       
-                {/* linha com calendário + funcionários - ALINHADOS COM A MESMA ALTURA */}
       <div className="row mt-4 equal-height-cards">
         {/* calendário */}
         <div className="col-md-7">
@@ -574,11 +557,10 @@ export default function Home() {
         </div>
       </div>
 
-            {/* LINHA FINAL: MAPA E INFORMAÇÕES (COM ALTURAS IGUAIS) */}
               <div className="row mt-4 mb-4 equal-height-cards"> 
                 {/* Coluna do Mapa */}
-                <div className="col-md-7 d-flex align-items-stretch"> {/* Adicionado d-flex align-items-stretch */}
-                  <Card className="h-100 w-100"> {/* Card do Mapa com h-100 */}
+                <div className="col-md-7 d-flex align-items-stretch">
+                  <Card className="h-100 w-100">
                     <Card.Body>
                       <Card.Title>Mapa Interativo - América Latina</Card.Title>
                       
@@ -596,7 +578,7 @@ export default function Home() {
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="240 350 200 300"
                           width="100%"
-                          height="500" // Altura fixa do SVG interno
+                          height="500" 
                           className="mapa-america-latina"
                           style={{
                             transform: transformStyle,
@@ -633,9 +615,8 @@ export default function Home() {
                   </Card>
                 </div>
 
-                {/* info do país COM SVG NO CANTO DIREITO */}
-                <div className="col-md-5 d-flex align-items-stretch"> {/* Adicionado d-flex align-items-stretch */}
-                  <Card className="h-100 w-100"> {/* Adicionado h-100 e w-100 para igualar a altura */}
+                <div className="col-md-5 d-flex align-items-stretch"> 
+                  <Card className="h-100 w-100">
                     <Card.Body>
                       <Card.Title>
                         {paisSelecionado
@@ -677,11 +658,9 @@ export default function Home() {
               </div>
 
           
-          {/* NOVA LINHA 3: KPIS E GRÁFICOS DE ANÁLISE (4 COLUNAS COMPACTAS) */}
           <div className="row mt-4 mb-4"> {/* Nova linha separada para os KPIs */}
             <div className="col-12 d-flex gap-3 mb-4"> 
               <div className="d-flex flex-column w-100 h-100">
-                  {/* KPI 1: Total Global de Instalações */}
                   <Card className="w-100 shadow-sm border-primary mb-3" style={{ borderRadius: '12px' }}>
                       <Card.Body className="p-3">
                           <div className="d-flex justify-content-between align-items-start">
@@ -697,7 +676,6 @@ export default function Home() {
                       </Card.Body>
                   </Card>
 
-                  {/* KPI 2: Faturamento (Mini Gráfico) */}
                   <Card className="w-100 shadow-sm border-info mb-3" style={{ borderRadius: '12px' }}>
                       <Card.Body className="p-3">
                           <div className="d-flex justify-content-between align-items-start">
@@ -722,7 +700,6 @@ export default function Home() {
                       </Card.Body>
                   </Card>
 
-                  {/* Gráfico 1 Substituído: Distribuição de Funcionários (ProgressBar) */}
                   <Card className="w-100 shadow-sm border-warning flex-grow-1" style={{ borderRadius: '12px' }}>
                       <Card.Body className="p-3 d-flex flex-column">
                           <h6 className="text-warning mb-1 fw-bold small">DISTRIBUIÇÃO DE CARGOS</h6>
@@ -747,7 +724,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* GRÁFICO 5: Crescimento Comparativo (LineChart) */}
             <div className="col-md-3 d-flex align-items-stretch">
               <Card className="h-100 w-100">
                 <Card.Body className="p-3">
@@ -779,7 +755,6 @@ export default function Home() {
               </Card>
             </div>
 
-            {/* GRÁFICO 6: Evolução de Contratos (LineChart) */}
             <div className="col-md-3 d-flex align-items-stretch">
               <Card className="h-100 w-100">
                 <Card.Body className="p-3">
@@ -804,7 +779,6 @@ export default function Home() {
             </Card>
           </div>
         
-          {/* GRÁFICO 7: Performance Operacional (Cards de Score) */}
           <div className="col-md-3 d-flex align-items-stretch">
             <Card className="h-100 w-100">
               <Card.Body className="p-3">
@@ -831,7 +805,6 @@ export default function Home() {
             </Card>
           </div>
 
-          {/* GRÁFICO 8: Peças em Estoque - SP Matriz */}
             <div className="col-md-3 d-flex align-items-stretch">
               <Card className="h-100 w-100">
                 <Card.Body className="p-3">

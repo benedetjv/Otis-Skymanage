@@ -2,9 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { FaWrench, FaStar, FaCommentAlt, FaChevronDown, FaChevronUp } from "react-icons/fa"; 
 import OrderHistory from "../components/OrderHistory";
 
-// ====================================================================
-// FUNÇÕES DE PERSISTÊNCIA (LOCAL STORAGE)
-// ====================================================================
+
 
 const STORAGE_KEY_CORRETIVA = 'feedback_corretiva';
 
@@ -31,15 +29,12 @@ const saveFeedbackToHistory = (key, newFeedback) => {
   }
 };
 
-// Função para atualizar o score HRD após o feedback (JÁ ATUALIZADA)
 const updateHrdScore = (employeeName, rating, message, type) => { 
     try {
         const usersDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY') || '{}');
         let userToUpdateId = null;
 
-        // 1. Encontra o ID do usuário pelo nome
         for (const id in usersDetails) {
-            // Remove o (a) do cargo para encontrar o nome completo correto (Ex: Supervisor(a) Ana -> Ana Silveira)
             const employeeLastName = employeeName.replace(/\(a\)/g, '').trim().split(' ').slice(-1)[0];
             if (usersDetails[id].nome.includes(employeeLastName)) {
                 userToUpdateId = id;
@@ -82,11 +77,7 @@ const updateHrdScore = (employeeName, rating, message, type) => {
 };
 
 
-// ====================================================================
-// COMPONENTES AUXILIARES
-// ====================================================================
 
-// Lista de nomes de funcionários para o select (AJUSTE DE GÊNERO)
 const nomesFuncionariosCorretiva = [
   "Técnico(a) João",
   "Supervisor(a) Ana",
@@ -95,7 +86,6 @@ const nomesFuncionariosCorretiva = [
   "Supervisor(a) Lúcia",
 ];
 
-// Componente auxiliar para a seção retrátil com transição
 const CollapsibleContent = ({ isOpen, children }) => {
     const contentRef = useRef(null);
     const [height, setHeight] = useState(isOpen ? 'auto' : '0px');
@@ -123,7 +113,6 @@ const CollapsibleContent = ({ isOpen, children }) => {
 };
 
 
-// Componente para a seção de Feedback
 const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   const [rating, setRating] = useState(0); 
   const [message, setMessage] = useState(""); 
@@ -224,7 +213,6 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   );
 };
 
-// Componente para exibir o histórico de feedbacks
 const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) => {
     return (
         <div
@@ -257,7 +245,6 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
                                 key={index}
                                 style={{
                                     marginBottom: 15, padding: 10, background: '#e9eef6', borderRadius: 6,
-                                    // CORREÇÃO: Borda vermelha para 1 estrela
                                     borderLeft: `4px solid ${item.rating === 1 ? '#dc3545' : (item.rating >= 4 ? '#28a745' : '#ffc107')}`
                                 }}
                             >
@@ -265,7 +252,6 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
                                     <span>{new Date(item.date).toLocaleDateString()} - {new Date(item.date).toLocaleTimeString()}</span>
                                     <span>{'⭐'.repeat(item.rating)} | Funcionário Elogiado: {item.employee}</span>
                                 </div>
-                                {/* CORREÇÃO: Cor da mensagem vermelha para 1 estrela */}
                                 <p style={{ margin: '5px 0 0 0', fontWeight: 500, color: item.rating === 1 ? '#dc3545' : '#333' }}>
                                     "{item.message}"
                                 </p>
@@ -279,12 +265,9 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
 };
 
 
-// ====================================================================
-// COMPONENTE PRINCIPAL CORRETIVA.JSX
-// ====================================================================
+
 
 const Corretiva = () => {
-  // 🚨 RESTAURAÇÃO DO HISTÓRICO DAS ORDENS DE SERVIÇO 🚨
   const ordensIniciais = [
     {
       id: 1,
@@ -383,18 +366,15 @@ const Corretiva = () => {
   const [feedbackEnviado, setFeedbackEnviado] = useState(null); 
   
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false); // NOVO ESTADO PARA HISTÓRICO
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false); 
   
-  // NOVO ESTADO: Inicializa o histórico carregado do Local Storage
   const [feedbackHistory, setFeedbackHistory] = useState(() => loadFeedbackHistory(STORAGE_KEY_CORRETIVA));
 
 
   const handleSendFeedback = (feedback) => {
-      // 1. ATUALIZA O SCORE HRD (Lógica de Negócio)
-      // 🚨 CORREÇÃO: Passando a mensagem e o tipo de ordem para updateHrdScore
+
       updateHrdScore(feedback.employee, feedback.rating, feedback.message, 'Corretiva'); 
 
-      // 2. Salva e obtém o novo histórico (Persistência)
       const updatedHistory = saveFeedbackToHistory(STORAGE_KEY_CORRETIVA, feedback);
       setFeedbackHistory(updatedHistory);
 
@@ -551,7 +531,6 @@ const Corretiva = () => {
             </button>
           </div>
           <OrderHistory
-            // GARANTINDO QUE O HISTÓRICO RESTAURADO SEJA EXIBIDO
             history={(ordensIniciais.find((o) => o.id === openHistoryFor) || {}).history}
           />
         </div>

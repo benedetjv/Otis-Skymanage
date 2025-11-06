@@ -8,7 +8,6 @@ const ChatTemporario = () => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
     } catch {
-      // ignore
     }
     return [
       {
@@ -26,9 +25,7 @@ const ChatTemporario = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
     } catch {
-      // ignore quota errors
     }
-    // auto-scroll to bottom
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }

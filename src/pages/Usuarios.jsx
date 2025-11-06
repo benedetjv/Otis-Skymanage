@@ -69,7 +69,6 @@ const USER_DETAILS = USUARIOS_INICIAIS.reduce((acc, user) => {
     const isHighPerformer = (user.id % 3 === 0);
     const isOdd = user.id % 2 !== 0;
 
-    // ... (Definição dos detalhes baseados no cargo) ...
     switch (user.cargo) {
         case "Técnico de Manutenção":
             details = {
@@ -177,12 +176,9 @@ const USER_DETAILS = USUARIOS_INICIAIS.reduce((acc, user) => {
 }, {});
 
 
-// Função para carregar os dados detalhados (priorizando o localStorage)
 const loadUsersData = () => {
-    // Carrega o que está no localStorage ou usa o mock inicial.
     const storedDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY'));
     const initialData = storedDetails || USER_DETAILS;
-    // Garante que o localStorage seja inicializado se não estiver.
     if (!storedDetails) {
         localStorage.setItem('USER_DETAILS_STORAGE_KEY', JSON.stringify(initialData));
     }
@@ -190,10 +186,7 @@ const loadUsersData = () => {
 };
 
 
-// -------------------------------------------------------------------
 // COMPONENTE 1: MODAL PARA ADICIONAR NOVO USUÁRIO
-// (Mantido, mas simplificado para o escopo)
-// -------------------------------------------------------------------
 const NewUserModal = ({ isOpen, onClose, onAdd, lastId }) => {
     const [nome, setNome] = useState('');
     const [cargo, setCargo] = useState(Object.keys(CODIGOS_CARGO)[0]);
@@ -249,7 +242,6 @@ const NewUserModal = ({ isOpen, onClose, onAdd, lastId }) => {
                 </div>
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {/* Campos do formulário... (mantidos) */}
                     <div style={{ display: 'flex', gap: 10 }}>
                         <div style={{ flex: 1 }}><label style={{ display: 'block', fontWeight: 'bold', marginBottom: 5 }}>Nome:</label><input type="text" value={nome} onChange={(e) => setNome(e.target.value)} style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #d1d5db' }} /></div>
                         <div style={{ flex: 1 }}><label style={{ display: 'block', fontWeight: 'bold', marginBottom: 5 }}>E-mail:</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #d1d5db' }} /></div>
@@ -276,7 +268,6 @@ const NewUserModal = ({ isOpen, onClose, onAdd, lastId }) => {
 };
 
 
-// Componente auxiliar para os Badges (Mantido)
 const Badge = ({ label }) => (
     <span style={{ 
         background: '#e5f1ff', 
@@ -292,7 +283,6 @@ const Badge = ({ label }) => (
     </span>
 );
 
-// Componente auxiliar para os botões da aba (Mantido)
 const TabButton = ({ icon, label, isActive, onClick, isVisible = true }) => {
     if (!isVisible) return null; 
     return (
@@ -315,9 +305,8 @@ const TabButton = ({ icon, label, isActive, onClick, isVisible = true }) => {
 };
 
 
-// -------------------------------------------------------------------
 // COMPONENTE 2: SIDEBAR DE DETALHES DO USUÁRIO (ATUALIZADO)
-// -------------------------------------------------------------------
+
 
 const UserDetailsSidebar = ({ user, isOpen, onClose, isAdmin, allUsersDetails }) => {
     // Usa o userDetails atualizado do prop allUsersDetails
@@ -347,7 +336,7 @@ const UserDetailsSidebar = ({ user, isOpen, onClose, isAdmin, allUsersDetails })
     const performanceKeys = Object.keys(performanceData).filter(k => k !== 'badges' && k !== 'hrdScore' && k !== 'lastFeedback');
     const hrdScore = performanceData.hrdScore || 0;
     const badges = performanceData.badges || [];
-    const lastFeedback = performanceData.lastFeedback; // NOVO: Captura o último feedback
+    const lastFeedback = performanceData.lastFeedback; 
 
     const getScoreColor = (score) => {
         if (score >= 90) return '#28a745'; 
@@ -382,7 +371,6 @@ const UserDetailsSidebar = ({ user, isOpen, onClose, isAdmin, allUsersDetails })
                         <div style={{ paddingBottom: 60 }}> 
                             {activeTab === 'info' && (
                                 <>
-                                    {/* ... Conteúdo da aba Detalhes (Mantido) ... */}
                                     <h3 style={{ marginBottom: '10px', color: '#0a2a66' }}>{user.cargo}</h3>
                                     <p style={{ fontStyle: 'italic', color: '#666', marginBottom: 20 }}>{user.email}</p>
                                     
@@ -478,7 +466,6 @@ const UserDetailsSidebar = ({ user, isOpen, onClose, isAdmin, allUsersDetails })
 
                             {activeTab === 'metas' && isAdmin && ( 
                                 <>
-                                    {/* ... Conteúdo da aba Metas (Mantido) ... */}
                                     <h3 style={{ marginBottom: '15px', color: '#0a2a66' }}>Metas e Anotações</h3>
 
                                     <h5 style={{ borderBottom: '1px solid #ddd', paddingBottom: '5px' }}>Metas a Cumprir</h5>
@@ -515,9 +502,7 @@ const UserDetailsSidebar = ({ user, isOpen, onClose, isAdmin, allUsersDetails })
     );
 };
 
-// -------------------------------------------------------------------
-// COMPONENTE PRINCIPAL: USUARIOS.JS (ATUALIZADO)
-// -------------------------------------------------------------------
+
 
 export default function Usuarios() {
     const isAdmin = MOCK_LOGGED_IN_USER.credential === 'ADMIN_00'; 
@@ -527,17 +512,14 @@ export default function Usuarios() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [selectedUser, setSelectedUser] = useState(null);
     
-    // NOVO: Estado para gerenciar os detalhes de performance carregados do Local Storage
     const [allUsersDetails, setAllUsersDetails] = useState(() => loadUsersData()); 
 
     // Função para recarregar o USER_DETAILS do localStorage
     const reloadUsersDetails = () => {
         const storedDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY') || '{}');
         setAllUsersDetails(storedDetails);
-        // Não é necessário atualizar selectedUser, pois a Sidebar consome allUsersDetails diretamente.
     };
 
-    // NOVO: Efeito para escutar o evento global 'hrdScoreUpdated'
     useEffect(() => {
         const handleHrdScoreUpdate = () => {
             reloadUsersDetails();
@@ -556,9 +538,7 @@ export default function Usuarios() {
     };
     
     const handleAddUser = (newUser) => {
-        // Lógica para adicionar novo usuário na lista principal (mantida)
-        // Nota: setUsuarios não é usada aqui pois o array principal é hardcoded para simplicidade, 
-        // mas em um sistema real setUsuarios seria atualizado.
+
         
         const newDetails = { 
             destaques: ["Novo na equipe", "Alta motivação"],
@@ -567,14 +547,12 @@ export default function Usuarios() {
             performance: { inicioTrabalho: 'Recém contratado', hrdScore: 80, badges: ["Novo Recruta"], lastFeedback: null }
         };
         
-        // Atualiza o estado e o localStorage
         setAllUsersDetails(prevDetails => {
             const updated = { ...prevDetails, [newUser.id]: newDetails };
             localStorage.setItem('USER_DETAILS_STORAGE_KEY', JSON.stringify(updated));
             return updated;
         });
         
-        // Simula a adição ao array original (apenas para manter a tabela visualmente completa)
         USUARIOS_INICIAIS.push(newUser); 
     };
     
@@ -683,7 +661,7 @@ export default function Usuarios() {
                 isOpen={isSidebarOpen}
                 onClose={handleCloseSidebar}
                 isAdmin={isAdmin} 
-                allUsersDetails={allUsersDetails} // PROP ATUALIZADA
+                allUsersDetails={allUsersDetails} 
             />
         </div>
     );

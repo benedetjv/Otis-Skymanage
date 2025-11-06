@@ -2,11 +2,9 @@ import React, { useState, useRef, useEffect } from "react";
 import { FaShieldAlt, FaStar, FaCommentAlt, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import OrderHistory from "../components/OrderHistory";
 
-// ====================================================================
 // FUNÇÕES DE PERSISTÊNCIA (LOCAL STORAGE)
-// ====================================================================
 
-const STORAGE_KEY_PREVENTIVA = 'feedback_preventiva'; // Chave específica para Preventiva
+const STORAGE_KEY_PREVENTIVA = 'feedback_preventiva'; 
 
 const loadFeedbackHistory = (key) => {
   try {
@@ -21,7 +19,7 @@ const loadFeedbackHistory = (key) => {
 const saveFeedbackToHistory = (key, newFeedback) => {
   const history = loadFeedbackHistory(key);
   const timestampedFeedback = { ...newFeedback, date: new Date().toISOString() };
-  history.unshift(timestampedFeedback); // Adiciona ao início (mais recente primeiro)
+  history.unshift(timestampedFeedback); 
   try {
     localStorage.setItem(key, JSON.stringify(history));
     return history;
@@ -31,16 +29,14 @@ const saveFeedbackToHistory = (key, newFeedback) => {
   }
 };
 
-// Função para atualizar o score HRD após o feedback
-// Função para atualizar o score HRD após o feedback
-const updateHrdScore = (employeeName, rating, message, type) => { // Adicionar 'message' e 'type'
+
+const updateHrdScore = (employeeName, rating, message, type) => { 
     try {
         const usersDetails = JSON.parse(localStorage.getItem('USER_DETAILS_STORAGE_KEY') || '{}');
         let userToUpdateId = null;
 
         // 1. Encontra o ID do usuário pelo nome
         for (const id in usersDetails) {
-            // Remove o (a) do cargo para encontrar o nome completo correto (Ex: Supervisor(a) Ana -> Ana Silveira)
             const employeeLastName = employeeName.replace(/\(a\)/g, '').trim().split(' ').slice(-1)[0];
             if (usersDetails[id].nome.includes(employeeLastName)) {
                 userToUpdateId = id;
@@ -51,7 +47,6 @@ const updateHrdScore = (employeeName, rating, message, type) => { // Adicionar '
         if (userToUpdateId) {
             let currentScore = usersDetails[userToUpdateId].performance.hrdScore || 85;
             
-            // Lógica de ajuste de score (mesma lógica usada no Usuarios.jsx):
             let adjustment = 0;
             if (rating === 5) adjustment = 2;
             else if (rating === 4) adjustment = 1;
@@ -60,21 +55,17 @@ const updateHrdScore = (employeeName, rating, message, type) => { // Adicionar '
 
             const newScore = Math.min(99, Math.max(70, currentScore + adjustment));
 
-            // 2. Atualiza o score
             usersDetails[userToUpdateId].performance.hrdScore = newScore;
             
-            // 3. Salva o último feedback na aba HRD (para exibição)
             usersDetails[userToUpdateId].performance.lastFeedback = { 
                 rating, 
-                message: message, // Usar a mensagem completa
-                type: type, // Tipo de ordem (Corretiva, Preventiva, Instalação)
+                message: message,
+                type: type, 
                 date: new Date().toISOString() 
             };
             
-            // 4. Salva as alterações
             localStorage.setItem('USER_DETAILS_STORAGE_KEY', JSON.stringify(usersDetails));
 
-            // 5. Dispara um evento global para notificar Usuarios.jsx
             window.dispatchEvent(new CustomEvent('hrdScoreUpdated', { detail: { userId: userToUpdateId } }));
         }
     } catch (error) {
@@ -82,11 +73,8 @@ const updateHrdScore = (employeeName, rating, message, type) => { // Adicionar '
     }
 };
 
-// ====================================================================
 // COMPONENTES AUXILIARES
-// ====================================================================
 
-// Lista de nomes de funcionários para o select (AJUSTE DE GÊNERO)
 const nomesFuncionariosPreventiva = [
   "Coordenador(a) Luiz", // Coordenador
   "Técnico(a) Felipe",
@@ -95,7 +83,6 @@ const nomesFuncionariosPreventiva = [
   "Técnico(a) André",
 ];
 
-// Componente auxiliar para a seção retrátil com transição
 const CollapsibleContent = ({ isOpen, children }) => {
     const contentRef = useRef(null);
     const [height, setHeight] = useState(isOpen ? 'auto' : '0px');
@@ -123,7 +110,6 @@ const CollapsibleContent = ({ isOpen, children }) => {
 };
 
 
-// Componente para a seção de Feedback
 const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   const [rating, setRating] = useState(0); 
   const [message, setMessage] = useState(""); 
@@ -225,7 +211,6 @@ const FeedbackSection = ({ onSendFeedback, employeeList }) => {
   );
 };
 
-// Componente para exibir o histórico de feedbacks
 const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) => {
     return (
         <div
@@ -278,9 +263,7 @@ const FeedbackHistoryDisplay = ({ history, isHistoryOpen, setIsHistoryOpen }) =>
 };
 
 
-// ====================================================================
 // COMPONENTE PRINCIPAL PREVENTIVA.JSX
-// ====================================================================
 const Preventiva = () => {
   const ordensIniciais = [
     {
@@ -402,14 +385,11 @@ const Preventiva = () => {
   
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false); 
   const [feedbackEnviado, setFeedbackEnviado] = useState(null); 
-  // NOVO ESTADO: Inicializa o histórico carregado do Local Storage
   const [feedbackHistory, setFeedbackHistory] = useState(() => loadFeedbackHistory(STORAGE_KEY_PREVENTIVA));
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false); // NOVO ESTADO PARA HISTÓRICO
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false); 
 
   const handleSendFeedback = (feedback) => {
-      // 1. ATUALIZA O SCORE HRD (Lógica de Negócio)
       updateHrdScore(feedback.employee, feedback.rating, feedback.message, 'Preventiva');      
-      // 2. Salva e obtém o novo histórico
       const updatedHistory = saveFeedbackToHistory(STORAGE_KEY_CORRETIVA, feedback);
       setFeedbackHistory(updatedHistory);
       
@@ -602,7 +582,7 @@ const Preventiva = () => {
           <CollapsibleContent isOpen={isFeedbackOpen}>
               <FeedbackSection 
                   onSendFeedback={handleSendFeedback} 
-                  employeeList={nomesFuncionariosPreventiva} // Corrigido para Preventiva
+                  employeeList={nomesFuncionariosPreventiva} 
               />
           </CollapsibleContent>
 
@@ -624,7 +604,6 @@ const Preventiva = () => {
           </blockquote>
       )}
       
-      {/* NOVO BLOCO: Histórico de Cookies */}
       <FeedbackHistoryDisplay 
         history={feedbackHistory} 
         isHistoryOpen={isHistoryOpen} 

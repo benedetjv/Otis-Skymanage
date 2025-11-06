@@ -1,7 +1,6 @@
 // src/sidebarConfig.js
 
 export const MENU_ITEMS = [
-  // LINKS GERAIS
   {
     label: "Home",
     path: "/",
@@ -12,7 +11,6 @@ export const MENU_ITEMS = [
     requiredPermission: "VISUALIZAR_RASTREAMENTO",
   },
 
-  // LINKS DE FLUXO (Fabricação / Instalação)
   {
     label: "Estoque",
     path: "/estoque",
@@ -25,10 +23,9 @@ export const MENU_ITEMS = [
   },
   {
     label: "Instalação",
-    path: "/instalacao", // Não protegemos esta rota, mas podemos proteger as ações dentro dela
+    path: "/instalacao", 
   },
 
-  // LINKS DE VENDAS/GERAL
   {
     label: "Clientes",
     path: "/clientes",
@@ -40,7 +37,6 @@ export const MENU_ITEMS = [
     requiredPermission: "VISUALIZAR_CATALOGO",
   },
 
-  // LINKS DE MANUTENÇÃO
   {
     label: "Corretiva",
     path: "/corretiva",
@@ -52,7 +48,6 @@ export const MENU_ITEMS = [
     requiredPermission: "VISUALIZAR_PREVENTIVA",
   },
 
-  // LINKS DE ADMINISTRAÇÃO
 
   {
     label: "Filiais",

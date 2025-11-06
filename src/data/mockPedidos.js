@@ -1,19 +1,17 @@
-// A base de dados PEDIDOS, agora com o campo 'history' extenso e com a etapa ('step')
 export const PEDIDOS = [
   {
     id: "1023 - Corretiva",
     cliente: "Construtora A",
     obra: "Residencial Vista Azul - Bloco 1",
     modelo: "Elevador MRL 630kg",
-    status: "Execução", // Etapa 3
+    status: "Execução", 
     previsaoEntrega: "2025-10-15",
     responsavelAtual: "Fábrica (planejamento de peças importadas)",
     observacoes: "Itens importados com SLA 60–90 dias; alinhado com vendas.",
-    // Logs Extensos (Mais de 100 linhas de código de logs para este pedido)
     history: [
       {
         id: "c1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-07-20T08:30:00Z",
         author: "Comercial Ana",
         action: "Proposta Enviada para Correção de Tração",
@@ -21,7 +19,7 @@ export const PEDIDOS = [
       },
       {
         id: "c1.1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-07-21T10:15:00Z",
         author: "Engenheiro(a) João",
         action: "Análise de Riscos Pós-Proposta",
@@ -29,7 +27,7 @@ export const PEDIDOS = [
       },
       {
         id: "c2",
-        step: 2, // Aprovação
+        step: 2, 
         timestamp: "2025-07-25T14:45:00Z",
         author: "Engenheiro(a) Pedro",
         action: "Contrato e Aprovação de Compra Recebida",
@@ -37,7 +35,7 @@ export const PEDIDOS = [
       },
       {
         id: "c2.1",
-        step: 2, // Aprovação
+        step: 2, 
         timestamp: "2025-07-26T09:00:00Z",
         author: "Financeiro(a) Carlos",
         action: "Processamento de Pagamento Inicial",
@@ -45,7 +43,7 @@ export const PEDIDOS = [
       },
       {
         id: "c3",
-        step: 3, // Execução
+        step: 3, 
         timestamp: "2025-08-01T11:00:00Z",
         author: "Fábrica (Logística)",
         action: "Item Importado em Produção/Trânsito",
@@ -53,7 +51,7 @@ export const PEDIDOS = [
       },
       {
         id: "c3.1",
-        step: 3, // Execução
+        step: 3, 
         timestamp: "2025-08-15T15:30:00Z",
         author: "Fábrica (Estoque Nacional)",
         action: "Componentes Nacionais Separados e em Standby",
@@ -61,7 +59,7 @@ export const PEDIDOS = [
       },
       {
         id: "c3.2",
-        step: 3, // Execução
+        step: 3, 
         timestamp: "2025-09-01T10:00:00Z",
         author: "Fábrica (Logística)",
         action: "Confirmação de Embarque Marítimo",
@@ -69,7 +67,7 @@ export const PEDIDOS = [
       },
       {
         id: "c4",
-        step: 3, // Execução
+        step: 3, 
         timestamp: "2025-09-10T16:00:00Z",
         author: "Fábrica (Logística)",
         action: "Peças Chegam ao Brasil e Início do Desembaraço Aduaneiro",
@@ -78,7 +76,7 @@ export const PEDIDOS = [
       },
       {
         id: "c4.1",
-        step: 3, // Execução
+        step: 3, 
         timestamp: "2025-09-15T10:30:00Z",
         author: "Fábrica (Logística)",
         action: "Liberação Aduaneira Concluída e Transferência",
@@ -86,7 +84,7 @@ export const PEDIDOS = [
       },
       {
         id: "c5",
-        step: 4, // Etapa Futura (Awarding)
+        step: 4, 
         timestamp: "2025-10-01T09:00:00Z",
         author: "Supervisor de Campo SP",
         action: "Programação do Serviço - Preliminar",
@@ -99,15 +97,14 @@ export const PEDIDOS = [
     cliente: "Construtora B",
     obra: "Torre Central - Corporativo",
     modelo: "Elevador 1000kg c/ espelho",
-    status: "Proposta", // Etapa 1
+    status: "Proposta", 
     previsaoEntrega: "2025-11-02",
     responsavelAtual: "Comercial Júlia",
     observacoes: "Alinhar valores com o cliente e fornecedores",
-    // Logs Extensos (Mais de 100 linhas de código de logs para este pedido)
     history: [
       {
         id: "i1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-01T10:00:00Z",
         author: "Comercial Júlia",
         action: "Reunião de Escopo Inicial e Levantamento",
@@ -115,7 +112,7 @@ export const PEDIDOS = [
       },
       {
         id: "i1.1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-03T16:00:00Z",
         author: "Engenheiro(a) Carla",
         action: "Pré-análise Técnica de Caixa de Corrida",
@@ -123,7 +120,7 @@ export const PEDIDOS = [
       },
       {
         id: "i2",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-05T14:00:00Z",
         author: "Engenheiro(a) Carla",
         action: "Desenho Preliminar de Projeto Finalizado",
@@ -131,7 +128,7 @@ export const PEDIDOS = [
       },
       {
         id: "i2.1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-08T09:30:00Z",
         author: "Comercial Júlia",
         action: "Revisão de Custos e Markup",
@@ -139,7 +136,7 @@ export const PEDIDOS = [
       },
       {
         id: "i3",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-10T16:30:00Z",
         author: "Comercial Júlia",
         action: "Proposta Comercial Final Enviada (Versão 2)",
@@ -147,7 +144,7 @@ export const PEDIDOS = [
       },
       {
         id: "i3.1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-09-12T11:45:00Z",
         author: "Legal Interno",
         action: "Revisão de Minuta de Contrato",
@@ -155,7 +152,7 @@ export const PEDIDOS = [
       },
       {
         id: "i4",
-        step: 2, // Etapa Futura (Aprovação)
+        step: 2, 
         timestamp: "2025-09-15T09:00:00Z",
         author: "Comercial Júlia",
         action: "Reunião de Negociação Financeira",
@@ -168,15 +165,14 @@ export const PEDIDOS = [
     cliente: "Incorp X",
     obra: "Residencial da Serra - Bloco 2",
     modelo: "Elevador 450kg",
-    status: "Aprovação", // Etapa 2
+    status: "Aprovação", 
     previsaoEntrega: "2025-12-10",
     responsavelAtual: "Comercial Roberto",
     observacoes: "Dependente da assinatura de contrato (award).",
-    // Logs Extensos (Mais de 100 linhas de código de logs para este pedido)
     history: [
       {
         id: "p1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-08-05T11:00:00Z",
         author: "Comercial Roberto",
         action: "Elaboração da Proposta de Manutenção Padrão PLUS",
@@ -184,7 +180,7 @@ export const PEDIDOS = [
       },
       {
         id: "p1.1",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-08-08T14:00:00Z",
         author: "Técnico(a) Aline",
         action: "Visita Técnica de Avaliação Pré-Contratual",
@@ -193,7 +189,7 @@ export const PEDIDOS = [
       },
       {
         id: "p2",
-        step: 1, // Proposta
+        step: 1, 
         timestamp: "2025-08-15T10:30:00Z",
         author: "Comercial Roberto",
         action: "Proposta Final de Serviço Enviada",
@@ -201,7 +197,7 @@ export const PEDIDOS = [
       },
       {
         id: "p3",
-        step: 2, // Aprovação
+        step: 2, 
         timestamp: "2025-09-01T09:45:00Z",
         author: "Legal (Cliente)",
         action: "Revisão Jurídica e Solicitação de Ajustes",
@@ -209,7 +205,7 @@ export const PEDIDOS = [
       },
       {
         id: "p3.1",
-        step: 2, // Aprovação
+        step: 2, 
         timestamp: "2025-09-05T15:00:00Z",
         author: "Comercial Roberto",
         action: "Contrassenso Legal Enviado",
@@ -217,7 +213,7 @@ export const PEDIDOS = [
       },
       {
         id: "p3.2",
-        step: 2, // Aprovação
+        step: 2, 
         timestamp: "2025-09-10T11:00:00Z",
         author: "Legal (Cliente)",
         action: "Confirmação de Acordo Legal",
@@ -225,7 +221,7 @@ export const PEDIDOS = [
       },
       {
         id: "p4",
-        step: 3, // Etapa Futura (Execução)
+        step: 3, 
         timestamp: "2025-09-16T08:00:00Z",
         author: "Supervisor Técnico",
         action: "Previsão de Programação Inicial",
