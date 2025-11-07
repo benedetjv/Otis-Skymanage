@@ -2,11 +2,21 @@ import React, { useState, useMemo, useRef, useCallback } from "react";
 import { Modal, Button, Form, Card, Badge, ProgressBar } from "react-bootstrap";
 import Timeline from "../components/Timeline";
 import { PEDIDOS } from "../data/mockPedidos";
+import { 
+    Radar, 
+    RadarChart, 
+    PolarGrid, 
+    PolarAngleAxis, 
+    PolarRadiusAxis, 
+    Tooltip 
+} from 'recharts';
 // Importar componentes de gráfico necessários
 import { PieChart, BarChart, LineChart, ScatterChart } from "@mui/x-charts";
 import "../css/Home.css";
 
 //  MOCK DATA E FUNÇÕES DE PREPARAÇÃO DE DADOS
+
+
 
 const funcionariosMock = [
   {
@@ -322,6 +332,26 @@ const paisesInfo = {
       "Turismo em Punta Cana e Santo Domingo impulsionando demanda por elevadores em resorts. Foco em sistemas de grande fluxo, alta durabilidade e design luxuoso.",
   },
 };
+
+const churnRiskData = [
+    { area: 'Manutenção', risco: 8.5 },
+    { area: 'Instalação', risco: 4.0 },
+    { area: 'Suporte Técnico', risco: 9.5 },
+    { area: 'Faturamento', risco: 6.0 },
+    { area: 'Vendas', risco: 5.5 },
+];
+const currentChurn = 1.6;
+const churnTrendValue = -11.1;
+
+const ftfrValue = 92;
+const ftfrGoal = 90;
+
+const radialChartData = [
+  { id: 0, value: ftfrValue, color: '#198754' }, // Valor atingido (verde)
+  { id: 1, value: 100 - ftfrValue, color: '#e9ecef' }, // Valor restante (cinza claro)
+];
+
+
 
 const getCargosData = () => {
   // Dados totais simulados para demonstrar escala, focando em serviço e instalação
@@ -842,333 +872,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="row mt-4 equal-height-cards">
-        {/* calendário */}
-        <div className="col-md-7">
-          <Card className="h-100">
-            <Card.Body className="d-flex flex-column">
-              <Card.Title>Calendário - Novembro 2025</Card.Title>
-              <div className="calendar flex-grow-1">
-                {diasMes.map((dia) => (
-                  <div
-                    key={dia}
-                    className="calendar-day"
-                    onClick={() => {
-                      setDiaSelecionado(dia);
-                      setShowModal(true);
-                    }}
-                  >
-                    <strong>{dia}</strong>
-                    <div className="calendar-events">
-                      {(eventos[dia] || []).map((ev, i) => (
-                        <Badge
-                          key={i}
-                          className="badge-primary-custom calendar-event me-1 mb-1 d-block"
-                        >
-                          {ev}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        {/* funcionários */}
-        <div className="col-md-5">
-          <Card className="h-100">
-            <Card.Body className="d-flex flex-column">
-              <Card.Title>Funcionários perto de mim</Card.Title>
-              <div className="list-group flex-grow-1">
-                {funcionariosMock.map((f) => (
-                  <div
-                    key={f.id}
-                    className="list-group-item d-flex justify-content-between align-items-center"
-                  >
-                    <div className="d-flex align-items-center">
-                      <div
-                        className={`status-indicator ${
-                          f.online ? "online" : "offline"
-                        } me-2`}
-                      ></div>
-                      <div>
-                        <strong>{f.nome}</strong>
-                        <br />
-                        <small className="text-muted">{f.cargo}</small>
-                        <br />
-                        <small className="text-muted">{f.distancia}</small>
-                      </div>
-                    </div>
-                    <Button variant="outline-primary" size="sm">
-                      <i className="bi bi-chat-dots"></i> Contatar
-                    </Button>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-3">
-                <Button variant="custom" href="/usuarios">
-                  Ver Todos os Funcionários
-                </Button>
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-      </div>
-
-      <div className="row mt-4 mb-4 equal-height-cards">
-        {/* Coluna do Mapa */}
-        <div className="col-md-7 d-flex align-items-stretch">
-          <Card className="h-100 w-100">
-            <Card.Body>
-              <Card.Title>Mapa Interativo - América Latina</Card.Title>
-
-              <div className="mapa-container">
-                <div className="zoom-controls">
-                  <Button variant="custom" size="sm" onClick={handleZoomIn}>
-                    Zoom In
-                  </Button>
-                  <Button variant="custom" size="sm" onClick={handleZoomOut}>
-                    Zoom Out
-                  </Button>
-                </div>
-                <svg
-                  ref={svgRef}
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="240 350 200 300"
-                  width="100%"
-                  height="500"
-                  className="mapa-america-latina"
-                  style={{
-                    transform: transformStyle,
-                    transformOrigin: "center",
-                    transition: "transform 0.3s ease",
-                  }}
-                >
-                  {mapaPaises.map((pais) => (
-                    <path
-                      key={pais.id}
-                      id={pais.id}
-                      d={pais.d}
-                      className={`mapa-pais ${
-                        paisHover === pais.nome || paisSelecionado === pais.nome
-                          ? "destaque"
-                          : ""
-                      }`}
-                      fill={
-                        paisSelecionado === pais.nome
-                          ? "#0d6efd"
-                          : paisHover === pais.nome
-                          ? "#6ea8fe"
-                          : "#e9ecef"
-                      }
-                      stroke="#adb5bd"
-                      strokeWidth="0.5"
-                      onMouseEnter={() => setPaisHover(pais.nome)}
-                      onMouseLeave={() => setPaisHover(null)}
-                      onClick={() => setPaisSelecionado(pais.nome)}
-                      style={{ cursor: "pointer" }}
-                    />
-                  ))}
-                </svg>
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        <div className="col-md-5 d-flex align-items-stretch">
-          <Card className="h-100 w-100">
-            <Card.Body>
-              <Card.Title>
-                {paisSelecionado
-                  ? `Informações - ${paisSelecionado}`
-                  : "Informações do País"}
-              </Card.Title>
-              {paisSelecionado ? (
-                <div className="pais-info-container small">
-                  <div className="pais-content">
-                    <h5>{paisSelecionado}</h5>
-                    <p>
-                      <strong>Total de Funcionários:</strong>{" "}
-                      {paisesInfo[paisSelecionado].funcionarios}
-                    </p>
-                    <p>
-                      <strong>Contratos:</strong>{" "}
-                      {paisesInfo[paisSelecionado].contratos}
-                    </p>
-                    <p>
-                      <strong>Picos em Estoques:</strong>{" "}
-                      {paisesInfo[paisSelecionado].estoques} locais ativos
-                    </p>
-                    <p>
-                      <strong>Market Share:</strong>{" "}
-                      {paisesInfo[paisSelecionado].marketShare}
-                    </p>
-                    <p>
-                      <strong>Total de Instalações:</strong>{" "}
-                      {paisesInfo[paisSelecionado].totalInstallations}
-                    </p>
-                    <p>
-                      <strong>Crescimento Anual:</strong>{" "}
-                      {paisesInfo[paisSelecionado].annualGrowth}
-                    </p>
-                    <p>
-                      <strong>Projetos Chave:</strong>{" "}
-                      {paisesInfo[paisSelecionado].keyProjects}
-                    </p>
-                    <p>
-                      <strong>Detalhes:</strong>{" "}
-                      {paisesInfo[paisSelecionado].detalhes}
-                    </p>
-                    <Button
-                      variant="custom"
-                      href="/fornecedores"
-                      className="mt-3 w-100 btn-sm"
-                    >
-                      Ver Detalhes Completos
-                    </Button>
-                  </div>
-
-                  <div className="pais-svg-container">
-                    {getPaisSVG(paisSelecionado)}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center text-muted py-4 d-flex flex-column justify-content-center h-100">
-                  <i
-                    className="bi bi-globe-americas"
-                    style={{ fontSize: "3rem" }}
-                  ></i>
-                  <p className="mt-3">
-                    Passe o mouse ou clique sobre um país para ver informações
-                    detalhadas.
-                  </p>
-                </div>
-              )}
-            </Card.Body>
-          </Card>
-        </div>
-      </div>
-
       <div className="row mt-4 mb-4">
-        {" "}
-        {/* Nova linha separada para os KPIs */}
-        <div className="col-12 d-flex gap-3 mb-4">
-          <div className="d-flex flex-column w-100 h-100">
-            <Card
-              className="w-100 shadow-sm border-primary mb-3"
-              style={{ borderRadius: "12px" }}
-            >
-              <Card.Body className="p-3">
-                <div className="d-flex justify-content-between align-items-start">
-                  <div>
-                    <h6 className="text-primary mb-1 fw-bold small">
-                      INSTALAÇÕES GLOBAIS
-                    </h6>
-                    <h3 className="fw-bolder text-dark">
-                      {totalGlobalInstallations}
-                    </h3>
-                  </div>
-                  <div className="text-end">
-                    <span className="badge bg-success">
-                      {installationGrowth} <i className="bi bi-arrow-up"></i>
-                    </span>
-                    <p className="text-muted mb-0 small">
-                      <small>vs. Mês Anterior</small>
-                    </p>
-                  </div>
-                </div>
-              </Card.Body>
-            </Card>
-
-            <Card
-              className="w-100 shadow-sm border-info mb-3"
-              style={{ borderRadius: "12px" }}
-            >
-              <Card.Body className="p-3">
-                <div className="d-flex justify-content-between align-items-start">
-                  <div>
-                    <h6 className="text-info mb-1 fw-bold small">
-                      FATURAMENTO MENSAL TOTAL
-                    </h6>
-                    <h3 className="fw-bolder text-dark">R$ 5.1M</h3>{" "}
-                    {/* Simulado */}
-                  </div>
-                  <div className="text-end">
-                    <span className="badge bg-success">
-                      +12% <i className="bi bi-arrow-up"></i>
-                    </span>
-                    <p className="text-muted mb-0 small">
-                      <small>Últimos 30 Dias</small>
-                    </p>
-                  </div>
-                </div>
-                <div style={{ height: 40, width: "100%", marginTop: "5px" }}>
-                  <LineChart
-                    series={[
-                      {
-                        data: dadosContratosMensais.map(
-                          (d) => d.novos + d.modernizacao + d.manutencao
-                        ),
-                        showMark: false,
-                        area: true,
-                        color: "#0d6efd",
-                      },
-                    ]}
-                    height={40}
-                    margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                    xAxis={[
-                      {
-                        data: dadosContratosMensais.map((_, index) => index),
-                        scaleType: "point",
-                        hidden: true,
-                      },
-                    ]}
-                    yAxis={[{ hidden: true }]}
-                    slotProps={{ legend: { hidden: true } }}
-                  />
-                </div>
-              </Card.Body>
-            </Card>
-
-            <Card
-              className="w-100 shadow-sm border-warning flex-grow-1"
-              style={{ borderRadius: "12px" }}
-            >
-              <Card.Body className="p-3 d-flex flex-column">
-                <h6 className="text-warning mb-1 fw-bold small">
-                  DISTRIBUIÇÃO DE CARGOS
-                </h6>
-                <div className="small">
-                  {dadosCargos.map((d, index) => (
-                    <div key={index} className="mb-2">
-                      <div className="d-flex justify-content-between">
-                        <span className="text-dark">{d.cargo}</span>
-                        <span className="fw-bold text-muted">{d.percent}%</span>
-                      </div>
-                      <ProgressBar
-                        now={d.percent}
-                        variant={
-                          d.cargo.includes("Supervisor") ? "primary" : "warning"
-                        }
-                        style={{ height: "8px" }}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <p className="text-muted mt-2 mb-0 small">
-                  <small>
-                    Foco maior em instalação (
-                    {dadosCargos.find((d) => d.cargo === "Instalador Sênior")
-                      ?.percent || 0}
-                    %).
-                  </small>
-                </p>
-              </Card.Body>
-            </Card>
-          </div>
-        </div>
         <div className="col-md-3 d-flex align-items-stretch">
           <Card className="h-100 w-100">
             <Card.Body className="p-3">
@@ -1365,6 +1069,383 @@ export default function Home() {
           </Card>
         </div>
       </div>
+
+      <div className="row mt-4 equal-height-cards">
+        {/* calendário */}
+        <div className="col-md-7">
+          <Card className="h-100">
+            <Card.Body className="d-flex flex-column">
+              <Card.Title>Calendário - Novembro 2025</Card.Title>
+              <div className="calendar flex-grow-1">
+                {diasMes.map((dia) => (
+                  <div
+                    key={dia}
+                    className="calendar-day"
+                    onClick={() => {
+                      setDiaSelecionado(dia);
+                      setShowModal(true);
+                    }}
+                  >
+                    <strong>{dia}</strong>
+                    <div className="calendar-events">
+                      {(eventos[dia] || []).map((ev, i) => (
+                        <Badge
+                          key={i}
+                          className="badge-primary-custom calendar-event me-1 mb-1 d-block"
+                        >
+                          {ev}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card.Body>
+          </Card>
+        </div>
+
+        {/* funcionários */}
+        <div className="col-md-5">
+          <Card className="h-100">
+            <Card.Body className="d-flex flex-column">
+              <Card.Title>Funcionários perto de mim</Card.Title>
+              <div className="list-group flex-grow-1">
+                {funcionariosMock.map((f) => (
+                  <div
+                    key={f.id}
+                    className="list-group-item d-flex justify-content-between align-items-center"
+                  >
+                    <div className="d-flex align-items-center">
+                      <div
+                        className={`status-indicator ${
+                          f.online ? "online" : "offline"
+                        } me-2`}
+                      ></div>
+                      <div>
+                        <strong>{f.nome}</strong>
+                        <br />
+                        <small className="text-muted">{f.cargo}</small>
+                        <br />
+                        <small className="text-muted">{f.distancia}</small>
+                      </div>
+                    </div>
+                    <Button variant="outline-primary" size="sm">
+                      <i className="bi bi-chat-dots"></i> Contatar
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3">
+                <Button variant="custom" href="/usuarios">
+                  Ver Todos os Funcionários
+                </Button>
+              </div>
+            </Card.Body>
+          </Card>
+        </div>
+      </div>
+
+<div className="row mt-4 mb-4 equal-height-cards">
+  {/* Coluna do Mapa (col-md-7) */}
+  <div className="col-md-7 d-flex align-items-stretch">
+    <Card className="h-100 w-100">
+      <Card.Body>
+        <Card.Title>Mapa Interativo - América Latina</Card.Title>
+
+        <div className="mapa-container">
+          <div className="zoom-controls">
+            <Button variant="custom" size="sm" onClick={handleZoomIn}>
+              Zoom In
+            </Button>
+            <Button variant="custom" size="sm" onClick={handleZoomOut}>
+              Zoom Out
+            </Button>
+          </div>
+          <svg
+            ref={svgRef}
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="240 350 200 300"
+            width="100%"
+            height="500"
+            className="mapa-america-latina"
+            style={{
+              transform: transformStyle,
+              transformOrigin: "center",
+              transition: "transform 0.3s ease",
+            }}
+          >
+            {mapaPaises.map((pais) => (
+              <path
+                key={pais.id}
+                id={pais.id}
+                d={pais.d}
+                className={`mapa-pais ${
+                  paisHover === pais.nome || paisSelecionado === pais.nome
+                    ? "destaque"
+                    : ""
+                }`}
+                fill={
+                  paisSelecionado === pais.nome
+                    ? "#0d6efd"
+                    : paisHover === pais.nome
+                    ? "#6ea8fe"
+                    : "#e9ecef"
+                }
+                stroke="#adb5bd"
+                strokeWidth="0.5"
+                onMouseEnter={() => setPaisHover(pais.nome)}
+                onMouseLeave={() => setPaisHover(null)}
+                onClick={() => setPaisSelecionado(pais.nome)}
+                style={{ cursor: "pointer" }}
+              />
+            ))}
+          </svg>
+        </div>
+      </Card.Body>
+    </Card>
+  </div>
+
+  {/* Coluna de Informações (col-md-5) */}
+  <div className="col-md-5 d-flex align-items-stretch">
+    <Card className="h-100 w-100">
+      <Card.Body>
+        <Card.Title>
+          {paisSelecionado
+            ? `Informações - ${paisSelecionado}`
+            : "Informações do País"}
+        </Card.Title>
+
+        {paisSelecionado ? (
+          // CONDIÇÃO TRUE: Exibe as informações detalhadas
+          <div className="pais-info-container small h-100">
+            <div className="pais-content d-flex flex-column h-100">
+
+              <h5>{paisSelecionado}</h5>
+
+              {/* Conteúdo de Informações (as tags <p>) */}
+              {/* Este 'div' agrupa todo o texto, permitindo que o botão seja o próximo elemento e use mt-auto */}
+              <div>
+                <p><strong>Total de Funcionários:</strong> {paisesInfo[paisSelecionado].funcionarios}</p>
+                <p><strong>Contratos:</strong> {paisesInfo[paisSelecionado].contratos}</p>
+                <p><strong>Picos em Estoques:</strong> {paisesInfo[paisSelecionado].estoques} locais ativos</p>
+                <p><strong>Market Share:</strong> {paisesInfo[paisSelecionado].marketShare}</p>
+                <p><strong>Total de Instalações:</strong> {paisesInfo[paisSelecionado].totalInstallations}</p>
+                <p><strong>Crescimento Anual:</strong> {paisesInfo[paisSelecionado].annualGrowth}</p>
+                <p><strong>Projetos Chave:</strong> {paisesInfo[paisSelecionado].keyProjects}</p>
+                <p><strong>Detalhes:</strong> {paisesInfo[paisSelecionado].detalhes}</p>
+              </div>
+
+              <Button
+                variant="custom"
+                href="/fornecedores"
+                // A classe 'mt-auto' é a responsável por empurrar o botão para baixo
+                className="w-100 btn-sm mt-auto"
+              >
+                Ver Detalhes Completos
+              </Button>
+            </div>
+          </div>
+        ) : (
+          // CONDIÇÃO FALSE: Exibe a mensagem de seleção (substituindo o texto solto)
+          <div className="text-center text-muted py-4 d-flex flex-column justify-content-center h-100">
+            <i
+              className="bi bi-globe-americas"
+              style={{ fontSize: "3rem" }}
+            ></i>
+            <p className="mt-3">
+              Passe o mouse ou clique sobre um país para ver informações detalhadas.
+            </p>
+          </div>
+        )}
+      </Card.Body>
+    </Card>
+  </div>
+</div>
+
+      
+
+<div className="row mt-4 mb-4">
+    
+    <div className="col-md-4 d-flex align-items-stretch mb-4">
+        <Card
+            className="w-100 shadow-sm border-success"
+            style={{ borderRadius: "12px" }}
+        >
+            <Card.Body className="p-4 d-flex flex-column justify-content-between">
+                <div className="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 className="text-success mb-1 fw-bold small">
+                            TAXA DE SUCESSO NO 1º REPARO (FTFR)
+                        </h6>
+                        <h3 className="fw-bolder text-success">
+                            {ftfrValue}%
+                        </h3>
+                    </div>
+                    <div className="text-end">
+                        <span className="badge bg-success">
+                            +3% <i className="bi bi-arrow-up"></i>
+                        </span>
+                        <p className="text-muted mb-0 small">
+                            <small>vs. Mês Anterior</small>
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex-grow-1 d-flex align-items-center justify-content-center position-relative">
+                    <PieChart
+                        series={[
+                            {
+                                data: radialChartData,
+                                innerRadius: 60,
+                                outerRadius: 70,
+                                paddingAngle: 0,
+                                cornerRadius: 5,
+                                startAngle: 90,
+                                endAngle: 90 + (ftfrValue / 100) * 360,
+                                cx: 90,
+                                cy: 90,
+                            },
+                        ]}
+                        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                        height={180}
+                        width={180}
+                        slotProps={{ legend: { hidden: true } }}
+                    />
+                    <div style={{
+                        position: 'absolute',
+                        top: '50%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
+                        textAlign: 'center'
+                    }}>
+                        <span className="d-block fw-bolder text-dark" style={{ fontSize: '1.4rem' }}>
+                            {ftfrValue}%
+                        </span>
+                        <small className="text-muted" style={{ fontSize: '0.8rem' }}>
+                            META {ftfrGoal}%
+                        </small>
+                    </div>
+                </div>
+
+                <p className="text-muted mb-0 small text-center mt-3">
+                    <small>Resultado está {ftfrValue - ftfrGoal} pontos acima da meta.</small>
+                </p>
+
+            </Card.Body>
+        </Card>
+    </div>
+
+<div className="col-md-4 d-flex align-items-stretch mb-4">
+    <Card
+        className="w-100 shadow-sm border-info"
+        style={{ borderRadius: "12px" }}
+    >
+        <Card.Body className="p-4 d-flex flex-column justify-content-between">
+            {/* RESTAURANDO O CABEÇALHO COMPLETO */}
+            <div className="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 className="text-info mb-1 fw-bold small">
+                        RISCO DE CHURN POR CATEGORIA
+                    </h6>
+                    <h3 className="fw-bolder text-dark">
+                        {currentChurn}%
+                    </h3>
+                </div>
+                <div className="text-end">
+                    <span className={`badge bg-${churnTrendValue < 0 ? 'success' : 'danger'}`}>
+                        {churnTrendValue.toFixed(1)}% <i className={`bi bi-arrow-${churnTrendValue < 0 ? 'down' : 'up'}`}></i>
+                    </span>
+                    <p className="text-muted mb-0 small">
+                        <small>vs. Mês Anterior</small>
+                    </p>
+                </div>
+            </div>
+            {/* FIM DO CABEÇALHO RESTAURADO */}
+            
+            {/* GRÁFICO DE RADAR (RISCO MULTIDIMENSIONAL) */}
+            {/* Aumentando o contêiner DIV para 250px para dar mais margem */}
+            <div className="mx-auto flex-grow-1 d-flex justify-content-center align-items-center" 
+                 style={{ height: 250, width: "100%", marginTop: "10px" }}>
+                
+                <RadarChart
+                    outerRadius={100} 
+                    width={350} 
+                    height={350}
+                    data={churnRiskData}
+                    // Margens aumentadas ao máximo para garantir espaço para rótulos longos
+                    margin={{ top: 30, right: 60, bottom: 30, left: 60 }} 
+                >
+                    <PolarGrid stroke="#e0e0e0" /> 
+                    
+                    <PolarAngleAxis 
+                        dataKey="area" 
+                        // Aumentando levemente a fonte para melhor leitura
+                        tick={{ fontSize: 12, fill: '#041c44' }} 
+                    />
+                    <PolarRadiusAxis 
+                        angle={90} 
+                        domain={[0, 10]}
+                        tickCount={6} 
+                        tick={{ fontSize: 8 }} 
+                    />
+                    <Radar 
+                        name="Risco (%)" 
+                        dataKey="risco" 
+                        stroke="#0d6efd" 
+                        fill="#0d6efd" 
+                        fillOpacity={0.6} 
+                        strokeWidth={2}
+                    />
+                    <Tooltip contentStyle={{ fontSize: 12 }} />
+                </RadarChart>
+            </div>
+            
+            <p className="text-muted mb-0 small text-center mt-3">
+                <small>O Suporte Técnico apresenta o maior risco de perda de clientes.</small>
+            </p>
+        </Card.Body>
+    </Card>
+</div>
+
+    {/* Card 3: DISTRIBUIÇÃO DE CARGOS */}
+    <div className="col-md-4 d-flex align-items-stretch mb-4">
+        <Card
+            className="w-100 shadow-sm border-warning flex-grow-1"
+            style={{ borderRadius: "12px" }}
+        >
+            {/* Aumentando o padding para p-4 para consistência e centralizando o conteúdo com text-center */}
+            <Card.Body className="p-4 d-flex flex-column">
+                <h6 className="text-warning mb-1 fw-bold small text-center">
+                    DISTRIBUIÇÃO DE CARGOS
+                </h6>
+                <div className="small flex-grow-1 d-flex flex-column justify-content-center">
+                    {dadosCargos.map((d, index) => (
+                        <div key={index} className="mb-2">
+                            <div className="d-flex justify-content-between">
+                                <span className="text-dark">{d.cargo}</span>
+                                <span className="fw-bold text-muted">{d.percent}%</span>
+                            </div>
+                            <ProgressBar
+                                now={d.percent}
+                                variant={
+                                    d.cargo.includes("Supervisor") ? "primary" : "warning"
+                                }
+                                style={{ height: "8px" }}
+                            />
+                        </div>
+                    ))}
+                </div>
+                <p className="text-muted mt-2 mb-0 small text-center">
+                    <small>
+                        Foco maior em instalação ({dadosCargos.find((d) => d.cargo === "Instalador Sênior")
+                            ?.percent || 0}
+                        %).
+                    </small>
+                </p>
+            </Card.Body>
+        </Card>
+    </div>
+</div>
 
       {/* modal para adicionar evento */}
       <Modal

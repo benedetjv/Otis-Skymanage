@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import { FaBuilding, FaPlus, FaEdit, FaTrash, FaPhone, FaUser, FaMapMarkerAlt, FaInfoCircle } from "react-icons/fa";
+import { FaBuilding, FaPlus, FaEdit, FaTrash, FaPhone, FaUser, FaMapMarkerAlt, FaInfoCircle, FaCodeBranch } from "react-icons/fa";
 import "../css/FiliaisModerno.css";
 import "../css/Animations.css";
 
 const initialFiliais = [
   { id: 1, nome: "Filial São Paulo", endereco: "Av. Paulista, 1000", telefone: "(11) 3333-1111", responsavel: "Carlos Souza", cnpj: "12.345.678/0001-01", lastUpdate: "10/11/2025", status: "Ativa" },
   { id: 2, nome: "Filial Rio de Janeiro", endereco: "Rua das Laranjeiras, 500", telefone: "(21) 2222-2222", responsavel: "Mariana Oliveira", cnpj: "98.765.432/0001-02", lastUpdate: "09/11/2025", status: "Ativa" },
-  { id: 3, nome: "Filial Belo Horizonte", endereco: "Av. Afonso Pena, 1200", telefone: "(31) 4444-3333", responsavel: "Fernanda Silva", cnpj: "11.222.333/0001-03", lastUpdate: "08/11/2025", status: "Inativa" },
+  { id: 3, nome: "Filial Belo Horizonte", endereco: "Av. Afonso Pena, 1200", telefone: "(31) 4444-3333", responsavel: "Fernanda Silva", cnpj: "11.222.333/0001-03", lastUpdate: "08/11/2025", status: "Ativa" },
   { id: 4, nome: "Filial Curitiba", endereco: "Rua XV de Novembro, 900", telefone: "(41) 5555-4444", responsavel: "Ricardo Almeida", cnpj: "22.333.444/0001-04", lastUpdate: "07/11/2025", status: "Ativa" },
   { id: 5, nome: "Filial Porto Alegre", endereco: "Av. Borges de Medeiros, 700", telefone: "(51) 6666-5555", responsavel: "Juliana Costa", cnpj: "33.444.555/0001-05", lastUpdate: "06/11/2025", status: "Ativa" },
 ];
@@ -86,7 +86,7 @@ const Filiais = () => {
     <div className="filiais-container">
       <div className="filiais-header">
         <h2 className="filiais-title">
-          <FaBuilding /> Filiais
+          <FaCodeBranch/> Filiais
         </h2>
         <input
           type="text"

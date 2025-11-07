@@ -1,5 +1,8 @@
-import React from "react";
-import { FaCheckCircle, FaClock, FaTools, FaCommentAlt, FaTags } from "react-icons/fa";
+// src/components/OrderHistory.jsx
+
+import React, { useState } from "react";
+// Adicionado FaReply, FaClipboardCheck (Avaliar)
+import { FaCheckCircle, FaClock, FaTools, FaCommentAlt, FaTags, FaReply, FaClipboardCheck, FaExclamationTriangle, FaBan, FaUserCircle, FaCheck } from "react-icons/fa";
 
 const ETAPAS_MAP = [
   "Proposta", // 1
@@ -21,183 +24,217 @@ const formatDate = (iso) => {
   }
 };
 
+// Lógica de ícones ajustada para incluir ALERTA e COMENTÁRIO/RESPOSTA
 const pickIcon = (action) => {
     const a = (action || "").toLowerCase();
-    if (a.includes("concl") || a.includes("conclu"))
-      return <FaCheckCircle className="timeline-icon success" />;
+    if (a.includes("alerta") || a.includes("critico"))
+      return <FaExclamationTriangle className="timeline-icon critical" style={{ color: '#db4437' }} />;
+    if (a.includes("comentário") || a.includes("resposta")) 
+      return <FaCommentAlt className="timeline-icon comment" style={{ color: '#4285f4' }} />;
+    if (a.includes("conclu"))
+      return <FaCheckCircle className="timeline-icon success" style={{ color: '#0f9d58' }} />;
+    if (a.includes("pendente")) // Novo estado
+       return <FaBan className="timeline-icon pending" style={{ color: '#f4b400' }} />;
     if (a.includes("agend") || a.includes("program"))
-      return <FaClock className="timeline-icon info" />;
-    if (a.includes("aprov") || a.includes("contrato")) 
-      return <FaTags className="timeline-icon success" />; 
+      return <FaClock className="timeline-icon info" style={{ color: '#4285f4' }} />;
+    if (a.includes("aprov") || a.includes("contrato") || a.includes("award") || a.includes("avaliação")) 
+      return <FaTags className="timeline-icon success" style={{ color: '#0f9d58' }} />; 
     if (a.includes("instal") || a.includes("execu") || a.includes("trânsito") || a.includes("visita") || a.includes("técn"))
-      return <FaTools className="timeline-icon warning" />;
-    return <FaCommentAlt className="timeline-icon muted" />;
+      return <FaTools className="timeline-icon warning" style={{ color: '#f4b400' }} />;
+    return <FaCommentAlt className="timeline-icon muted" style={{ color: '#6b7280' }} />;
 };
 
-const OrderHistory = ({ history = [], currentStatus = null }) => {
+// MOCK TEMPORÁRIO para que EntryActions funcione sem importar user/useAuth aqui
+const useAuth = () => ({ user: { role: 'RESP_GERAL', name: 'Ana Geral Silveira' } });
+
+// Componente auxiliar: Tag de Status para Avaliação
+const StatusTag = ({ status }) => {
+    let color, bgColor, icon;
+    switch (status) {
+        case 'CONCLUIDO':
+            color = '#0f9d58'; bgColor = '#e6ffe9'; icon = <FaCheck style={{ marginRight: 5 }} />; break;
+        case 'PENDENTE':
+            color = '#f4b400'; bgColor = '#fffbe6'; icon = <FaClock style={{ marginRight: 5 }} />; break;
+        case 'CRITICO':
+            color = '#db4437'; bgColor = '#fde0e0'; icon = <FaExclamationTriangle style={{ marginRight: 5 }} />; break;
+        default:
+            return null;
+    }
+    return (
+        <span style={{
+            fontSize: '0.75em',
+            fontWeight: 'bold',
+            padding: '2px 8px',
+            borderRadius: '12px',
+            backgroundColor: bgColor,
+            color: color,
+            marginLeft: '10px',
+            border: `1px solid ${color}`,
+            textTransform: 'uppercase',
+            display: 'inline-flex',
+            alignItems: 'center'
+        }}>
+            {icon} {status}
+        </span>
+    );
+};
+
+// Componente: Botões de Ação ao Passar o Mouse (Reply e Avaliação)
+const EntryActions = ({ entry, onAction }) => {
+    const { user } = useAuth();
+    const isAdmin = user && user.role === 'RESP_GERAL';
+    // Usa actionLabel para verificar o tipo de log
+    const isComment = entry.actionLabel && (entry.actionLabel.includes("Comentário") || entry.actionLabel.includes("Resposta"));
+    const isEvaluation = entry.actionLabel && entry.actionLabel.includes("AVALIAÇÃO");
+
+    // Ações de Avaliação (visível apenas para ADMIN)
+    const renderAdminActions = () => (
+        <>
+            <button title="Avaliar: Concluído" onClick={() => onAction('concluido', entry)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0f9d58' }}>
+                <FaCheckCircle size={14} />
+            </button>
+            <button title="Avaliar: Pendente" onClick={() => onAction('pendente', entry)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#f4b400' }}>
+                <FaClipboardCheck size={14} />
+            </button>
+            <button title="Avaliar: Crítico" onClick={() => onAction('critico', entry)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#db4437' }}>
+                <FaExclamationTriangle size={14} />
+            </button>
+        </>
+    );
+
+    return (
+        <div 
+            style={{ 
+                position: 'absolute', right: 5, top: 5, 
+                backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                border: '1px solid #ddd', 
+                borderRadius: 4, 
+                boxShadow: '0 2px 5px rgba(0,0,0,0.1)', 
+                display: 'flex', 
+                gap: 5, 
+                padding: '3px 8px', 
+                zIndex: 10,
+                opacity: entry.isAlert ? 0.7 : 1,
+            }}
+        >
+            {/* 1. Responder */}
+            {(!isEvaluation) && (
+                <button title="Responder" onClick={() => onAction('reply', entry)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#4285f4' }}>
+                    <FaReply size={14} />
+                </button>
+            )}
+            
+            {/* 2. Ações de Avaliação */}
+            {isAdmin && !isComment && !isEvaluation && renderAdminActions()}
+            
+        </div>
+    );
+};
+
+// COMPONENTE OrderHistory REESCRITO
+const OrderHistory = ({ history = [], currentStatus = null, onEntryAction }) => {
+    
+    // Estado para controlar qual item está sendo sobrevoado (hover)
+    const [hoveredEntryId, setHoveredEntryId] = useState(null);
 
     const activeIdx = ETAPAS_MAP.indexOf(currentStatus);
-    const isLinearMode = !currentStatus || activeIdx === -1;
-
-    if (isLinearMode) {
-        if (!history || history.length === 0) {
-            return (
-                <div className="history-body muted-note">
-                    Sem histórico para esta ordem.
-                </div>
-            );
-        }
-
-        return (
-            <div className="history-body">
-                <div className="timeline">
-                    {history.map((h, idx) => (
-                        <div
-                            key={h.id}
-                            className={`history-row ${
-                                idx === history.length - 1 ? "last" : ""
-                            }`}
-                        >
-                            <div className="timeline-marker">{pickIcon(h.action)}</div>
-                            <div className="history-content">
-                                <div className="history-meta">
-                                    <div className="time">{formatDate(h.timestamp)}</div>
-                                    <div className="author">{h.author}</div>
-                                </div>
-                                <div className="history-card">
-                                    <div className="history-title">
-                                        {h.action}{" "}
-                                        {h.meta && <span className="muted-note">— {h.meta}</span>}
-                                    </div>
-                                    <div className="details">{h.details}</div>
-                                    {h.attachments && h.attachments.length > 0 && (
-                                        <div className="history-attachments">
-                                            <strong>Anexos:</strong>
-                                            <ul>
-                                                {h.attachments.map((a, i) => (
-                                                    <li key={i}>
-                                                        <a href={a.url} target="_blank" rel="noreferrer">
-                                                            {a.name}
-                                                        </a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        );
-    }
-
-    const completedSteps = ETAPAS_MAP.slice(0, activeIdx + 1);
-
-    const groupedHistory = history
-        .filter(h => h.step && h.step <= (activeIdx + 1)) 
-        .reduce((acc, log) => {
-            const stepName = ETAPAS_MAP[log.step - 1];
-            if (!acc[stepName]) {
-                acc[stepName] = [];
-            }
-            acc[stepName].push(log);
-            return acc;
-        }, {});
     
-    const orderedStepNames = completedSteps.filter(name => groupedHistory[name]);
+    // Função para renderizar um LOG (item do histórico)
+    const renderLog = (log) => {
+        // Usa actionLabel para determinar o tipo de log corretamente
+        const isCommentOrAlert = log.actionLabel && (log.actionLabel.includes("Comentário") || log.actionLabel.includes("Resposta") || log.isAlert || log.actionLabel.includes("AVALIAÇÃO"));
 
-    if (orderedStepNames.length === 0) {
         return (
-            <div className="history-body muted-note">
-                Sem histórico de logs detalhado para as etapas concluídas.
+            <div
+                key={log.id}
+                className="history-row"
+                style={{ 
+                    marginLeft: log.replyTo ? '30px' : '0px', 
+                    borderLeft: log.replyTo ? '3px dotted #ccc' : 'none',
+                    paddingLeft: log.replyTo ? '15px' : '0px',
+                    position: 'relative', 
+                }}
+                onMouseEnter={() => setHoveredEntryId(log.id)}
+                onMouseLeave={() => setHoveredEntryId(null)}
+            >
+                {/* Usa a action ou actionLabel para escolher o ícone */}
+                <div className="timeline-marker" style={{ top: '25px' }}>{pickIcon(log.actionLabel || log.action)}</div>
+                <div className="history-content">
+                    <div className="history-meta" style={{ 
+                         color: log.isAlert ? '#db4437' : '#6b7280',
+                        display: 'flex', 
+                        alignItems: 'center',
+                    }}>
+                        <div className="time">{formatDate(log.timestamp)}</div>
+                        <div className="author" style={{ fontWeight: 600, marginLeft: '10px' }}>
+                            <FaUserCircle size={12} style={{ marginRight: 5, verticalAlign: 'middle' }} />{log.author}
+                        </div>
+                        
+                        {/* NOVO: Tag de Status (Concluído/Pendente/Crítico) */}
+                        {log.statusTag && <StatusTag status={log.statusTag} />}
+                        
+                    </div>
+                    <div className={`history-card`} style={{ 
+                        position: 'relative', 
+                        background: log.isAlert ? '#fceaea' : (isCommentOrAlert ? '#f0f8ff' : 'white'), 
+                        border: log.isAlert ? '1px solid #db4437' : (isCommentOrAlert ? '1px solid #cce5ff' : '1px solid #e5e7eb'),
+                        padding: '12px',
+                        marginTop: '5px'
+                    }}>
+                        {/* Ações só aparecem no hover */}
+                        {hoveredEntryId === log.id && onEntryAction && (
+                            <EntryActions entry={log} onAction={onEntryAction} />
+                        )}
+                        <div className="history-title" style={{ 
+                            fontWeight: 700, 
+                            color: log.isAlert ? '#db4437' : '#041c44',
+                            borderLeft: log.replyTo ? '4px solid #4285f4' : 'none',
+                            paddingLeft: log.replyTo ? '10px' : '0'
+                        }}>
+                             {log.actionLabel || log.action}
+                        </div>
+                        <div className="details" style={{ fontSize: '0.9em', marginTop: 5 }}>
+                            {log.details}
+                        </div>
+                        {log.attachments && log.attachments.length > 0 && (
+                             <div className="history-attachments">
+                                <strong>Anexos:</strong>
+                                <ul>
+                                    {log.attachments.map((a, i) => (
+                                        <li key={i}>
+                                            <a href={a.url} target="_blank" rel="noreferrer">
+                                                {a.name}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
         );
     }
 
-  return (
-    <div className="history-body">
-      <div className="timeline">
-            {orderedStepNames.map((stepName, stepIndex) => {
-                const stepNumber = stepIndex + 1;
-                // Ordena os logs de forma crescente pelo timestamp dentro da etapa
-                const logs = groupedHistory[stepName].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
 
-                return (
-                    <React.Fragment key={stepName}>
-                        <h4 style={{ 
-                            borderBottom: '1px solid #ddd', 
-                            paddingBottom: 5, 
-                            paddingTop: 10,
-                            marginBottom: 15,
-                            color: '#041c44',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            fontWeight: '650', 
-                            fontSize: '1.1em',
-                        }}>
-                            <span style={{ 
-                                display: 'inline-block', 
-                                background: '#0f9d58', 
-                                color: 'white', 
-                                borderRadius: '50%', 
-                                width: '22px', 
-                                height: '22px', 
-                                textAlign: 'center', 
-                                fontSize: '0.8em', 
-                                lineHeight: '22px',
-                                fontWeight: 'bold'
-                            }}>
-                                {stepNumber}
-                            </span>
-                            Etapa {stepNumber}: {stepName}
-                        </h4>
-                        
-                        {logs.map((h, idx) => (
-                            <div
-                                key={h.id}
-                                className={`history-row ${
-                                    (stepName === orderedStepNames[orderedStepNames.length - 1] && idx === logs.length - 1) ? "last" : ""
-                                }`}
-                            >
-                                <div className="timeline-marker">{pickIcon(h.action)}</div>
-                                <div className="history-content">
-                                    <div className="history-meta">
-                                        <div className="time">{formatDate(h.timestamp)}</div>
-                                        <div className="author">{h.author}</div>
-                                    </div>
-                                    <div className="history-card">
-                                        <div className="history-title">
-                                            {h.action}{" "}
-                                            {h.meta && <span className="muted-note">— {h.meta}</span>}
-                                        </div>
-                                        <div className="details">{h.details}</div>
-                                        {h.attachments && h.attachments.length > 0 && (
-                                            <div className="history-attachments">
-                                                <strong>Anexos:</strong>
-                                                <ul>
-                                                    {h.attachments.map((a, i) => (
-                                                        <li key={i}>
-                                                            <a href={a.url} target="_blank" rel="noreferrer">
-                                                                {a.name}
-                                                            </a>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </React.Fragment>
-                );
-            })}
-      </div>
-    </div>
-  );
+    if (!history || history.length === 0) {
+        return (
+            <div style={{padding: 10, color: '#6b7280', fontStyle: 'italic'}}>
+                Sem histórico para esta ordem.
+            </div>
+        );
+    }
+    
+    // Filtra e ordena o histórico para a exibição no modal
+    const logs = history.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+    return (
+        <div className="history-body">
+            <div className="timeline">
+                {logs.map(log => renderLog(log))}
+            </div>
+        </div>
+    );
 };
 
 export default OrderHistory;
