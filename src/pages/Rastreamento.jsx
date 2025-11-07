@@ -11,9 +11,12 @@ const FAKE_USERS_CONTEXT = {
     'RESP_GERAL': { id: 'user_resp_geral', role: 'RESP_GERAL', name: 'Ana Geral Silveira' },
     'RESP_VENDA': { id: 'user_resp_venda', role: 'RESP_VENDA', name: 'João Vendas' },
     'RESP_FABRICACAO': { id: 'user_resp_fab', role: 'RESP_FABRICACAO', name: 'Maria Fabricação' },
+    // Adicionamos o Cliente para teste
+    'CLIENTE': { id: 'user_client', role: 'CLIENTE', name: 'Empresa Alfa' },
 };
-// Altere esta linha para simular o usuário logado:
-const mockAuthUser = FAKE_USERS_CONTEXT['RESP_GERAL']; 
+
+// 🔑 MOCK ATUALIZADO: DEFININDO O USUÁRIO LOGADO COMO 'EMPRESA ALFA' para testar a funcionalidade
+const mockAuthUser = FAKE_USERS_CONTEXT['CLIENTE']; 
 const useAuth = () => ({ user: mockAuthUser, loading: false }); 
 // =============================================================
 
@@ -41,8 +44,14 @@ const ActionButton = ({ icon, label, type = 'button', onClick, color = '#041c44'
 
 
 // FUNÇÃO DE PERSISTÊNCIA (PARA ATUALIZAR O HISTÓRICO COM COMENTÁRIOS)
-// O novo campo 'newHistoryEntry.title' é para comentários; 'newHistoryEntry.action' é o corpo.
 const updatePedidoHistory = (pedidoId, newHistoryEntry, isAlert = false, replyToId = null, statusTag = null, originalLogTitle = null) => {
+    
+    const { user } = useAuth();
+    if (!user || !user.name) {
+        console.error("Erro: Usuário não autenticado ou nome ausente.");
+        return false;
+    }
+    
     // GARANTE que o array é lido corretamente ou inicializado
     let existingPedidos = [];
     try {
@@ -56,18 +65,18 @@ const updatePedidoHistory = (pedidoId, newHistoryEntry, isAlert = false, replyTo
     
     if (pedidoIndex !== -1) {
         // Obter o label da ação para comentários
-        let actionLabel = newHistoryEntry.title || "Novo Comentário"; // Usa o título customizado ou default
+        let actionLabel = newHistoryEntry.title || "Novo Comentário"; 
         if (replyToId) actionLabel = newHistoryEntry.title || "Resposta Rápida";
         if (isAlert) actionLabel = newHistoryEntry.title || "ALERTA DE ADMIN";
         
-        // CORREÇÃO: Puxa o título original do log avaliado para o actionLabel
+        // CORREÇÃO: Puxa o título original do log avaliado para o actionLabel
         if (statusTag) actionLabel = `AVALIAÇÃO ${statusTag} em: ${originalLogTitle || 'Log Antigo'}`; 
 
         const entry = {
             id: `cmt-${Date.now()}`,
             step: existingPedidos[pedidoIndex].status, 
             timestamp: new Date().toISOString(),
-            author: newHistoryEntry.author,
+            author: user.name, // 🔑 CORREÇÃO: Usa o nome dinâmico do usuário logado
             action: actionLabel, // Agora 'action' é o título (ou label)
             details: newHistoryEntry.details || newHistoryEntry.action, // 'details' é o corpo/detalhe
             isAlert: isAlert, 
@@ -99,7 +108,7 @@ const processPedidos = (pedidosArray) => {
             statusTag: log.statusTag || null,
             replyTo: log.replyTo || null,
             isAlert: log.isAlert || false,
-            // CORREÇÃO: Se não tiver actionLabel, usa o campo 'action' como actionLabel
+            // CORREÇÃO: Se não tiver actionLabel, usa o campo 'action' como actionLabel
             actionLabel: log.actionLabel || log.action, 
             // Se for um log do mock, usa a action como details se details não existir
             details: log.details || log.action
@@ -189,6 +198,7 @@ const modalContentStyle = {
 
 const CommentModal = ({ pedidoId, onClose, onCommentSubmit, currentStepLabel, targetEntry }) => {
     const { user } = useAuth();
+    // Apenas RESP_GERAL pode marcar como Alerta Crítico
     const isAdmin = user && user.role === 'RESP_GERAL';
     
     // Se for uma resposta, preenche a caixa de texto com a referência
@@ -205,16 +215,16 @@ const CommentModal = ({ pedidoId, onClose, onCommentSubmit, currentStepLabel, ta
             alert("O corpo do comentário deve ter pelo menos 5 caracteres.");
             return;
         }
-        if (commentTitle.trim().length < 3) {
-            alert("O título do comentário deve ter pelo menos 3 caracteres.");
+        if (commentTitle.trim().length < 3) {
+            alert("O título do comentário deve ter pelo menos 3 caracteres.");
             return;
-        }
+        }
 
         onCommentSubmit(
             pedidoId, 
             {
-                author: user.name,
-                title: commentTitle.trim(), // Título customizado
+                author: user.name, // 🔑 CORRETO
+                title: commentTitle.trim(), // Título customizado
                 action: commentBody.trim(), // Corpo da mensagem
                 details: commentBody.trim(),
             }, 
@@ -246,17 +256,17 @@ const CommentModal = ({ pedidoId, onClose, onCommentSubmit, currentStepLabel, ta
                 )}
 
                 <form onSubmit={handleSubmit}>
-                    {/* NOVO CAMPO: Título */}
-                    <input
-                        type="text"
-                        value={commentTitle}
-                        onChange={(e) => setCommentTitle(e.target.value)}
-                        placeholder={targetEntry ? `Título da sua resposta (Ex: Confirmação Rápida)` : `Título do Novo Comentário/Alerta`}
-                        style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid #ccc', marginBottom: 10, fontWeight: 'bold' }}
-                        required
-                    />
+                    {/* CAMPO: Título */}
+                    <input
+                        type="text"
+                        value={commentTitle}
+                        onChange={(e) => setCommentTitle(e.target.value)}
+                        placeholder={targetEntry ? `Título da sua resposta (Ex: Confirmação Rápida)` : `Título do Novo Comentário/Alerta`}
+                        style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid #ccc', marginBottom: 10, fontWeight: 'bold' }}
+                        required
+                    />
 
-                    {/* CORPO DA MENSAGEM */}
+                    {/* CORPO DA MENSAGEM */}
                     <textarea
                         value={commentBody}
                         onChange={(e) => setCommentBody(e.target.value)}
@@ -299,6 +309,8 @@ const CommentModal = ({ pedidoId, onClose, onCommentSubmit, currentStepLabel, ta
 
 export default function Rastreamento() {
     const { user } = useAuth();
+    // 🔒 Checagem mantida apenas para controlar o botão de alerta.
+    const isRESP_GERAL = user && user.role === 'RESP_GERAL'; 
     
     const scrollbarStyles = `
     .custom-scrollbar::-webkit-scrollbar-track { background-color: transparent; border-radius: 10px; }
@@ -325,10 +337,10 @@ export default function Rastreamento() {
 
     // Função de Submissão de Comentário (passada para AddComment)
     const handleCommentSubmit = (pedidoId, newEntry, isAlert, replyToId) => {
-        // statusTag é null aqui, pois é um comentário ou alerta, não uma avaliação de item
+        // A checagem de autorização foi removida. Todos podem salvar.
         const success = updatePedidoHistory(pedidoId, newEntry, isAlert, replyToId, null, null); 
         if (!success) {
-            alert("Erro ao adicionar o comentário. Tente novamente.");
+            console.error("Falha na submissão de comentário.");
         }
         setIsCommentModalOpen(false); // Fecha o modal após o sucesso
         setTargetEntry(null);
@@ -344,6 +356,8 @@ export default function Rastreamento() {
     
     // Funções de Ação no Balão do Histórico (Mock)
     const handleActionOnEntry = (action, entry) => {
+        // REMOVIDA A CHECAGEM DE RESTRICÃO: Todos podem realizar as ações
+        
         if (action === 'reply') {
             const currentPedido = getPedidoById(openHistoryFor);
             if(currentPedido) { 
@@ -356,23 +370,23 @@ export default function Rastreamento() {
             if(!currentPedido) return; 
             
             const evaluation = action.toUpperCase();
-            // Título do novo log de avaliação
-            const actionText = `Status do item de histórico (ID: ${entry.id}) foi marcado como ${evaluation} por ${user.name}.`;
+            // Detalhes do log de avaliação
+            const actionDetails = `Status do item de histórico (ID: ${entry.id}) foi marcado como ${evaluation} por ${user.name}.`; 
             
             updatePedidoHistory(
-                currentPedido.id, 
-                {
-                    author: user.name,
-                    title: `Avaliação: ${evaluation}`, // Título usado no log entry
-                    action: actionText, // Corpo/Detalhes do log
-                    details: actionText,
-                }, 
-                action === 'critico', 
-                null, 
-                evaluation, 
-                // CORREÇÃO: Passa o título do LOG que está sendo avaliado
-                entry.actionLabel || entry.action 
-            ); 
+                currentPedido.id, 
+                {
+                    author: user.name, // 🔑 CORRIGIDO: Nome do usuário logado
+                    title: `Avaliação: ${evaluation}`, // Título customizado para o log entry
+                    action: actionDetails, // Corpo/Detalhes do log
+                    details: actionDetails,
+                }, 
+                action === 'critico', 
+                null, 
+                evaluation, 
+                // Passa o título do LOG que está sendo avaliado para ser exibido no log de avaliação
+                entry.actionLabel || entry.action 
+            ); 
         }
     };
 
@@ -434,7 +448,6 @@ export default function Rastreamento() {
             
             <div style={{ width: "100%", maxWidth: 920 }}>
                 <h2
-// ... (restante do JSX mantido)
                     style={{
                         textAlign: "center",
                         display: "flex",
@@ -610,8 +623,8 @@ export default function Rastreamento() {
                             onEntryAction={handleActionOnEntry} 
                         />
                         
-                        {/* Botão para adicionar um NOVO comentário no rodapé do modal */}
-                         <div style={{ marginTop: 20, paddingTop: 15, borderTop: '1px solid #eee' }}>
+                        {/* 🔑 BOTÃO AGORA DISPONÍVEL PARA TODOS */}
+                        <div style={{ marginTop: 20, paddingTop: 15, borderTop: '1px solid #eee' }}>
                              <ActionButton
                                 icon={<FaCommentDots />}
                                 label="Adicionar Novo Comentário/Alerta"

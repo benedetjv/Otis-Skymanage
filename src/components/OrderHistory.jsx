@@ -82,7 +82,11 @@ const StatusTag = ({ status }) => {
 // Componente: Botões de Ação ao Passar o Mouse (Reply e Avaliação)
 const EntryActions = ({ entry, onAction }) => {
     const { user } = useAuth();
-    const isAdmin = user && user.role === 'RESP_GERAL';
+    // 🔒 RESTRICÃO: Apenas RESP_GERAL pode ver as ações
+    const isRESP_GERAL = user && user.role === 'RESP_GERAL';
+
+    if (!isRESP_GERAL) return null; // Não renderiza nada se não for o administrador
+
     // Usa actionLabel para verificar o tipo de log
     const isComment = entry.actionLabel && (entry.actionLabel.includes("Comentário") || entry.actionLabel.includes("Resposta"));
     const isEvaluation = entry.actionLabel && entry.actionLabel.includes("AVALIAÇÃO");
@@ -125,7 +129,7 @@ const EntryActions = ({ entry, onAction }) => {
             )}
             
             {/* 2. Ações de Avaliação */}
-            {isAdmin && !isComment && !isEvaluation && renderAdminActions()}
+            {!isComment && !isEvaluation && renderAdminActions()}
             
         </div>
     );
@@ -207,7 +211,7 @@ const OrderHistory = ({ history = [], currentStatus = null, onEntryAction }) => 
                                             </a>
                                         </li>
                                     ))}
-                                </ul>
+                                </ul>   
                             </div>
                         )}
                     </div>
