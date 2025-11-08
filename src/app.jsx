@@ -30,6 +30,8 @@ import Catalogo from './pages/Catalogo.jsx';
 import Perfil from './pages/Perfil.jsx';
 import './css/App.css';
 import CriarPedido from './pages/CriarPedido.jsx';
+import Notificacoes from './pages/Notificacoes.jsx';
+import Tarefas from './pages/Tarefas.jsx';
 
 
 const AppContent = () => {
@@ -79,6 +81,9 @@ const AppContent = () => {
           <Route path="/catalogo" element={<ProtectedRoute element={<Catalogo />} />} />
           <Route path="/perfil" element={<ProtectedRoute element={<Perfil />} />} />
           <Route path="/criar-pedido" element={<ProtectedRoute element={<CriarPedido />} />} />
+          <Route path="/notificacoes" element={<ProtectedRoute element={<Notificacoes />} />} />
+          <Route path="/tarefas" element={<ProtectedRoute element={<Tarefas />} />} />
+          
 
           {/* Outras rotas que podem ou não ser protegidas */}
           <Route path="/chat-temporario" element={<ChatTemporario/>} />
